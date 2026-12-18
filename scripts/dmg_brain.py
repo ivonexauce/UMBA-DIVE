@@ -1,4 +1,4 @@
-"""Build helper for Freefall.dmg: the bundled brain, its signature, the notary plan.
+"""Build helper for UMBA-DIVE.dmg: the bundled brain, its signature, the notary plan.
 
 Called by scripts/build_dmg.sh; each step is a subcommand so it can be run
 and tested on its own:
@@ -58,7 +58,7 @@ LOCK = ROOT / "scripts" / "brain-lock.txt"  # every wheel the brain installs, by
 WINDOWS_LOCK = ROOT / "scripts" / "brain-lock-windows.txt"
 WINDOWS_PY_MINOR = "3.13"
 INDEX_URL = "https://pypi.org/simple"
-BRAIN_DIR = "Contents/Resources/brain"  # inside Freefall.app
+BRAIN_DIR = "Contents/Resources/brain"  # inside UMBA DIVE.app
 PY_REL = "python/bin/python3"  # inside BRAIN_DIR; BrainLaunch.swift uses the same path
 PY_MINOR = ".".join(RUNTIME["python"].split(".")[:2])
 
@@ -107,12 +107,20 @@ def fetch(cache: Path) -> Path:
             [
                 "curl",
                 "-fsSL",
+                # HTTP/1.1 avoids transient HTTP/2 framing errors (curl 16)
+                # seen on some networks; --retry-all-errors retries them.
+                "--http1.1",
                 "--proto",
                 "=https",
                 "--proto-redir",
                 "=https",
                 "--retry",
+                "5",
+                "--retry-all-errors",
+                "--retry-delay",
                 "2",
+                "--connect-timeout",
+                "30",
                 "-o",
                 str(tmp),
                 RUNTIME_URL,
@@ -304,7 +312,7 @@ def write_lock(root: Path = ROOT, target: str = "macos") -> None:
     log(f"wrote {lock_file.relative_to(root)} ({len(pins)} packages with hashes)")
 
 
-def check_report(report: dict, pins: dict[str, str], project: str = "freefall") -> list[dict]:
+def check_report(report: dict, pins: dict[str, str], project: str = "umbadive") -> list[dict]:
     """Every distribution pip installed must be an exact pin (or the brain
     itself). Returns name, version and archive hash for the manifest."""
     rows, bad = [], []
@@ -490,7 +498,7 @@ def stage(app: Path, cache: Path, root: Path = ROOT) -> Path:
     manifest = {
         "runtime": dict(RUNTIME, url=RUNTIME_URL),
         "python": PY_REL,
-        "freefall": {"version": _project_version(root), "commit": git_head(root)},
+        "umbadive": {"version": _project_version(root), "commit": git_head(root)},
         "dependencies": rows,
     }
     (brain / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -532,7 +540,7 @@ def leak_needles(root: Path = ROOT, home: str | None = None) -> list[bytes]:
 
 
 # The brain's own import package inside the bundled runtime's site-packages.
-PACKAGE = "freefall"
+PACKAGE = "umbadive"
 
 
 def _files(top: Path) -> list[Path]:
@@ -552,7 +560,7 @@ def own_files(app: Path) -> list[Path]:
     binaries = [p for p in outside if contents / "MacOS" in p.parents]
     sites = sorted(runtime.glob("lib/python*/site-packages"))
     package = [p for s in sites for p in _files(s / PACKAGE)]
-    dist = [p for s in sites for d in sorted(s.glob("freefall-*.dist-info")) for p in _files(d)]
+    dist = [p for s in sites for d in sorted(s.glob("umbadive-*.dist-info")) for p in _files(d)]
     missing = [
         name
         for name, group in (
@@ -583,8 +591,8 @@ def leaks(app: Path, needles: list[bytes], own_needles: list[bytes] | None = Non
 
 SMOKE_IMPORTS = (
     "sys",
-    "freefall.cli",
-    "freefall.server",
+    "umbadive.cli",
+    "umbadive.server",
     "websockets",
     "PIL",
     "mss",

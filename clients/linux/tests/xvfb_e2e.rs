@@ -14,18 +14,18 @@ use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
-use freefall_client_core::backend::{Accessibility, AxAction, Capture, Input};
-use freefall_client_core::plan::PlannedEvent;
-use freefall_client_core::privacy::{CaptureScope, ProcessProbe, TargetBinding, element_table, plan_capture};
-use freefall_client_core::protocol::Mode;
-use freefall_client_core::runner::{self, Args, FAKE_TARGET, RunHooks};
-use freefall_client_core::safety::{EVENT_TAG, UserEventKind};
-use freefall_linux::atspi_dbus::DbusSource;
-use freefall_linux::ax::AtspiAx;
-use freefall_linux::monitor::ChannelMonitor;
-use freefall_linux::proc::ProcProbe;
-use freefall_linux::x11::{X11, X11Capture, XTestInput, start_monitor};
 use serde_json::Value;
+use umbadive_client_core::backend::{Accessibility, AxAction, Capture, Input};
+use umbadive_client_core::plan::PlannedEvent;
+use umbadive_client_core::privacy::{CaptureScope, ProcessProbe, TargetBinding, element_table, plan_capture};
+use umbadive_client_core::protocol::Mode;
+use umbadive_client_core::runner::{self, Args, FAKE_TARGET, RunHooks};
+use umbadive_client_core::safety::{EVENT_TAG, UserEventKind};
+use umbadive_linux::atspi_dbus::DbusSource;
+use umbadive_linux::ax::AtspiAx;
+use umbadive_linux::monitor::ChannelMonitor;
+use umbadive_linux::proc::ProcProbe;
+use umbadive_linux::x11::{X11, X11Capture, XTestInput, start_monitor};
 
 fn enabled() -> bool {
     if std::env::var("FREEFALL_LINUX_E2E").as_deref() == Ok("1") {
@@ -105,7 +105,7 @@ fn xvfb_end_to_end() {
     let scope = CaptureScope::Private {
         display: 1,
         binding: target,
-        name: "freefall-fixture".into(),
+        name: "umbadive-fixture".into(),
     };
     let mut private = X11Capture::new(X11::connect().unwrap(), Some(target)).unwrap();
     // The target's window counts only once Damage reports the app redrew it
@@ -210,7 +210,7 @@ fn xvfb_end_to_end() {
             .read_line(&mut line)
             .unwrap();
         let port = line.trim().strip_prefix("PORT ").unwrap().to_string();
-        let real = freefall_linux::real_backends(Mode::DryRun, Some("freefall-fixture")).unwrap_or_else(|err| {
+        let real = umbadive_linux::real_backends(Mode::DryRun, Some("umbadive-fixture")).unwrap_or_else(|err| {
             let x11 = X11::connect().unwrap().candidates(&ProcProbe);
             let atspi = DbusSource::connect().map(|mut d| d.app_names()).unwrap_or_default();
             panic!("{err}\nX11 candidates: {x11:?}\nAT-SPI apps: {atspi:?}")
@@ -220,21 +220,21 @@ fn xvfb_end_to_end() {
             brain: format!("ws://127.0.0.1:{port}/v1/session"),
             text: Some("show me a dry run".into()),
             mode: Mode::DryRun,
-            private: Some("freefall-fixture".into()),
+            private: Some("umbadive-fixture".into()),
             fake: false,
             seconds: 20,
             yes: false,
         };
         assert!(real.monitor.is_some(), "the XInput2 monitor started");
-        let monitor = freefall_linux::require_monitor(Mode::DryRun, real.monitor).unwrap();
+        let monitor = umbadive_linux::require_monitor(Mode::DryRun, real.monitor).unwrap();
         let hooks = RunHooks {
             target: real.target.unwrap_or(FAKE_TARGET),
-            user_events: freefall_linux::user_monitor(monitor),
+            user_events: umbadive_linux::user_monitor(monitor),
             // Xvfb: a virtual screen, nothing of this computer.
             consent: None,
             owner_token: None,
         };
-        let out = runner::run_with(freefall_linux::CLIENT_NAME, &args, real.backends, hooks).unwrap();
+        let out = runner::run_with(umbadive_linux::CLIENT_NAME, &args, real.backends, hooks).unwrap();
         drop(brain.stdin.take());
         let _ = brain.wait();
         assert!(out[0].starts_with("session "), "{out:?}");

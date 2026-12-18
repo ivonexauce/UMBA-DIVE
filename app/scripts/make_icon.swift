@@ -1,5 +1,5 @@
 #!/usr/bin/env swift
-// Generate UMBA DIVE's macOS AppIcon.icns from the UMBA lion logo.
+// Generate UMBA DIVE's macOS AppIcon.icns from the minimalist UMBA lion tile.
 // Usage: swift app/scripts/make_icon.swift [output.icns]
 import AppKit
 import CoreGraphics
@@ -7,7 +7,7 @@ import Foundation
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
 let outPath = CommandLine.arguments.count > 1 ? CommandLine.arguments[1] : "app/Resources/AppIcon.icns"
-let logoURL = root.appendingPathComponent("assets/umba-logo-1024.png")
+let logoURL = root.appendingPathComponent("assets/umba-app-icon-1024.png")
 guard let logo = NSImage(contentsOf: logoURL) else {
     fputs("error: could not load \(logoURL.path)\n", stderr)
     exit(1)
@@ -49,7 +49,8 @@ func drawIcon(size px: Int) -> NSBitmapImageRep {
     ctx.fillPath()
     ctx.restoreGState()
 
-    // Clip the UMBA lion logo (black badge, cyan circle, canopy-orange lion) to the icon shape.
+    // Clip the minimalist UMBA lion tile (light-blue disc + pointer-orange lion,
+    // UMBA navy ground) to the icon shape.
     ctx.saveGState()
     ctx.addPath(squircle)
     ctx.clip()

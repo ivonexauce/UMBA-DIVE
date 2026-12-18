@@ -96,7 +96,7 @@ def test_streaming_and_audio(monkeypatch):
             await ready.wait()
             yield 'done "ok"'
 
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: Planner())
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: Planner())
 
     async def run():
         async with client() as (ws, s):
@@ -214,7 +214,7 @@ def test_drive_consent_omitted_from_planner_hints():
 
 def test_stale_replans(monkeypatch):
     planner = FakeProvider(script=["click 2 3\npress space\n", 'done "new"'])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: planner)
 
     async def run():
         async with client() as (ws, s):
@@ -392,8 +392,8 @@ def test_local_observe_uses_capture_settings(monkeypatch):
         self.capture_once()
         return self
 
-    monkeypatch.setattr("freefall.capture.displays.pick_display", lambda _: display)
-    monkeypatch.setattr("freefall.capture.backends.make_backend", lambda *_: Backend())
+    monkeypatch.setattr("umbadive.capture.displays.pick_display", lambda _: display)
+    monkeypatch.setattr("umbadive.capture.backends.make_backend", lambda *_: Backend())
     monkeypatch.setattr(Capturer, "start", capture_one)
 
     async def run():
@@ -424,11 +424,11 @@ def test_fallback_starts_capture_and_simulates(monkeypatch, tmp_path):
     from umbadive.types import DisplayGeometry, Frame
 
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr("freefall.mcp.socket_path", lambda _: "unused")
-    monkeypatch.setattr("freefall.mcp.load_config", lambda: Config(provider="fake", decider="fake"))
+    monkeypatch.setattr("umbadive.mcp.socket_path", lambda _: "unused")
+    monkeypatch.setattr("umbadive.mcp.load_config", lambda: Config(provider="fake", decider="fake"))
     display = DisplayGeometry(1, 0, 0, 128, 96, 1)
-    monkeypatch.setattr("freefall.capture.displays.pick_display", lambda _: display)
-    monkeypatch.setattr("freefall.capture.backends.make_backend", lambda *_: None)
+    monkeypatch.setattr("umbadive.capture.displays.pick_display", lambda _: display)
+    monkeypatch.setattr("umbadive.capture.backends.make_backend", lambda *_: None)
 
     def fake_start(self):
         self.ring.push(Frame(frame()[13:], 128, 96, 0, display=display))
@@ -454,7 +454,7 @@ def test_confirmation_approval_and_task_events(monkeypatch):
     as_brain_host(monkeypatch, "macos")
     # A background task needs a non-scripted planner (fake: runs in dry-run only),
     # so stand one in under a real-looking spec.
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: FakeProvider())
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: FakeProvider())
     monkeypatch.setenv(
         "OPENROUTER_API_KEY", "test-key"
     )  # stand-in planner: no real key, but a task's start checks that one is set (missing_key)

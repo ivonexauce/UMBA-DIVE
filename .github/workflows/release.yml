@@ -1,9 +1,9 @@
 # On a v* tag: build the downloads whose build scripts are in the tree, then
 # a DRAFT release with them, SHA256SUMS, an SBOM and build provenance
 # attestations. Never publishes: a maintainer reads the draft and publishes it.
-#   UMBADIVE.dmg              scripts/build_dmg.sh, checked by scripts/check_dmg.sh
-#   UMBADIVE-x86_64.AppImage  clients/linux/packaging/build-appimage.sh
-#   UMBADIVE-windows-x64.msi        clients/windows/packaging/build-msi.ps1 (bundles the
+#   UMBA-DIVE.dmg              scripts/build_dmg.sh, checked by scripts/check_dmg.sh
+#   UMBA-DIVE-x86_64.AppImage  clients/linux/packaging/build-appimage.sh
+#   UMBA-DIVE-windows-x64.msi        clients/windows/packaging/build-msi.ps1 (bundles the
 #                                   pinned python.org embeddable Python, signed by the PSF)
 # The DMG is ad-hoc signed and not notarized until five secrets exist in the
 # `release` environment: MACOS_CERT_P12 (base64 of the Developer ID
@@ -134,7 +134,7 @@ jobs:
           umask 077
           printf '%s\n' "$NOTARY_KEY" > "$RUNNER_TEMP/notary.p8"
           echo "FREEFALL_NOTARY_KEY=$RUNNER_TEMP/notary.p8" >> "$GITHUB_ENV"
-      - name: Build UMBADIVE.dmg (ad-hoc unless signing secrets exist)
+      - name: Build UMBA-DIVE.dmg (ad-hoc unless signing secrets exist)
         if: steps.has.outputs.dmg == 'true'
         # FREEFALL_SIGN_ID comes from the keychain step, which runs only with the
         # signing secrets; without it build_dmg.sh signs ad hoc.
@@ -149,12 +149,12 @@ jobs:
         if: steps.has.outputs.dmg == 'true'
         run: |
           mkdir -p out
-          cp dist/UMBADIVE.dmg out/UMBADIVE-macOS.dmg
+          cp dist/UMBA-DIVE.dmg out/UMBA-DIVE.dmg
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: steps.has.outputs.dmg == 'true'
         with:
           name: release-dmg
-          path: out/UMBADIVE-macOS.dmg
+          path: out/UMBA-DIVE.dmg
           if-no-files-found: error
           retention-days: 7
       - name: Remove the keychain and key
@@ -195,12 +195,12 @@ jobs:
         run: |
           clients/linux/packaging/build-appimage.sh
           mkdir -p out
-          cp .scratch/appimage/UMBADIVE-x86_64.AppImage out/UMBADIVE-linux-x86_64.AppImage
+          cp .scratch/appimage/UMBA-DIVE-x86_64.AppImage out/UMBA-DIVE-linux-x86_64.AppImage
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: steps.has.outputs.appimage == 'true'
         with:
           name: release-appimage
-          path: out/UMBADIVE-linux-x86_64.AppImage
+          path: out/UMBA-DIVE-linux-x86_64.AppImage
           if-no-files-found: error
           retention-days: 7
 
@@ -231,16 +231,16 @@ jobs:
           clients/windows/packaging/build-msi.ps1 -HostPython python -Version $version
           # What the package ships: launchers, Start menu entry, PATH, setup
           # pages (the v0.2.0 MSI had none of the first or the last two).
-          python -I scripts/ci/check_msi.py tables "clients/windows/packaging/out/UMBADIVE-$version-x64.msi"
+          python -I scripts/ci/check_msi.py tables "clients/windows/packaging/out/UMBA-DIVE-$version-x64.msi"
           if ($LASTEXITCODE -ne 0) { throw "the MSI is incomplete (see above)" }
           # Install it on this runner, check what a user sees, and remove it.
-          clients/windows/packaging/check-msi.ps1 -Msi "clients/windows/packaging/out/UMBADIVE-$version-x64.msi" -Version $version
+          clients/windows/packaging/check-msi.ps1 -Msi "clients/windows/packaging/out/UMBA-DIVE-$version-x64.msi" -Version $version
           New-Item -ItemType Directory -Force -Path out | Out-Null
-          Copy-Item "clients/windows/packaging/out/UMBADIVE-$version-x64.msi" out/UMBADIVE-windows-x64.msi
+          Copy-Item "clients/windows/packaging/out/UMBA-DIVE-$version-x64.msi" out/UMBA-DIVE-windows-x64.msi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: release-msi
-          path: out/UMBADIVE-windows-x64.msi
+          path: out/UMBA-DIVE-windows-x64.msi
           if-no-files-found: error
           retention-days: 7
 
@@ -270,12 +270,12 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           mkdir -p dist
-          if [ -f packaging/homebrew/freefall.rb ] && [ -f dist/UMBADIVE-macOS.dmg ]; then
-            sum="$(sha256sum dist/UMBADIVE-macOS.dmg | cut -d' ' -f1)"
-            python3 scripts/ci/fill_cask.py packaging/homebrew/freefall.rb "${TAG#v}" "$sum" dist/freefall.rb
-            echo "Homebrew cask: freefall.rb, version ${TAG#v}, sha256 $sum (copy it to the tap)" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f packaging/homebrew/umbadive.rb ] && [ -f dist/UMBA-DIVE.dmg ]; then
+            sum="$(sha256sum dist/UMBA-DIVE.dmg | cut -d' ' -f1)"
+            python3 scripts/ci/fill_cask.py packaging/homebrew/umbadive.rb "${TAG#v}" "$sum" dist/umbadive.rb
+            echo "Homebrew cask: umbadive.rb, version ${TAG#v}, sha256 $sum (copy it to the tap)" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "::notice::no packaging/homebrew/freefall.rb or no DMG: no cask in this release"
+            echo "::notice::no packaging/homebrew/umbadive.rb or no DMG: no cask in this release"
           fi
       - name: SBOM (SPDX, from the dependency graph)
         env:

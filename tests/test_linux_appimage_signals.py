@@ -47,12 +47,12 @@ def appdir(tmp_path):
     (tmp_path / "child.py").write_text(CHILD)
     command = f"exec {shlex.quote(sys.executable)} {shlex.quote(str(tmp_path / 'child.py'))}"
     # The Python stand-in: the brain, a fixed owner token, or the port probe.
-    brain_case = f"*freefall.cli*) {command} brain ;;"
+    brain_case = f"*umbadive.cli*) {command} brain ;;"
     token_case = f"*secrets*) echo {'0' * 64} ;;"
     python = f'case "$*" in {brain_case} {token_case} *) {command} probe ;; esac'
     for name, script in (
         ("python/bin/python3", python),
-        ("usr/bin/freefall-linux", f'{command} client "$@"'),
+        ("usr/bin/umbadive-linux", f'{command} client "$@"'),
     ):
         path = tmp_path / name
         path.parent.mkdir(parents=True)

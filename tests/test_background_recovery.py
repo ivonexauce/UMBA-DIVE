@@ -42,7 +42,7 @@ def planner(monkeypatch, turns, seen):
             for line in turns[min(len(seen), len(turns)) - 1]:
                 yield line + "\n"
 
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: Planner())
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: Planner())
     monkeypatch.setenv(
         "OPENROUTER_API_KEY", "test-key"
     )  # stand-in planner: no real key, but a task's start checks that one is set (missing_key)
@@ -127,7 +127,7 @@ def test_refusal_gets_a_retry_even_if_early_step_done_would_pass(monkeypatch, fi
     # known refusal, including one after a successful click in the same turn.
     seen, lines = [], []
     planner(monkeypatch, [first, ['open "Safari"', 'done "opened Safari"']], seen)
-    monkeypatch.setattr("freefall.server.session.get_decider", lambda *_: FakeDecider({"step_done": 0.95}))
+    monkeypatch.setattr("umbadive.server.session.get_decider", lambda *_: FakeDecider({"step_done": 0.95}))
 
     async def request(key, kind, timeout, *, cmds):
         line = cmds[0]["line"]

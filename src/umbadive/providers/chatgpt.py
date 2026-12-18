@@ -153,7 +153,7 @@ def codex_error(prefix: str, err: Any, model: str | None) -> str:
             out += f' UMBA DIVE asked Codex for "{model[:80]}". Set the model to "default" so Codex picks one your ChatGPT plan includes.'
         elif model == "":
             out += (
-                ' Freefall asked for no model, so Codex used the model in its own settings (the "model" line in'
+                ' UMBA DIVE asked for no model, so Codex used the model in its own settings (the "model" line in'
                 " ~/.codex/config.toml). Remove that line or set a model your ChatGPT plan includes."
             )
         else:
@@ -432,7 +432,7 @@ async def verify_no_mcp(client: "CodexClient", disabled: set[str]) -> None:
             name = server.get("name") if isinstance(server, dict) else None
             if name not in disabled or server.get("tools"):
                 raise ProviderError(
-                    f"the Codex MCP server {name!r} is still on, so Freefall will not use this Codex. "
+                    f"the Codex MCP server {name!r} is still on, so UMBA DIVE will not use this Codex. "
                     "Disable it in ~/.codex/config.toml"
                 )
         cursor = page.get("nextCursor")

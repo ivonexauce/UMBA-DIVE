@@ -306,7 +306,7 @@ class NoNetwork:
         monkeypatch.setattr(socket.socket, "connect", connect)
         monkeypatch.setattr(socket.socket, "connect_ex", connect_ex)
         monkeypatch.setattr(socket, "getaddrinfo", getaddrinfo)
-        monkeypatch.setattr("freefall.server.session.get_provider", no_model)
+        monkeypatch.setattr("umbadive.server.session.get_provider", no_model)
 
 
 @asynccontextmanager
@@ -490,7 +490,7 @@ def test_unmatched_text_still_goes_to_the_model(monkeypatch):
         built.append(args[0])
         return Planner()
 
-    monkeypatch.setattr("freefall.server.session.get_provider", provider)
+    monkeypatch.setattr("umbadive.server.session.get_provider", provider)
     monkeypatch.setenv(
         "OPENAI_API_KEY", "test-key"
     )  # stand-in planner: no real key, but a task's start checks that one is set (missing_key)

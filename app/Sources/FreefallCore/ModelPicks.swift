@@ -78,12 +78,12 @@ public struct ModelPicks: Equatable, Sendable {
     }
 
     /// Where the app finds the file: in its own Resources (bundle.sh copies
-    /// it), else in the repo it was built from (`<root>/app/build/Freefall.app`).
+    /// it), else in the repo it was built from (`<root>/app/build/UMBA DIVE.app`).
     public static func candidates(resources: URL?, bundlePath: String) -> [URL] {
         var out: [URL] = []
         if let resources { out.append(resources.appendingPathComponent("model_picks.json")) }
         let root = BrainLaunch.rootNextTo(bundlePath: bundlePath)
-        out.append(URL(fileURLWithPath: root).appendingPathComponent("src/freefall/model_picks.json"))
+        out.append(URL(fileURLWithPath: root).appendingPathComponent("src/umbadive/model_picks.json"))
         return out
     }
 

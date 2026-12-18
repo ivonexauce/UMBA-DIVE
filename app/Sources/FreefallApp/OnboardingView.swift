@@ -461,7 +461,7 @@ struct OnboardingView: View {
             .buttonStyle(current ? AnyButtonStyle(OBPrimaryButton()) : AnyButtonStyle(OBSecondaryButton()))
             .disabled(isMic && mic.requesting)
             .obControl(button == "Allow" ? "Allow \(p.name)" : "Open System Settings for \(p.name)",
-                       hint: button == "Allow" ? "macOS asks you once" : "Opens Privacy & Security > \(p.name). Turn on Freefall there.")
+                       hint: button == "Allow" ? "macOS asks you once" : "Opens Privacy & Security > \(p.name). Turn on UMBA DIVE there.")
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 14).fill(current ? OB.cardOn : OB.card))
@@ -470,7 +470,7 @@ struct OnboardingView: View {
 
     var micNote: String? {
         switch mic.status {
-        case .denied: return "Turn on Freefall in Privacy & Security > Microphone."
+        case .denied: return "Turn on UMBA DIVE in Privacy & Security > Microphone."
         case .restricted: return "Your Mac restricts microphone access."
         default: return nil
         }
@@ -522,7 +522,7 @@ struct OnboardingView: View {
                              state.loginItem.set(on)
                              launchAtLogin = state.loginItem.isOn
                              launchNote = state.loginItem.note
-                         }), hint: "Starts Freefall when you log in")
+                         }), hint: "Starts UMBA DIVE when you log in")
                 OBSwitch(title: "Remember my recent tasks", detail: "Kept on this Mac. A short summary goes with each request.",
                          isOn: $state.companion.memoryEnabled, hint: "Memory of your recent tasks and stated preferences")
             }

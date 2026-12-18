@@ -130,7 +130,7 @@ public enum InputReadiness {
 
     /// What the app found, written to Application Support so `umbadive-client doctor`
     /// (run in a terminal, whose own permissions are a different app's) can
-    /// say what Freefall.app itself is missing. No keys, no text, no paths
+    /// say what UMBA DIVE.app itself is missing. No keys, no text, no paths
     /// other than the app's own.
     public struct Status: Codable, Equatable, Sendable {
         public var version = 1

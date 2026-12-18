@@ -1,8 +1,8 @@
-"""`freefall doctor` reports Freefall.app's own permissions, not only the terminal's.
+"""`umbadive doctor` reports UMBA DIVE.app's own permissions, not only the terminal's.
 
-X, 16 Dec: an AI agent installed Freefall and then it "does not take input".
-The agent ran `freefall doctor` in its terminal, which checked the terminal's
-permissions and said to turn on the terminal. Freefall.app had none. The app
+X, 16 Dec: an AI agent installed UMBA DIVE and then it "does not take input".
+The agent ran `umbadive doctor` in its terminal, which checked the terminal's
+permissions and said to turn on the terminal. UMBA DIVE.app had none. The app
 now records its own grants (readiness.json) and doctor words the fixes for it.
 """
 
@@ -23,7 +23,7 @@ def status(**over):
     base = {
         "version": 1,
         "checked_at": "2027-01-15T07:57:00Z",
-        "app_path": "/Applications/UMBADIVE.app",
+        "app_path": "/Applications/UMBA DIVE.app",
         "screen_recording": True,
         "accessibility": True,
         "microphone": "allowed",
@@ -45,7 +45,7 @@ def write(home, data):
 def test_all_allowed_reports_ok_and_no_fix(tmp_path):
     lines, fixes = app_status.report(status(), None, now=NOW)
     assert fixes == []
-    assert "recorded by the app 3 min ago, /Applications/UMBADIVE.app" in lines[0]
+    assert "recorded by the app 3 min ago, /Applications/UMBA DIVE.app" in lines[0]
     assert any(line.split() == ["Screen", "Recording", "ok"] for line in lines)
     assert any("Talk shortcut" in line and line.endswith("ok") for line in lines)
 
@@ -65,7 +65,7 @@ def test_missing_grants_name_freefall_not_the_terminal():
 def test_talk_shortcut_problem_is_a_fix():
     _, fixes = app_status.report(status(talk_shortcut_problem="⌥Space is already used by another app."), None, now=NOW)
     assert fixes == [
-        "UMBADIVE.app's talk shortcut does not work: ⌥Space is already used by another app. "
+        "UMBA DIVE.app's talk shortcut does not work: ⌥Space is already used by another app. "
         "Pick another in UMBA DIVE > Settings > Shortcuts."
     ]
 
@@ -78,10 +78,10 @@ def test_mic_not_asked_is_not_a_problem():
 
 def test_installed_app_without_a_check_says_to_open_it_once(tmp_path, monkeypatch):
     monkeypatch.setattr(
-        app_status, "APP_PLACES", (tmp_path / "nowhere/UMBADIVE.app", Path("Applications/UMBADIVE.app"))
+        app_status, "APP_PLACES", (tmp_path / "nowhere/UMBA DIVE.app", Path("Applications/UMBA DIVE.app"))
     )
     assert app_status.installed_app(tmp_path) is None
-    app = tmp_path / "Applications" / "UMBADIVE.app"
+    app = tmp_path / "Applications" / "UMBA DIVE.app"
     app.mkdir(parents=True)
     assert app_status.installed_app(tmp_path) == app
     lines, fixes = app_status.report(None, app, now=NOW)
@@ -125,7 +125,7 @@ def test_doctor_fixes_leave_the_terminal_out_when_the_app_is_installed(monkeypat
 
 
 def run_doctor(monkeypatch, capsys, tmp_path, app_status_data, perms):
-    """`freefall doctor` with a stubbed host: the app's status file in tmp_path,
+    """`umbadive doctor` with a stubbed host: the app's status file in tmp_path,
     the terminal's permissions `perms`, keys for the default model."""
     monkeypatch.setenv("OPENROUTER_API_KEY", "x")
     monkeypatch.setenv("OPENAI_API_KEY", "x")
@@ -149,7 +149,7 @@ def run_doctor(monkeypatch, capsys, tmp_path, app_status_data, perms):
     return capsys.readouterr().out
 
 
-@pytest.mark.skipif(sys.platform != "darwin", reason="Freefall.app is macOS only")
+@pytest.mark.skipif(sys.platform != "darwin", reason="UMBA DIVE.app is macOS only")
 def test_doctor_prints_the_app_section_and_demotes_terminal_rows(monkeypatch, capsys, tmp_path):
     out = run_doctor(
         monkeypatch, capsys, tmp_path, status(accessibility=False), [("Screen Recording", "MISSING", "capture")]
@@ -157,14 +157,14 @@ def test_doctor_prints_the_app_section_and_demotes_terminal_rows(monkeypatch, ca
     # Doctor wraps to the terminal width, and the public CLI name is longer.
     flat = " ".join(out.split())
     assert "Permissions of Ghostty, the app that runs this terminal (only for umbadive run here):" in flat
-    assert "UMBADIVE.app's own permissions (recorded by the app" in flat
+    assert "UMBA DIVE.app's own permissions (recorded by the app" in flat
     fixes = flat.split("To fix (")[1]
     assert "Accessibility is off for UMBA DIVE" in fixes
     assert "turn on Ghostty" not in fixes
     assert "Note (only for umbadive run in this terminal, UMBA DIVE does not need it)" in flat
 
 
-@pytest.mark.skipif(sys.platform != "darwin", reason="Freefall.app is macOS only")
+@pytest.mark.skipif(sys.platform != "darwin", reason="UMBA DIVE.app is macOS only")
 def test_app_ready_but_terminal_not_points_to_the_app_not_the_cli_run(monkeypatch, capsys, tmp_path):
     """Review of 971b8853: with the app ready and the terminal lacking grants, doctor said
     "All good. Try ... freefall run", which fails in that terminal and sends people back to granting it."""
@@ -174,7 +174,7 @@ def test_app_ready_but_terminal_not_points_to_the_app_not_the_cli_run(monkeypatc
     assert "umbadive run --text" not in out.split("All good.")[1]
 
 
-@pytest.mark.skipif(sys.platform != "darwin", reason="Freefall.app is macOS only")
+@pytest.mark.skipif(sys.platform != "darwin", reason="UMBA DIVE.app is macOS only")
 def test_app_and_terminal_ready_offer_both(monkeypatch, capsys, tmp_path):
     out = run_doctor(monkeypatch, capsys, tmp_path, status(), [("Screen Recording", "ok", "capture")])
     line = out.split("All good.")[1]

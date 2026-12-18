@@ -28,8 +28,8 @@ def mock_http(handler):
     # Decisions uses the pooled client from providers._http; Jev opens its own.
     with (
         patch("httpx.AsyncClient", return_value=client),
-        patch("freefall.decide.openai_decisions.client", return_value=client),
-        patch("freefall.decide.nemotron.client", return_value=client),
+        patch("umbadive.decide.openai_decisions.client", return_value=client),
+        patch("umbadive.decide.nemotron.client", return_value=client),
     ):
         yield client
 
@@ -237,7 +237,7 @@ class AdapterTests(IsolatedAsyncioTestCase):
             '{"type":"response.output_text.delta","delta":"OK"}',
             '{"type":"response.done","response":{"status":"completed"}}',
         ]
-        with patch("freefall.providers.openai_realtime.connect") as connect:
+        with patch("umbadive.providers.openai_realtime.connect") as connect:
             connect.return_value.__aenter__.return_value = ws
             stream = OpenAIRealtime(api_key="test").stream([], images=[FRAME], audio=audio())
             self.assertEqual([x async for x in stream], ["OK"])

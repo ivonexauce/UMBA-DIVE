@@ -27,11 +27,11 @@ def run_file(tmp_path, monkeypatch, *decisions):
     chunks = audio.wav_chunks
     monkeypatch.setattr(audio, "wav_chunks", lambda path, realtime: chunks(path, realtime=False))
     decide = AsyncMock(side_effect=decisions)
-    monkeypatch.setattr("freefall.decide.get_decider", lambda *args: SimpleNamespace(decide=decide))
-    monkeypatch.setattr("freefall.tasks.TaskStore", Mock())
-    monkeypatch.setattr("freefall.telemetry.Telemetry", Mock())
+    monkeypatch.setattr("umbadive.decide.get_decider", lambda *args: SimpleNamespace(decide=decide))
+    monkeypatch.setattr("umbadive.tasks.TaskStore", Mock())
+    monkeypatch.setattr("umbadive.telemetry.Telemetry", Mock())
     run = AsyncMock(return_value=RunResult(status="done"))
-    monkeypatch.setattr("freefall.brain.Brain.run", run)
+    monkeypatch.setattr("umbadive.brain.Brain.run", run)
     cfg = Config(
         provider="fake:demo",
         decider="fake",

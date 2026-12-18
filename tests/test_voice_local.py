@@ -396,7 +396,7 @@ def test_cloud_transcription_gets_the_language_too(monkeypatch):
         urls.append(base_url)
         return httpx.AsyncClient(transport=httpx.MockTransport(handler))
 
-    monkeypatch.setattr("freefall.audio.stt.client", fake_client)
+    monkeypatch.setattr("umbadive.audio.stt.client", fake_client)
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-0000000000000000")
     cfg = Config(stt="openai:gpt-4o-mini-transcribe", stt_language="pt-BR")
     cfg.stt_language = normalize_language(cfg.stt_language)
@@ -435,7 +435,7 @@ def test_doctor_says_whether_the_local_server_answers(offline, whisper):
 
 
 def test_doctor_prints_the_voice_line(offline, whisper, capsys, monkeypatch):
-    import freefall.cli as cli
+    import umbadive.cli as cli
 
     monkeypatch.setattr(cli, "_perm_checks", lambda: [])
     monkeypatch.setattr(cli, "app_selection", lambda: (None, None))
@@ -515,9 +515,9 @@ def _fake_capture(monkeypatch):
             return Image.new("RGB", (320, 200), "white")
 
     display = DisplayGeometry(1, 0, 0, 320, 200, 1.0)
-    monkeypatch.setattr("freefall.capture.backends.make_backend", lambda *a, **k: Backend())
-    monkeypatch.setattr("freefall.capture.displays.pick_display", lambda *a, **k: display)
-    monkeypatch.setattr("freefall.capture.displays.cursor_position", lambda: (10.0, 10.0))
+    monkeypatch.setattr("umbadive.capture.backends.make_backend", lambda *a, **k: Backend())
+    monkeypatch.setattr("umbadive.capture.displays.pick_display", lambda *a, **k: display)
+    monkeypatch.setattr("umbadive.capture.displays.cursor_position", lambda: (10.0, 10.0))
 
 
 def test_voice_file_with_whisper_local_runs_offline(offline, whisper, tmp_path, monkeypatch, capsys):
@@ -584,7 +584,7 @@ def test_spanish_request_drives_a_dry_run_session_through_the_scripted_model(off
     pcm, rate = read_wav(wav)
     assert rate == 24000 and len(pcm) / 2 / rate > 0.8
     planner = FakeProvider("scripted", 'press cmd+t\ndone "abrí una pestaña nueva"\n')
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: planner)
     hub = Hub(Config(provider="fake:scripted", decider="local", stt="whisper-local", stt_language="es"))
 
     async def run():

@@ -6,9 +6,9 @@ import Testing
 /// provider that works on this Mac (model_picks.json), and never on a model
 /// that failed a safety check. The same rule as src/freefall/first_model.py.
 @Suite struct FirstWorkingModelTests {
-    /// The repo's picks file, the one bundle.sh copies into Freefall.app.
+    /// The repo's picks file, the one bundle.sh copies into UMBA DIVE.app.
     static let repoPicksURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("src/freefall/model_picks.json")
+        .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("src/umbadive/model_picks.json")
     let picks = ModelPicks.load(from: [FirstWorkingModelTests.repoPicksURL])
 
     func keys(_ accounts: String...) -> (String) -> Bool { { accounts.contains($0) } }
@@ -63,10 +63,10 @@ import Testing
     }
 
     @Test func theAppLooksInItsResourcesThenInTheRepoItWasBuiltFrom() {
-        let urls = ModelPicks.candidates(resources: URL(fileURLWithPath: "/Applications/Freefall.app/Contents/Resources"),
-                                         bundlePath: "/opt/builds/freefall/app/build/Freefall.app")
-        #expect(urls.map(\.path) == ["/Applications/Freefall.app/Contents/Resources/model_picks.json",
-                                     "/opt/builds/freefall/src/freefall/model_picks.json"])
+        let urls = ModelPicks.candidates(resources: URL(fileURLWithPath: "/Applications/UMBA DIVE.app/Contents/Resources"),
+                                         bundlePath: "/opt/builds/umbadive/app/build/UMBA DIVE.app")
+        #expect(urls.map(\.path) == ["/Applications/UMBA DIVE.app/Contents/Resources/model_picks.json",
+                                     "/opt/builds/umbadive/src/umbadive/model_picks.json"])
     }
 
     @Test func eachProviderShowsItsPicksWithNumbersAndWhyOrNotMeasuredYet() {

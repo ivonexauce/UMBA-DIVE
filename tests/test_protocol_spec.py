@@ -40,7 +40,7 @@ ROOT = repo_root()
 SPEC = json.loads((ROOT / SPEC_NAME).read_text(encoding="utf-8"))
 DEFS = SPEC["$defs"]
 VALIDATOR = Draft202012Validator(SPEC)
-PKG = Path(freefall.__file__).resolve().parent
+PKG = Path(umbadive.__file__).resolve().parent
 
 
 def events(direction: str) -> dict[str, str]:

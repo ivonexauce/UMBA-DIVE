@@ -66,7 +66,7 @@ pub fn from_env(brain: &str) -> Option<String> {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Listener {
     Nothing,
-    /// A Freefall brain: it upgrades `/v1/freefall-probe` and closes it with
+    /// A UMBA DIVE brain: it upgrades `/v1/freefall-probe` and closes it with
     /// 1008 before any session exists (`server/__init__.py` `websocket`).
     /// No session, key or frame is involved.
     Freefall,
@@ -106,7 +106,7 @@ pub enum Place {
     /// Start our brain here. `moved`: the asked port was held by another
     /// program, and this note says so.
     Start { addr: SocketAddr, moved: Option<String> },
-    /// A Freefall brain someone else runs answers at the asked address: use
+    /// A UMBA DIVE brain someone else runs answers at the asked address: use
     /// it, unverified.
     Use(SocketAddr),
 }
@@ -131,7 +131,7 @@ pub fn place(asked: SocketAddr, probe: &dyn Fn(SocketAddr) -> Listener) -> Resul
         let addr = SocketAddr::new(asked.ip(), port);
         if probe(addr) == Listener::Nothing {
             let moved = format!(
-                "Port {} is used by another program (not a Freefall brain), so Freefall's brain listens on {port} this time.",
+                "Port {} is used by another program (not a UMBA DIVE brain), so UMBA DIVE's brain listens on {port} this time.",
                 asked.port()
             );
             return Ok(Place::Start {
@@ -147,8 +147,8 @@ pub fn place(asked: SocketAddr, probe: &dyn Fn(SocketAddr) -> Listener) -> Resul
         format!("ss -ltnp | grep :{p}")
     };
     Err(format!(
-        "Port {p} is used by another program (not a Freefall brain), and so are ports {} to {last}. \
-         Close the program using port {p} (see which one with: {which}), then start Freefall again.",
+        "Port {p} is used by another program (not a UMBA DIVE brain), and so are ports {} to {last}. \
+         Close the program using port {p} (see which one with: {which}), then start UMBA DIVE again.",
         p.saturating_add(1)
     ))
 }
@@ -314,7 +314,7 @@ mod tests {
         );
         let freefall = |_: SocketAddr| Listener::Freefall;
         assert_eq!(place(addr(8765), &freefall), Ok(Place::Use(addr(8765))));
-        // 8765 is another program, 8766 a Freefall brain we cannot prove: skip both.
+        // 8765 is another program, 8766 a UMBA DIVE brain we cannot prove: skip both.
         let busy = |a: SocketAddr| match a.port() {
             8765 => Listener::Other,
             8766 => Listener::Freefall,

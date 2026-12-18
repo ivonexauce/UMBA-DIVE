@@ -76,7 +76,7 @@ def test_serve_prints_which_model_it_uses(tmp_path, monkeypatch, capsys):
     async def fake_serve(host, port, cfg, *a, **kw):
         print(f"serving {cfg.provider}")
 
-    monkeypatch.setattr("freefall.server.serve", fake_serve)
+    monkeypatch.setattr("umbadive.server.serve", fake_serve)
     args = build_parser().parse_args(["serve", "--config", str(path), "--app-provider", APP_DEFAULT])
     assert args.func(args) in (None, 0)
     out = capsys.readouterr().out

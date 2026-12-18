@@ -1,4 +1,4 @@
-//! Freefall client for Linux.
+//! UMBA DIVE client for Linux.
 //!
 //! The session, protocol, safety and privacy rules come from
 //! `umbadive-client-core`. This crate adds the Linux backends:
@@ -48,18 +48,18 @@ pub mod pw;
 #[cfg(target_os = "linux")]
 pub mod x11;
 
-use freefall_client_core::backend::Backends;
-use freefall_client_core::consent::Gate;
-use freefall_client_core::fakes;
-use freefall_client_core::privacy::TargetBinding;
-use freefall_client_core::protocol::Mode;
-use freefall_client_core::runner::{self, Args, FAKE_TARGET, RunHooks};
-use freefall_client_core::session::UserMonitor;
+use umbadive_client_core::backend::Backends;
+use umbadive_client_core::consent::Gate;
+use umbadive_client_core::fakes;
+use umbadive_client_core::privacy::TargetBinding;
+use umbadive_client_core::protocol::Mode;
+use umbadive_client_core::runner::{self, Args, FAKE_TARGET, RunHooks};
+use umbadive_client_core::session::UserMonitor;
 
 use crate::monitor::ChannelMonitor;
 
 pub const CLIENT_NAME: &str = concat!(
-    "freefall-linux/",
+    "umbadive-linux/",
     env!("CARGO_PKG_VERSION_MAJOR"),
     ".",
     env!("CARGO_PKG_VERSION_MINOR")
@@ -72,7 +72,7 @@ pub fn disclosure(a: &Args) -> String {
         None => "your full screen (display 1)".into(),
     };
     format!(
-        "Freefall is sharing {what} with the brain at {} until this run ends. \
+        "UMBA DIVE is sharing {what} with the brain at {} until this run ends. \
          Press Esc twice to stop everything (on Wayland: the stop shortcut you confirm).",
         a.brain
     )
@@ -220,9 +220,9 @@ pub fn real_backends(mode: Mode, private: Option<&str>) -> Result<Real, String> 
 #[cfg(target_os = "linux")]
 mod linux {
     use super::*;
-    use freefall_client_core::backend::{Accessibility, AxAction, Input};
-    use freefall_client_core::privacy::{AxNode, ProcessProbe};
-    use freefall_client_core::protocol::AxElement;
+    use umbadive_client_core::backend::{Accessibility, AxAction, Input};
+    use umbadive_client_core::privacy::{AxNode, ProcessProbe};
+    use umbadive_client_core::protocol::AxElement;
 
     use crate::display::{self, DisplayServer};
     use crate::proc::ProcProbe;
@@ -371,7 +371,7 @@ mod linux {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use freefall_client_core::protocol::platform_of;
+    use umbadive_client_core::protocol::platform_of;
 
     fn s(v: &[&str]) -> Vec<String> {
         v.iter().map(|x| x.to_string()).collect()
@@ -417,7 +417,7 @@ mod tests {
 
     #[test]
     fn client_name_reports_the_package_release() {
-        let release = CLIENT_NAME.strip_prefix("freefall-linux/").unwrap();
+        let release = CLIENT_NAME.strip_prefix("umbadive-linux/").unwrap();
         assert!(release.split('.').eq(env!("CARGO_PKG_VERSION").split('.').take(2)));
     }
 
@@ -456,10 +456,10 @@ mod tests {
 
     #[test]
     fn a_dry_run_without_a_stop_monitor_keeps_running() {
-        use freefall_client_core::safety::Decision;
-        use freefall_client_core::transport::{Transport, mem_pair};
-        use freefall_client_core::{Client, ClientConfig};
         use std::time::Duration;
+        use umbadive_client_core::safety::Decision;
+        use umbadive_client_core::transport::{Transport, mem_pair};
+        use umbadive_client_core::{Client, ClientConfig};
 
         // Wayland without GlobalShortcuts, or a cancelled bind dialog: no monitor.
         for mode in [Mode::DryRun, Mode::Guide] {

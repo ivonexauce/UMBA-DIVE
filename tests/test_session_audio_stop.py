@@ -43,8 +43,8 @@ def test_stop_cancels_the_planner_before_waiting_for_speech_cleanup(monkeypatch,
                 commands.extend(c["line"] for c in event["data"]["cmds"])
                 settled.set()
 
-        monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: Planner())
-        monkeypatch.setattr("freefall.server.session.make_stt", lambda *_: SimpleNamespace(transcribe=transcribe))
+        monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: Planner())
+        monkeypatch.setattr("umbadive.server.session.make_stt", lambda *_: SimpleNamespace(transcribe=transcribe))
         session = Session(Config(provider="fake", decider="fake", stt="fake"), ws=SimpleNamespace(send=send))
         try:
             await session.receive(frame())

@@ -21,7 +21,7 @@ from datetime import datetime
 from pathlib import Path
 
 STATUS_FILE = Path("Library/Application Support/UMBA DIVE/readiness.json")
-APP_PLACES = (Path("/Applications/UMBADIVE.app"), Path("Applications/UMBADIVE.app"))
+APP_PLACES = (Path("/Applications/UMBA DIVE.app"), Path("Applications/UMBA DIVE.app"))
 SETTINGS = "System Settings > Privacy & Security"
 
 
@@ -30,7 +30,7 @@ def status_path(home: Path | None = None) -> Path:
 
 
 def installed_app(home: Path | None = None) -> Path | None:
-    """UMBADIVE.app in /Applications or ~/Applications, else None."""
+    """UMBA DIVE.app in /Applications or ~/Applications, else None."""
     home = home or Path.home()
     for place in APP_PLACES:
         path = place if place.is_absolute() else home / place
@@ -81,13 +81,13 @@ def report(status: dict | None, app: Path | None, now: float | None = None) -> t
     now = time.time() if now is None else now
     if status is None:
         if app is None:
-            return ["UMBADIVE.app: not found in /Applications or ~/Applications (CLI only)."], []
-        return [f"UMBADIVE.app at {app}: no check recorded yet."], [
+            return ["UMBA DIVE.app: not found in /Applications or ~/Applications (CLI only)."], []
+        return [f"UMBA DIVE.app at {app}: no check recorded yet."], [
             "Open UMBA DIVE once (open -a \"UMBA DIVE\") so it records its own permissions, then run umbadive doctor again. "
             "The permissions listed at the top belong to this terminal, not to UMBA DIVE."
         ]
-    where = status.get("app_path") or (str(app) if app else "UMBADIVE.app")
-    lines = [f"UMBADIVE.app's own permissions (recorded by the app {_age(status['checked_at'], now)}, {where}):"]
+    where = status.get("app_path") or (str(app) if app else "UMBA DIVE.app")
+    lines = [f"UMBA DIVE.app's own permissions (recorded by the app {_age(status['checked_at'], now)}, {where}):"]
     lines.append(f"  {'Screen Recording':<17} {'ok' if status['screen_recording'] else 'MISSING'}")
     lines.append(f"  {'Accessibility':<17} {'ok' if status['accessibility'] else 'MISSING'}")
     lines.append(f"  {'Microphone':<17} {MIC_WORDS.get(status['microphone'], status['microphone'])}")
@@ -98,23 +98,23 @@ def report(status: dict | None, app: Path | None, now: float | None = None) -> t
     tail = "turn on UMBA DIVE (not this terminal), then quit and reopen UMBA DIVE."
     if not status["screen_recording"]:
         fixes.append(
-            "UMBADIVE.app cannot see the screen: Screen Recording is off for UMBA DIVE. Open "
+            "UMBA DIVE.app cannot see the screen: Screen Recording is off for UMBA DIVE. Open "
             f"{SETTINGS} > Screen & System Audio Recording, {tail}"
         )
     if not status["accessibility"]:
         fixes.append(
-            "UMBADIVE.app cannot read or use other apps, so no screen is sent and nothing is clicked or typed: "
+            "UMBA DIVE.app cannot read or use other apps, so no screen is sent and nothing is clicked or typed: "
             f"Accessibility is off for UMBA DIVE. Open {SETTINGS} > Accessibility (on macOS 27.3 and later: System & "
             f"App Protection Override), {tail} Already on? Remove UMBA DIVE with - and add this copy with +."
         )
     if status["microphone"] == "denied":
         fixes.append(
-            f"UMBADIVE.app cannot hear you: the microphone is off for UMBA DIVE. Open {SETTINGS} > Microphone and "
+            f"UMBA DIVE.app cannot hear you: the microphone is off for UMBA DIVE. Open {SETTINGS} > Microphone and "
             "turn on UMBA DIVE, or type your request instead."
         )
     if talk:
         fixes.append(
-            f"UMBADIVE.app's talk shortcut does not work: {talk} Pick another in UMBA DIVE > Settings > Shortcuts."
+            f"UMBA DIVE.app's talk shortcut does not work: {talk} Pick another in UMBA DIVE > Settings > Shortcuts."
         )
     return lines, fixes
 

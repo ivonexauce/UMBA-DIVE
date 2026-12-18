@@ -56,13 +56,17 @@ def codex(tmp_path, monkeypatch):
     exe.parent.mkdir()
     settings = tmp_path / "stub-settings.json"
     log = tmp_path / "codex.jsonl"
+    # A #! interpreter path cannot contain a space (a checkout folder may),
+    # so link Python under a path without one.
+    python_link = tmp_path / "bin" / "python"
+    python_link.symlink_to(sys.executable)
     exe.write_text(
-        f"#!{sys.executable}\nimport json, os, runpy\n"
+        f"#!{python_link}\nimport json, os, runpy\n"
         f"os.environ.update(json.load(open({str(settings)!r}, encoding='utf-8')))\n"
         f"runpy.run_path({str(STUB)!r}, run_name='__main__')\n",
         encoding="utf-8",
     )
-    exe.chmod(exe.stat().st_mode | stat.S_IXUSR)
+    exe.chmod(exe.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
 
     def mode(value):
         settings.write_text(json.dumps({"CODEX_STUB_LOG": str(log), "CODEX_STUB_MODE": value}), encoding="utf-8")
@@ -161,18 +165,18 @@ def test_relative_empty_and_current_folder_path_entries_never_run(tmp_path, monk
 
 
 def test_a_cloned_repo_config_cannot_choose_the_codex_binary(tmp_path, monkeypatch, capsys):
-    import freefall.config as config
+    import umbadive.config as config
 
     planted = make_exe(tmp_path / "repo/tools/codex")
     monkeypatch.setattr(config, "CONFIG_PATHS", [tmp_path / "none.toml", config.CWD_CONFIG])
     monkeypatch.chdir(tmp_path / "repo")
-    (tmp_path / "repo/freefall.toml").write_text(
+    (tmp_path / "repo/umbadive.toml").write_text(
         f'codex_bin = {json.dumps(str(planted))}\ncodex_effort = "medium"\n', encoding="utf-8"
     )
     cfg = config.load_config()
     assert cfg.codex_bin == "" and cfg.codex_effort == "medium"  # harmless settings still apply
     assert "codex_bin" in capsys.readouterr().err
-    assert config.load_config(tmp_path / "repo/freefall.toml").codex_bin == str(planted)  # explicit --config
+    assert config.load_config(tmp_path / "repo/umbadive.toml").codex_bin == str(planted)  # explicit --config
 
 
 @posix_only
@@ -663,7 +667,7 @@ PLAN_MODEL_ERROR = json.dumps(
     "model, hint",
     [
         ("", "Codex used the model in its own settings"),
-        ("gpt-6.1-terra", 'Freefall asked Codex for "gpt-6.1-terra". Set the model to "default"'),
+        ("gpt-6.1-terra", 'UMBA DIVE asked Codex for "gpt-6.1-terra". Set the model to "default"'),
     ],
 )
 def test_a_model_the_plan_does_not_offer_reads_plainly_and_says_what_to_do(model, hint):

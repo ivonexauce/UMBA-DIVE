@@ -194,7 +194,7 @@ def detect(
 
 
 def summary(found: dict[str, str]) -> list[str]:
-    """Plain lines for `freefall doctor`: what is signed in and what Freefall does with it."""
+    """Plain lines for `umbadive doctor`: what is signed in and what UMBA DIVE does with it."""
     words = {
         SIGNED_IN: "signed in",
         API_KEY_ONLY: "signed in with an API key",

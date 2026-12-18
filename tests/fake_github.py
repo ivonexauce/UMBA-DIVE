@@ -25,11 +25,11 @@ from urllib.parse import urlsplit
 
 from umbadive.update import FEED_REPO as REPO  # the one place the feed repo is named
 
-MANIFEST = "freefall-update.json"
+MANIFEST = "umbadive-update.json"
 NAMES = {
-    "macos-arm64": "Freefall-macOS.dmg",
-    "windows-x64": "Freefall-windows-x64.msi",
-    "linux-x86_64": "Freefall-linux-x86_64.AppImage",
+    "macos-arm64": "UMBA-DIVE.dmg",
+    "windows-x64": "UMBA-DIVE-windows-x64.msi",
+    "linux-x86_64": "UMBA-DIVE-linux-x86_64.AppImage",
 }
 
 

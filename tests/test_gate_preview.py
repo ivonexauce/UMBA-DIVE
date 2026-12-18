@@ -19,7 +19,7 @@ def planner(monkeypatch, *lines):
             for line in lines:
                 yield line + "\n"
 
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: Planner())
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: Planner())
 
 
 async def run_task(mode="dry-run", approve=True, stop_when=None):
@@ -114,7 +114,7 @@ def turns(monkeypatch, *replies):
             for line in replies[len(calls) - 1] if len(calls) <= len(replies) else ['done "ok"']:
                 yield line + "\n"
 
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: Planner())
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: Planner())
 
 
 def test_a_sent_line_is_never_withdrawn(monkeypatch):

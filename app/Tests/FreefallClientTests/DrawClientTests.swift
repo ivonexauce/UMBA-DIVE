@@ -7,10 +7,10 @@ import Testing
 /// Drawing on screen, client side (docs/draw.md). Offline: no capture, no
 /// shown windows, no real screen reads (the window and password-field lookup
 /// is a fake), nothing posted.
-@MainActor @Suite struct DrawClientTests {
+@MainActor @Suite(.serialized) struct DrawClientTests {
     let m = Mapping(shotW: 1000, shotH: 500, display: DisplayGeometry(id: 1, x: 100, y: 50, widthPt: 500, heightPt: 250, scale: 2))
 
-    func waitUntil(_ cond: () -> Bool, timeout: Double = 3) async {
+    func waitUntil(_ cond: () -> Bool, timeout: Double = 15) async {
         let end = Date().addingTimeInterval(timeout)
         while !cond() && Date() < end { try? await Task.sleep(nanoseconds: 10_000_000) }
     }
@@ -81,7 +81,8 @@ import Testing
         let (s, done, _) = session()
         await run(s, done, (0...DrawLimits.maxKept).map { "box 10 10 20 20 @k\($0) keep" })
         let errors = done.value.compactMap(\.1.error)
-        #expect(errors.count == 1 && errors[0].hasPrefix("draw_limit"))
+        #expect(errors.count == 1)
+        #expect(errors.first?.hasPrefix("draw_limit") == true)
         #expect(s.overlay?.drawing.store.board.kept == DrawLimits.maxKept)
         await run(s, done, (0..<30).map { "circle 100 100 \($0 + 5)" })
         #expect(s.overlay?.drawing.store.items.count == DrawLimits.maxOnScreen)

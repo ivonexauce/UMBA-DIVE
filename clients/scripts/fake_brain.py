@@ -13,8 +13,8 @@ import sys
 
 from websockets.asyncio.server import serve
 
-from freefall.config import Config
-from freefall.server import Hub, take_owner_token
+from umbadive.config import Config
+from umbadive.server import Hub, take_owner_token
 
 
 async def main(args) -> None:

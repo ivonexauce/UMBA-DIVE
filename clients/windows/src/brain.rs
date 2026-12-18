@@ -18,7 +18,7 @@ use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-use freefall_client_core::owner::{self, Place};
+use umbadive_client_core::owner::{self, Place};
 
 /// How long a brain may take to listen. Its first start can be slow while
 /// Windows scans the files; the Start menu entry waits as long.
@@ -27,20 +27,20 @@ pub const START_WAIT: Duration = Duration::from_secs(60);
 const KEEP_LINES: usize = 200;
 
 /// The bundled brain's Python for the client at `exe`:
-/// `<install>\bin\freefall-windows.exe` -> `<install>\brain\python\python.exe`.
+/// `<install>\bin\umbadive-windows.exe` -> `<install>\brain\python\python.exe`.
 /// None outside an install (a cargo build, a copied binary).
 pub fn bundled_python(exe: &Path) -> Option<PathBuf> {
     let python = exe.parent()?.parent()?.join("brain").join("python").join("python.exe");
     python.is_file().then_some(python)
 }
 
-/// The brain command `freefall-brain.cmd` runs, on `addr`.
+/// The brain command `umbadive-brain.cmd` runs, on `addr`.
 /// `token`: the owner token the brain proves to this client.
 pub fn command(python: &Path, addr: SocketAddr, token: &str) -> Command {
     let mut cmd = Command::new(python);
     // -I: isolated, so user site-packages, PYTHONPATH and PYTHONUSERBASE
-    // cannot load code into the brain (as freefall-brain.cmd).
-    cmd.args(["-I", "-B", "-m", "freefall.cli", "serve", "--host"])
+    // cannot load code into the brain (as umbadive-brain.cmd).
+    cmd.args(["-I", "-B", "-m", "umbadive.cli", "serve", "--host"])
         .arg(addr.ip().to_string())
         .arg("--port")
         .arg(addr.port().to_string())
@@ -209,7 +209,7 @@ const PROBE_WAIT: Duration = Duration::from_secs(1);
 /// that brain must prove it. Otherwise,
 /// in an install, start the bundled brain with a fresh owner token when
 /// nothing listens at `url`, or on the next free port when another program
-/// (not a Freefall brain) holds it. A Freefall brain someone else runs is
+/// (not a UMBA DIVE brain) holds it. A UMBA DIVE brain someone else runs is
 /// used as it is, unverified. Outside an install nothing is started.
 pub fn ensure(url: &str, exe: &Path, wait: Duration) -> Result<Ensured, String> {
     ensure_with(url, exe, wait, owner::from_env(url))
@@ -222,7 +222,7 @@ pub fn ensure_with(url: &str, exe: &Path, wait: Duration, launcher: Option<Strin
         url: url.to_string(),
         owner_token: None,
     };
-    let addr = freefall_client_core::transport::loopback_addr(url)?;
+    let addr = umbadive_client_core::transport::loopback_addr(url)?;
     // The launcher's brain, while it still listens. If it has gone (its
     // window was closed), start our own below with a fresh token, as when no
     // launcher was involved.
@@ -257,9 +257,9 @@ pub fn ensure_with(url: &str, exe: &Path, wait: Duration, launcher: Option<Strin
 
 /// The hint added to "cannot reach the brain" when this client did not
 /// start one (no bundled brain next to it, or a brain that stopped).
-pub const START_HINT: &str = "Start the brain first: run freefall-brain.cmd in another terminal and leave it open, \
-     or start Freefall from the Start menu. If you pass --brain with another port, give the brain the same port \
-     (freefall-brain.cmd --port N).";
+pub const START_HINT: &str = "Start the brain first: run umbadive-brain.cmd in another terminal and leave it open, \
+     or start UMBA DIVE from the Start menu. If you pass --brain with another port, give the brain the same port \
+     (umbadive-brain.cmd --port N).";
 
 #[cfg(test)]
 mod tests {
@@ -272,20 +272,20 @@ mod tests {
 
     #[test]
     fn the_bundled_python_is_one_folder_above_bin() {
-        let root = std::env::temp_dir().join(format!("freefall-brain-layout-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("umbadive-brain-layout-{}", std::process::id()));
         let python = root.join("brain").join("python");
         std::fs::create_dir_all(&python).unwrap();
         std::fs::create_dir_all(root.join("bin")).unwrap();
-        let exe = root.join("bin").join("freefall-windows.exe");
+        let exe = root.join("bin").join("umbadive-windows.exe");
         assert_eq!(bundled_python(&exe), None, "no python.exe yet");
         std::fs::write(python.join("python.exe"), b"").unwrap();
         assert_eq!(bundled_python(&exe), Some(python.join("python.exe")));
-        assert_eq!(bundled_python(Path::new("freefall-windows.exe")), None);
+        assert_eq!(bundled_python(Path::new("umbadive-windows.exe")), None);
         std::fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]
-    fn the_command_is_freefall_brain_cmd_on_the_clients_port() {
+    fn the_command_is_umbadive_brain_cmd_on_the_clients_port() {
         let addr: SocketAddr = "127.0.0.1:8799".parse().unwrap();
         let cmd = command(Path::new("python.exe"), addr, &"a".repeat(64));
         let args: Vec<_> = cmd.get_args().map(|a| a.to_string_lossy().into_owned()).collect();
@@ -295,7 +295,7 @@ mod tests {
                 "-I",
                 "-B",
                 "-m",
-                "freefall.cli",
+                "umbadive.cli",
                 "serve",
                 "--host",
                 "127.0.0.1",
@@ -312,7 +312,7 @@ mod tests {
 
     #[test]
     fn nothing_starts_outside_an_install_or_when_a_brain_listens() {
-        let exe = Path::new("freefall-windows.exe");
+        let exe = Path::new("umbadive-windows.exe");
         let addr = free_addr();
         assert!(
             ensure(&format!("ws://{addr}/v1/session"), exe, START_WAIT)
@@ -330,7 +330,7 @@ mod tests {
 
     #[test]
     fn a_launcher_token_is_used_only_while_its_brain_listens() {
-        let exe = Path::new("freefall-windows.exe");
+        let exe = Path::new("umbadive-windows.exe");
         let token = Some("a".repeat(64));
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let url = format!("ws://{}/v1/session", listener.local_addr().unwrap());
@@ -366,7 +366,7 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn a_brain_that_exits_at_once_reports_its_own_output() {
-        let cmd = sh("echo 'brain python: test'; echo 'ModuleNotFoundError: No module named freefall' >&2; exit 3");
+        let cmd = sh("echo 'brain python: test'; echo 'ModuleNotFoundError: No module named umbadive' >&2; exit 3");
         let addr = free_addr();
         let err = StartedBrain::start(cmd, addr, START_WAIT).err().unwrap();
         assert!(
@@ -374,7 +374,7 @@ mod tests {
             "{err}"
         );
         assert!(
-            err.contains("\nbrain: ModuleNotFoundError: No module named freefall"),
+            err.contains("\nbrain: ModuleNotFoundError: No module named umbadive"),
             "{err}"
         );
         assert!(err.contains("\nbrain: brain python: test"), "{err}");

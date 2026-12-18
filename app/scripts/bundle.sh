@@ -109,7 +109,11 @@ make_app() {
   app="$OUT/$name.app"
   rm -rf "$app"
   mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-  cp "$BIN/$exe" "$app/Contents/MacOS/$name"
+  # The SwiftPM executable product keeps its legacy name FreefallApp; the
+  # bundle's user-visible executable is UMBADIVE (CFBundleExecutable).
+  src="$exe"
+  [ "$exe" = UMBADIVE ] && src=FreefallApp
+  cp "$BIN/$src" "$app/Contents/MacOS/$exe"
   cp "$plist" "$app/Contents/Info.plist"
   if [ -n "$icon" ]; then
     cp "$icon" "$app/Contents/Resources/$(basename "$icon")"
@@ -120,6 +124,9 @@ make_app() {
     cp ../src/umbadive/model_picks.json "$app/Contents/Resources/model_picks.json"
     # The UMBA lion brand mark used in the popover header, About and Share views.
     cp Resources/umba-mark.png "$app/Contents/Resources/umba-mark.png"
+    # Upstream MIT license and attribution travel with the shipped app.
+    cp ../LICENSE "$app/Contents/Resources/LICENSE"
+    cp ../NOTICE "$app/Contents/Resources/NOTICE"
   fi
   printf 'APPL????' > "$app/Contents/PkgInfo"
   if [ -n "$SIGN_ID" ]; then

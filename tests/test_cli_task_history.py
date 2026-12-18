@@ -11,7 +11,7 @@ from test_voice_local import _fake_capture
 def run_request(monkeypatch, tmp_path, title, script, *, max_turns=3):
     _fake_capture(monkeypatch)
     planner = script if isinstance(script, FakeProvider) else FakeProvider(script=script)
-    monkeypatch.setattr("freefall.providers.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.providers.get_provider", lambda *_: planner)
     cfg = cli.Config(
         provider="fake:scripted",
         decider="fake",

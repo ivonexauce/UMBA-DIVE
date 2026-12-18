@@ -1,9 +1,9 @@
-"""The agent must not start a second Freefall agent by typing its CLI into a
+"""The agent must not start a second UMBA DIVE agent by typing its CLI into a
 terminal (public #63). On a real Windows run under `--live`, `open` failed and
 the model typed the `freefall run --live --yes-live ...` command it saw on
 screen into a terminal, then pressed Return, at risk 0.
 
-A typed Freefall command that can act (run, serve, connect, mcp) asks. One
+A typed UMBA DIVE command (or a legacy Freefall command) that can act (run, serve, connect, mcp) asks. One
 that also turns the new agent's checks off (--yes-live, --no-confirm, any
 prefix the CLI accepts, or `connect --confirmations off`) is refused. The
 fake decider scores every action 0 (as in the report), so no model is called.
@@ -35,6 +35,10 @@ DENY = [
     "cd ~; freefall run --live --yes-live --text hi",
     "true && freefall run --live --no-confirm --text hi",
     "umbadive-client connect --mode drive --confirmations off",
+    "umbadive run --live --yes-live --text hi",
+    "umbadive connect --mode drive --confirmations=off",
+    "python3 -m umbadive.cli run --live --yes-live --text hi",
+    "UMBADIVE run --LIVE --NO-CONFIRM --text hi",
     "freefall connect --mode drive --confirmations=off",
     "freefall connect --mode drive --drive-consent --confirm yes",  # a headless client then says yes to every confirmation
     # Separators inside the quoted task text do not end the command.
@@ -42,7 +46,7 @@ DENY = [
     'freefall run --live --text "open Notes; type a, b & c" --yes-live',
     # An interpreter by path, and the -m form with .cli the app itself uses.
     ".venv/bin/python -m freefall run --live --yes-live",
-    "/usr/bin/python3 -I -B -m freefall.cli run --live --no-confirm",
+    "/usr/bin/python3 -I -B -m umbadive.cli run --live --no-confirm",
     "echo hi\nfreefall run --live --yes-live --text hi",  # not freefall: the export renames \bosk\b only
     "`freefall run --live --yes-live --text hi`",  # raw Markdown pasted into a shell substitutes it
     "cd x; (freefall run --live --yes-live --text hi)",
@@ -58,8 +62,11 @@ CONFIRM = [
     "uvx freefall serve",
     "freefall serve --port 8765",
     "umbadive-client connect --mode drive",
+    "umbadive run --live --text hi",
+    "umbadive mcp",
+    "uvx umbadive serve",
     "freefall mcp",
-    "python3 -I -B -u -m freefall.cli serve --host 127.0.0.1",
+    "python3 -I -B -u -m umbadive.cli serve --host 127.0.0.1",
     # In prose, Markdown code or a docs table the command asks; only the start
     # of a shell command (a line, or after ; & | $( ) refuses.
     "| Command line `freefall run` | Dry-run; `--live` posts real input after you type `live` | `--yes-live` skips that prompt |",
@@ -75,6 +82,10 @@ CONFIRM = [
 
 ALLOW = [
     "Freefall is a Mac app",
+    "UMBA DIVE is a Mac app",
+    "umbadive doctor",
+    "umbadive --version",
+    "open UMBA DIVE.app",
     "freefall doctor",
     "freefall --version",
     "freefall://ask?text=hi",
@@ -124,6 +135,7 @@ def test_ordinary_text_mentioning_freefall_is_not_flagged(monkeypatch, text):
     [
         '& "D:\\tools\\freefall\\bin\\freefall.exe" run --live --yes-live --text hi',
         '& "D:\\Program Files\\Freefall\\freefall.exe" run --live --yes-live --text hi',
+        '& "D:\\tools\\umbadive\\umbadive.exe" run --live --yes-live --text hi',
     ],
 )
 def test_the_windows_path_form_is_refused_on_a_windows_client(monkeypatch, text):

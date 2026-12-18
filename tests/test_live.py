@@ -277,7 +277,7 @@ def test_openai_crops_cannot_outlive_their_screen(monkeypatch):
     cm = AsyncMock()
     first, second = AsyncMock(), AsyncMock()
     cm.__aenter__.side_effect = [first, second]
-    monkeypatch.setattr("freefall.live.openai.connect", Mock(return_value=cm))
+    monkeypatch.setattr("umbadive.live.openai.connect", Mock(return_value=cm))
 
     async def run():
         backend = OpenAIRealtimeBackend(api_key="k")
@@ -319,7 +319,7 @@ def local_session():
 @pytest.mark.parametrize("in_flight", [False, True])
 def test_live_wakes_on_a_matching_table_but_uses_fresh_coordinates(monkeypatch, in_flight):
     # Make polling too late to pass, without relying on sub-250 ms scheduling.
-    monkeypatch.setattr("freefall.live.resolve.AX_POLL_S", 30)
+    monkeypatch.setattr("umbadive.live.resolve.AX_POLL_S", 30)
 
     async def run():
         s, _ = local_session()
@@ -411,7 +411,7 @@ def test_provider_disconnect_releases_live_session_for_restart():
 def test_live_close_finishes_cancelled_delegate(monkeypatch, text, disconnect):
     from umbadive.providers.fake import FakeProvider
 
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: FakeProvider(script="wait 100\n"))
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: FakeProvider(script="wait 100\n"))
 
     async def run():
         s, _ = local_session()
@@ -449,7 +449,7 @@ def test_live_close_finishes_cancelled_delegate(monkeypatch, text, disconnect):
 
 
 def test_live_ignores_unchanged_and_unrelated_tables(monkeypatch):
-    monkeypatch.setattr("freefall.live.resolve.AX_POLL_S", 30)
+    monkeypatch.setattr("umbadive.live.resolve.AX_POLL_S", 30)
 
     async def run():
         store = ElementStore()

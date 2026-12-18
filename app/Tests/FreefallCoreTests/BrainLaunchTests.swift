@@ -119,7 +119,7 @@ import Testing
         #expect(BrainLaunch.localEndpoint("not a url") == nil)
     }
 
-    let app = "/src/umbadive/app/build/UMBADIVE.app"
+    let app = "/src/umbadive/app/build/UMBA DIVE.app"
 
     func command(_ install: BrainLaunch.Install?, files: Set<String>) throws -> BrainLaunch.Command {
         try BrainLaunch.command(install: install, bundlePath: app, uvCandidates: ["/u/.local/bin/uv", "/opt/homebrew/bin/uv"],
@@ -137,7 +137,7 @@ import Testing
 
     @Test func prefersTheBrainBundledInTheApp() throws {
         let bundled = BrainLaunch.bundledPython(bundlePath: app)
-        #expect(bundled == "/src/umbadive/app/build/UMBADIVE.app/Contents/Resources/brain/python/bin/python3")
+        #expect(bundled == "/src/umbadive/app/build/UMBA DIVE.app/Contents/Resources/brain/python/bin/python3")
         // Even with a recorded venv and a repo next to the app, the DMG build uses its own brain.
         let cmd = try command(.init(python: "/x/.venv/bin/python", root: "/x"),
                               files: [bundled, "/x/.venv/bin/python", "/x/pyproject.toml", "/src/umbadive/pyproject.toml"])
@@ -209,9 +209,9 @@ import Testing
     }
 
     @Test func fallsBackToUvThenExplains() throws {
-        let uv = try command(nil, files: ["/src/freefall/pyproject.toml", "/opt/homebrew/bin/uv"])
+        let uv = try command(nil, files: ["/src/umbadive/pyproject.toml", "/opt/homebrew/bin/uv"])
         #expect(uv.executable == "/opt/homebrew/bin/uv")
-        #expect(Array(uv.arguments.prefix(5)) == ["run", "--quiet", "--project", "/src/freefall", "python"])
+        #expect(Array(uv.arguments.prefix(5)) == ["run", "--quiet", "--project", "/src/umbadive", "python"])
         #expect(throws: BrainLaunch.LaunchError.notInstalled) { try command(nil, files: ["/opt/homebrew/bin/uv"]) }
         #expect(throws: BrainLaunch.LaunchError.notInstalled) { try command(.init(python: "/gone/python"), files: []) }
     }
@@ -219,7 +219,7 @@ import Testing
     @Test func explainsCommonFailuresInPlainWords() {
         #expect(BrainLaunch.explain(logTail: "ModuleNotFoundError: No module named 'websockets'", port: 8765).contains("make app"))
         #expect(BrainLaunch.explain(logTail: "error: port 8765 is already in use.", port: 8765).hasPrefix("Port 8765 is taken"))
-        #expect(BrainLaunch.explain(logTail: "PermissionError: ~/.freefall must be private (0700)", port: 1).contains("chmod 700"))
+        #expect(BrainLaunch.explain(logTail: "PermissionError: ~/.umbadive must be private (0700)", port: 1).contains("chmod 700"))
         #expect(BrainLaunch.explain(logTail: "boom\nValueError: bad provider\n\n", port: 1) == "The brain stopped: ValueError: bad provider")
         #expect(BrainLaunch.explain(logTail: "", port: 1).contains("brain.log"))
     }

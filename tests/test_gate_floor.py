@@ -72,7 +72,7 @@ async def replay(monkeypatch, elements, script, task, risk, platform="macos"):
     every confirmation."""
     monkeypatch.setenv("FREEFALL_FAKE_ANSWERS", f'{{"risk": {score(risk)}, "step_done": 1.0}}')
     planner = FakeProvider(script=[script])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: planner)
     ran, asked = [], []
     as_brain_host(monkeypatch, platform)
     async with client(decider="fake", platform=platform) as (ws, s):

@@ -336,7 +336,7 @@ def test_guide_answers_in_writing_and_draws(monkeypatch):
             "pen 10 40 30 0 speed=fast\n",
         ]
     )
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: planner)
 
     async def run():
         async with client() as (ws, s):
@@ -363,7 +363,7 @@ def test_guide_answers_in_writing_and_draws(monkeypatch):
 def test_a_client_without_draw_gets_only_v1_lines(monkeypatch):
     as_brain_host(monkeypatch, "macos")
     planner = FakeProvider(script=['box 4 10 80 16 "Here"\ncircle 40 18 12\nsay "done"\n'])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: planner)
 
     async def run():
         async with client(capabilities=("ax.query",), target=None) as (ws, s):
@@ -380,7 +380,7 @@ def test_a_client_without_draw_gets_only_v1_lines(monkeypatch):
 def test_a_refused_drawing_does_not_stop_the_run(monkeypatch):
     as_brain_host(monkeypatch, "macos")
     planner = FakeProvider(script=['box 4 10 80 16 "Password"\nbox 4 40 20 20\nsay "ok"\n'])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: planner)
 
     async def run():
         async with client(target=None) as (ws, s):
@@ -397,7 +397,7 @@ def test_a_refused_drawing_does_not_stop_the_run(monkeypatch):
 def test_over_the_limit_lines_never_reach_the_client(monkeypatch):
     as_brain_host(monkeypatch, "macos")
     planner = FakeProvider(script=["".join(f"box 1 1 5 5 @k{i} keep\n" for i in range(10)) + 'say "ok"\n'])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: planner)
 
     async def run():
         async with client(target=None) as (ws, s):
@@ -416,7 +416,7 @@ async def draw_event(ws, **data):
 def test_draw_events_become_feedback(monkeypatch):
     as_brain_host(monkeypatch, "macos")
     planner = FakeProvider(script=["box 4 10 80 16 @a keep\ninspect 0 0 10 10\n", 'say "ok"\n'])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: planner)
 
     async def run():
         async with client(target=None) as (ws, s):

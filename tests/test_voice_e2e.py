@@ -204,7 +204,7 @@ def wire(cfg, body, monkeypatch):
     from umbadive.server.session import HEADER
 
     planner = FakeProvider("scripted", SCRIPT)
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_a, **_k: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_a, **_k: planner)
     buf = io.BytesIO()
     Image.new("RGB", (320, 200), "white").save(buf, "JPEG")
 
@@ -358,7 +358,7 @@ def test_cloud_speech_names_openai_and_sends_the_audio_once(offline, monkeypatch
         return httpx.Response(200, json={"text": RECORDED["en_open_type"]})
 
     monkeypatch.setattr(
-        "freefall.audio.stt.client", lambda base_url="": httpx.AsyncClient(transport=httpx.MockTransport(handler))
+        "umbadive.audio.stt.client", lambda base_url="": httpx.AsyncClient(transport=httpx.MockTransport(handler))
     )
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-0000000000000000")
     cfg = Config(provider="fake:scripted", decider="local", stt="openai:gpt-4o-mini-transcribe", stt_language="en")

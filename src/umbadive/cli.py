@@ -401,7 +401,7 @@ APP_PROVIDERS = {
     "local": "ollama",
     "demo": "fake",
 }
-# Set by Freefall.app on the brain it starts: the key env var names it supplied
+# Set by UMBA DIVE.app on the brain it starts: the key env var names it supplied
 # from the Keychain (names only, never values). Present = the app started us.
 APP_KEYS_ENV = "FREEFALL_APP_KEYS"
 
@@ -420,7 +420,7 @@ def _run_quiet(argv: list[str]):
 
 
 def app_selection(run=_run_quiet) -> tuple[str | None, bool | None]:
-    """(provider picked in Freefall.app, is its key saved in the Keychain).
+    """(provider picked in UMBA DIVE.app, is its key saved in the Keychain).
 
     Reads the app's settings and asks the Keychain whether an item exists
     (`security find-generic-password` without -g/-w: attributes only, the key
@@ -454,19 +454,19 @@ def selected_key_report(cfg: Config, app_provider: str | None, app_key_saved: bo
     if app_provider:
         account = KEY_ENV_FOR.get(APP_PROVIDERS.get(app_provider.lower(), ""))
         if account is None:
-            lines.append(f"UMBADIVE.app uses {app_provider}, which needs no key.")
+            lines.append(f"UMBA DIVE.app uses {app_provider}, which needs no key.")
         elif app_key_saved:
             lines.append(
-                f"UMBADIVE.app uses {app_provider}. Its key {account} is saved in the Keychain and goes "
+                f"UMBA DIVE.app uses {app_provider}. Its key {account} is saved in the Keychain and goes "
                 "only to the brain the app starts. A brain you start here reads this terminal instead."
             )
         elif app_key_saved is False:
             lines.append(
-                f"FAIL: UMBADIVE.app uses {app_provider}, but no {account} is saved in the app yet, so every "
+                f"FAIL: UMBA DIVE.app uses {app_provider}, but no {account} is saved in the app yet, so every "
                 "request in the app fails. Paste it in UMBA DIVE > Settings > Models."
             )
         else:
-            lines.append(f"UMBADIVE.app uses {app_provider}; could not check the Keychain for {account}.")
+            lines.append(f"UMBA DIVE.app uses {app_provider}; could not check the Keychain for {account}.")
     return lines
 
 
@@ -510,11 +510,11 @@ def doctor_fixes(
 ) -> list[str]:
     """Plain-word fixes for what `doctor` found. Empty list = nothing to fix.
 
-    `app` is app_selection(): the provider picked in UMBADIVE.app and whether
+    `app` is app_selection(): the provider picked in UMBA DIVE.app and whether
     its key is saved. A keyed provider with no key fails every request, so it
     is always a fix, never "All good".
 
-    `app_installed`: UMBADIVE.app is on this Mac. The terminal's permissions
+    `app_installed`: UMBA DIVE.app is on this Mac. The terminal's permissions
     are then not fixes (they only matter for `umbadive run` in this terminal, and
     turning them on does nothing for the app); see terminal_permission_fixes."""
     fixes: list[str] = [] if app_installed else terminal_permission_fixes(perms, host_app)
@@ -593,7 +593,7 @@ def _model_fixes(
         fix = f"The configured model {cfg.provider} needs {env}, which is not set. Set {env} in your environment{hint}."
         app_name = app[0]
         if app_name and APP_PROVIDERS.get(app_name.lower()) != key_vendor:
-            fix += f" This is only for a brain you start in this terminal: UMBADIVE.app uses {app_name}."
+            fix += f" This is only for a brain you start in this terminal: UMBA DIVE.app uses {app_name}."
         fixes.append(fix)
     elif vendor in LOCAL_SERVERS and vendor not in local_up:
         name, start = LOCAL_SERVERS[vendor]
@@ -614,7 +614,7 @@ def _model_fixes(
     app_account = KEY_ENV_FOR.get(APP_PROVIDERS.get((app_name or "").lower(), ""))
     if app_name and app_account and app_key_saved is False:
         fixes.append(
-            f"UMBADIVE.app uses {app_name}, which needs {app_account}, but none is saved in the app, so "
+            f"UMBA DIVE.app uses {app_name}, which needs {app_account}, but none is saved in the app, so "
             f"every request in the app fails. Paste the key in UMBA DIVE > Settings > Models, or pick "
             "Local there to use Ollama on this Mac with no key."
         )
@@ -827,7 +827,7 @@ def cmd_doctor(args) -> int:
     if sys.platform == "win32":
         how = "start with umbadive serve"
     else:
-        how = "UMBADIVE.app starts one by itself; by hand: umbadive serve"
+        how = "UMBA DIVE.app starts one by itself; by hand: umbadive serve"
     print_report("Brain on 127.0.0.1:8765: " + ("running" if brain_up else f"not running ({how})"), rest="  ")
     failed_pings = []
     if args.ping:
@@ -1537,7 +1537,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     lb.add_argument("--decider", help="decider for the safety gate and check (default from config)")
     lb.add_argument("--stt", help="speech-to-text for the planner path")
-    lb.add_argument("--freefall", help="path to the native client (default app/build/umbadive-client)")
+    lb.add_argument("--freefall", help="path to the native client (default app/build/umbadive-client; legacy flag name)")
     lb.add_argument("--fixture", help="path to FixtureApp.app (default app/build/FixtureApp.app)")
     lb.add_argument("--wav", help="request WAV (16-bit mono); default: generated with `say`")
     lb.add_argument("--timeout", type=float, default=40.0, help="seconds per run")
@@ -1579,11 +1579,11 @@ def build_parser() -> argparse.ArgumentParser:
     mcp.set_defaults(func=cmd_mcp)
     from .update import add_parser as add_update_parser
 
-    add_update_parser(sub)  # freefall update check|download (design: src/freefall/update.py)
+    add_update_parser(sub)  # umbadive update check|download (design: src/umbadive/update.py)
 
     notes = sub.add_parser("notes", help="per-app notes: instructions the model follows in one app only")
     notes.add_argument("--config", help="TOML config path")
-    notes.add_argument("--json", action="store_true", help="one JSON object (UMBADIVE.app reads it)")
+    notes.add_argument("--json", action="store_true", help="one JSON object (UMBA DIVE.app reads it)")
     nsub = notes.add_subparsers(dest="notes_cmd")
     nsub.add_parser("list", help="show every app's notes (the default)")
     na = nsub.add_parser("add", help='add a note for an app: umbadive notes add Mail "Sign emails with Best, Sam"')
@@ -1669,7 +1669,7 @@ def cmd_notes(args) -> int:
 
 
 def _notes_json(args, cfg, store) -> int:
-    """One JSON object for UMBADIVE.app (Settings > Privacy): the outcome, the
+    """One JSON object for UMBA DIVE.app (Settings > Privacy): the outcome, the
     app name the notes are stored under, every app's notes, and whether notes
     are sent at all. Exit 0 when the action worked. ASCII only (\\u escapes,
     which Swift decodes): the output survives any locale's stdout encoding."""
@@ -1726,7 +1726,7 @@ def serve_notes(cfg: Config) -> list[str]:
         env = KEY_ENV_FOR.get(key_vendor or "", f"a {key_vendor} key")
         if from_app is not None:
             notes.append(
-                f"model {cfg.provider} needs {env}, which is not saved in UMBADIVE.app: tasks will fail "
+                f"model {cfg.provider} needs {env}, which is not saved in UMBA DIVE.app: tasks will fail "
                 "until you paste it in Settings > Models or pick another model"
             )
         elif sys.platform == "win32":
@@ -1741,12 +1741,12 @@ def serve_notes(cfg: Config) -> list[str]:
                 f"{env}=... before starting this brain, or pick another model."
             )
             if sys.platform == "darwin":
-                note += " Keys saved in UMBADIVE.app reach only the brain the app starts"
+                note += " Keys saved in UMBA DIVE.app reach only the brain the app starts"
             notes.append(note)
     elif key_vendor is not None:
         src = cfg.api_key_source(key_vendor)
         supplied = set(filter(None, (from_app or "").split(",")))
-        where = "from UMBADIVE.app (Keychain)" if src in supplied else "from this environment"
+        where = "from UMBA DIVE.app (Keychain)" if src in supplied else "from this environment"
         notes.append(f"model {cfg.provider} uses {src}, {where}")
     from .audio.stt import LOCAL_VENDOR, LocalURLError, language_name, loopback_url
 
@@ -1784,7 +1784,7 @@ def interpreter_line(executable: str | None = None, prefix: str | None = None, b
 
 
 def exit_with_app(stdin=None) -> None:
-    """UMBADIVE.app keeps our stdin open; when the app goes away (even a crash
+    """UMBA DIVE.app keeps our stdin open; when the app goes away (even a crash
     or force quit) stdin closes and the brain it started exits with it, so a
     stale brain with old keys never outlives the app."""
     import signal

@@ -1,9 +1,5 @@
 <h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/umba-logo-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/umba-logo-light.png">
-    <img src="assets/umba-logo-light.png" alt="UMBA DIVE" width="140" height="140">
-  </picture>
+  <img src="assets/umba-logo-full.png" alt="UMBA DIVE" width="360">
 </h1>
 
 <p align="center">
@@ -17,7 +13,7 @@
 <p align="center"><b>UMBA DIVE — premium enterprise voice-and-screen agent by UMBA Consulting Engineers. Talk, it clicks.</b></p>
 
 <p align="center">
-  <img src="assets/freefall-hook-talk-small.gif" alt="UMBA DIVE in motion: you say what you want, and the companion flies to the right spot on screen and does it." width="420">
+  <img src="assets/umbadive-hook-talk-small.gif" alt="UMBA DIVE in motion: you say what you want, and the companion flies to the right spot on screen and does it." width="420">
 </p>
 
 UMBA DIVE is a voice and screen agent for Mac, Windows and Linux (Windows and Linux in preview) that works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine. It streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.
@@ -27,7 +23,7 @@ UMBA DIVE is a voice and screen agent for Mac, Windows and Linux (Windows and Li
 Version 0.3.0 (17 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/ivonexauce/UMBA-DIVE/releases/latest).
 
 <p>
-  <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/latest/download/UMBADIVE.dmg"><img src="https://img.shields.io/badge/Download-UMBA%20DIVE%20for%20macOS-black?style=for-the-badge&logo=apple" alt="Download UMBA DIVE for macOS (DMG)"></a>
+  <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/latest/download/UMBA-DIVE.dmg"><img src="https://img.shields.io/badge/Download-UMBA%20DIVE%20for%20macOS-black?style=for-the-badge&logo=apple" alt="Download UMBA DIVE for macOS (DMG)"></a>
 </p>
 
 <p align="center">
@@ -93,9 +89,9 @@ cat ~/Library/Application\ Support/UMBA\ DIVE/readiness.json   # an empty proble
 make doctor                                                  # source checkout only
 ```
 
-The app writes `readiness.json` when it opens and on every request (permissions, whether the model key is saved, the talk shortcut; never a key or your text). In `make doctor`, the section **UMBADIVE.app's own permissions** is the one that counts; the permissions at the top belong to the terminal and matter only for `umbadive run` there. If a request does nothing, the answer card names the missing permission and where to turn it on.
+The app writes `readiness.json` when it opens and on every request (permissions, whether the model key is saved, the talk shortcut; never a key or your text). In `make doctor`, the section **UMBA DIVE.app's own permissions** is the one that counts; the permissions at the top belong to the terminal and matter only for `umbadive run` there. If a request does nothing, the answer card names the missing permission and where to turn it on.
 
-**Linux x86_64 preview.** The one-line installer puts the AppImage in `~/.local/bin/umbadive`. Running it without arguments checks the connection and exits. For a downloaded AppImage, run `chmod +x UMBADIVE-x86_64.AppImage` and replace `umbadive` below with `./UMBADIVE-x86_64.AppImage`.
+**Linux x86_64 preview.** The one-line installer puts the AppImage in `~/.local/bin/umbadive`. Running it without arguments checks the connection and exits. For a downloaded AppImage, run `chmod +x UMBA-DIVE-x86_64.AppImage` and replace `umbadive` below with `./UMBA-DIVE-x86_64.AppImage`.
 
 To try the offline demo with a simulated screen, use two terminals. Start with no other UMBA DIVE brain running.
 
@@ -121,7 +117,7 @@ text provider and defaults for the others. To test just one model, use
 ## How it works
 
 <p align="center">
-  <img src="assets/freefall-feature-how-it-works.png" alt="How UMBA DIVE works: the screen stream and voice feed a planner model that writes one command per line, a fast decision model answers quick questions, each line passes a safety gate and goes to the executor on your Mac, and fresh frames flow back. Esc twice stops everything; touching the mouse or keyboard pauses it.">
+  <img src="assets/umbadive-feature-how-it-works.png" alt="How UMBA DIVE works: the screen stream and voice feed a planner model that writes one command per line, a fast decision model answers quick questions, each line passes a safety gate and goes to the executor on your Mac, and fresh frames flow back. Esc twice stops everything; touching the mouse or keyboard pauses it.">
 </p>
 
 ```mermaid
@@ -141,9 +137,9 @@ flowchart LR
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/freefall-readme-hero-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/freefall-readme-hero-light.png">
-    <img src="assets/freefall-readme-hero-light.png" alt="Talk, it clicks. A spoken request, &quot;Find Jev in Directory&quot;, and the UMBA DIVE companion moving to the search field of a contacts app on a Mac.">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/umbadive-readme-hero-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/umbadive-readme-hero-light.png">
+    <img src="assets/umbadive-readme-hero-light.png" alt="Talk, it clicks. A spoken request, &quot;Find Jev in Directory&quot;, and the UMBA DIVE companion moving to the search field of a contacts app on a Mac.">
   </picture>
 </p>
 
@@ -178,7 +174,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"            # add ,voice for the microphone: ".[dev,voice]"
 ```
 
-For the command line only, grant Screen Recording, Accessibility and Input Monitoring to the terminal you run it from (the Mac app needs them on UMBA DIVE itself), then check your setup. `doctor` shows the terminal's permissions and UMBADIVE.app's own, which API keys it can see (names only, never values), the selected model and whether its key is available (here, and in the app), and which models answer, then lists what to fix in plain words, with the exact System Settings page to open:
+For the command line only, grant Screen Recording, Accessibility and Input Monitoring to the terminal you run it from (the Mac app needs them on UMBA DIVE itself), then check your setup. `doctor` shows the terminal's permissions and UMBA DIVE.app's own, which API keys it can see (names only, never values), the selected model and whether its key is available (here, and in the app), and which models answer, then lists what to fix in plain words, with the exact System Settings page to open:
 
 ```bash
 umbadive doctor
@@ -251,17 +247,17 @@ Live mode is a preview. Results with real models are still being measured, and t
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/freefall-app-popover-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/freefall-app-popover-light.png">
-    <img src="assets/freefall-app-popover-light.png" alt="The UMBA DIVE menu-bar popover: a field to ask UMBA DIVE to do something with a Control-Space hint, the Dry-run, Background and Drive mode switch, and a running task, Search for Jev, with its finished steps, a Press Search step waiting 3 seconds, and a Stop button." width="360">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/umbadive-app-popover-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/umbadive-app-popover-light.png">
+    <img src="assets/umbadive-app-popover-light.png" alt="The UMBA DIVE menu-bar popover: a field to ask UMBA DIVE to do something with a Control-Space hint, the Dry-run, Background and Drive mode switch, and a running task, Search for Jev, with its finished steps, a Press Search step waiting 3 seconds, and a Stop button." width="360">
   </picture>
-  <img src="assets/freefall-app-onboarding-light.png" alt="UMBA DIVE onboarding, step 4 of 6: Pick a model, with a provider menu, the model name, a field to paste the key into the Keychain, and a link to use the Demo model instead." width="440">
+  <img src="assets/umbadive-app-onboarding-light.png" alt="UMBA DIVE onboarding, step 4 of 6: Pick a model, with a provider menu, the model name, a field to paste the key into the Keychain, and a link to use the Demo model instead." width="440">
 </p>
 
 UMBA DIVE for Mac is a menu-bar app in `app/` (Swift, macOS 14 or later). It captures the screen, streams it with your voice to the UMBA DIVE brain, and runs the brain's commands. Build it with the Command Line Tools; Xcode is not needed.
 
 ```bash
-make app                             # .venv brain + app/build/UMBADIVE.app, ad-hoc signed
+make app                             # .venv brain + app/build/UMBA DIVE.app, ad-hoc signed
 make app-debug                       # same with a faster debug build
 ```
 
@@ -301,7 +297,7 @@ If screen capture cannot start, the overlay says why. Check Screen Recording for
 **Four modes.** Pick one in the popover.
 
 <p align="center">
-  <img src="assets/freefall-feature-modes.png" alt="Three modes. Dry-run shows what it would do and clicks nothing. Background works inside the target app and your pointer never moves. Drive uses your real mouse and keyboard, and you move to take over. Esc twice stops everything.">
+  <img src="assets/umbadive-feature-modes.png" alt="Three modes. Dry-run shows what it would do and clicks nothing. Background works inside the target app and your pointer never moves. Drive uses your real mouse and keyboard, and you move to take over. Esc twice stops everything.">
 </p>
 
 | Mode | What it does | Your pointer | When you touch the mouse or keyboard |
@@ -316,13 +312,13 @@ In Drive and Dry-run, moving the mouse or typing can interrupt a request while t
 In every mode, **Esc twice** within one second stops everything. Actions that need your confirmation show a countdown pill with Cancel and Now:
 
 <p align="center">
-  <img src="assets/freefall-app-confirm-light.png" alt="A confirmation pill over a Directory window: Press Search in 30 seconds, with Cancel and Now buttons, while the paused UMBA DIVE companion waits on the Search button." width="600">
+  <img src="assets/umbadive-app-confirm-light.png" alt="A confirmation pill over a Directory window: Press Search in 30 seconds, with Cancel and Now buttons, while the paused UMBA DIVE companion waits on the Search button." width="600">
 </p>
 
 The companion shows what UMBA DIVE is doing at a glance:
 
 <p align="center">
-  <img src="assets/freefall-app-states-dark.png" alt="The UMBA DIVE companion in seven states: Idle follows your cursor, Listening shows rings that follow your voice, Thinking shimmers, Working flies and leaves a trail, Paused is amber and still, Error shakes once with a plain message, Done has landed and verified.">
+  <img src="assets/umbadive-app-states-dark.png" alt="The UMBA DIVE companion in seven states: Idle follows your cursor, Listening shows rings that follow your voice, Thinking shimmers, Working flies and leaves a trail, Paused is amber and still, Error shakes once with a plain message, Done has landed and verified.">
 </p>
 
 In Background mode, UMBA DIVE checks that Cmd+A selected the entire text field before replacing its contents.
@@ -411,7 +407,7 @@ Speech-to-text (`--stt`) for push to talk: `openai:gpt-4o-mini-transcribe` by de
 | `whisper:small` | 250 MB | 99 languages, weaker on single words |
 | `whisper:turbo` | 1.1 GB | 99 languages, slow on Intel Macs |
 
-In the app, download and pick one in Settings > Voice. From the command line: `umbadive speech-model install parakeet:v3`, then `umbadive serve --stt parakeet:v3`. The speech engine (ONNX Runtime, about 121 MB) comes with UMBADIVE.dmg; a source install adds it when its Python is 3.12 or 3.13 (`make app`, or `pip install -e '.[local-stt]'`). Nothing installs Python packages later: Settings > Voice only downloads the model. While a model here is in use, your voice stays on this Mac and Live mode stays off. Files come from Hugging Face, pinned to a revision and checked by SHA-256; a copy already downloaded by Handy is reused. After that, transcription is offline. Parakeet and Canary are by NVIDIA (CC BY 4.0), Whisper by OpenAI; the ONNX files are by istupakov and onnx-community.
+In the app, download and pick one in Settings > Voice. From the command line: `umbadive speech-model install parakeet:v3`, then `umbadive serve --stt parakeet:v3`. The speech engine (ONNX Runtime, about 121 MB) comes with UMBA-DIVE.dmg; a source install adds it when its Python is 3.12 or 3.13 (`make app`, or `pip install -e '.[local-stt]'`). Nothing installs Python packages later: Settings > Voice only downloads the model. While a model here is in use, your voice stays on this Mac and Live mode stays off. Files come from Hugging Face, pinned to a revision and checked by SHA-256; a copy already downloaded by Handy is reused. After that, transcription is offline. Parakeet and Canary are by NVIDIA (CC BY 4.0), Whisper by OpenAI; the ONNX files are by istupakov and onnx-community.
 
 To remove a downloaded model, run `umbadive speech-model remove <model>`, for example `umbadive speech-model remove parakeet:v3`. If Windows says a file is in use, close the program using the model and retry. The command prints `missing` once the model folder is gone.
 
@@ -443,7 +439,7 @@ Measured from the end of speech to feedback, the first action and the first answ
 ## UMBA DIVE compared
 
 <p align="center">
-  <img src="assets/freefall-feature-compare.png" alt="UMBA DIVE compared with the two products in the table below on open source, models, platforms and price. UMBA DIVE: MIT, any model, macOS, free apart from your model usage.">
+  <img src="assets/umbadive-feature-compare.png" alt="UMBA DIVE compared with the two products in the table below on open source, models, platforms and price. UMBA DIVE: MIT, any model, macOS, free apart from your model usage.">
 </p>
 
 | | UMBA DIVE | OpenAI Skydive | HeyClicky |
@@ -541,7 +537,7 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 ollama = "http://127.0.0.1:12345/v1"
 ```
 
-Replace the example URL with your gateway URL; for a gateway on another host, use HTTPS. The key goes only to that address, and `openai-compatible:<model>` keeps its own `OPENAI_COMPATIBLE_API_KEY`. To read the key from another variable, name it under `[keys]`, for example `ollama = "OPENAI_COMPATIBLE_API_KEY"`. The brain UMBADIVE.app starts gets only the keys saved in the app, which has no Ollama key field yet: use a brain you start yourself and turn off "Start the brain automatically" in Settings > Brain.
+Replace the example URL with your gateway URL; for a gateway on another host, use HTTPS. The key goes only to that address, and `openai-compatible:<model>` keeps its own `OPENAI_COMPATIBLE_API_KEY`. To read the key from another variable, name it under `[keys]`, for example `ollama = "OPENAI_COMPATIBLE_API_KEY"`. The brain UMBA DIVE.app starts gets only the keys saved in the app, which has no Ollama key field yet: use a brain you start yourself and turn off "Start the brain automatically" in Settings > Brain.
 
 **What leaves my Mac?** Your whole screen while UMBA DIVE runs (or one app's windows in Private mode), your voice while you hold the talk shortcut (⌃Space by default) or while Live is on, and the text of the app you are using, sent to the providers you picked. See [What leaves your computer](#what-leaves-your-computer). There is no telemetry. Pick a local model if nothing should leave the machine.
 
@@ -555,7 +551,7 @@ Replace the example URL with your gateway URL; for a gateway on another host, us
 
 **Windows or Linux?** Yes, in preview. Next to the Mac app, v0.3.0 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/ivonexauce/UMBA-DIVE/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
 
-<a id="intel-mac"></a>**Intel Mac?** Not supported, and not tested; UMBA DIVE says so plainly instead of failing. `UMBADIVE.dmg` is built for Apple silicon only. A source install (`make app`) stops at the `cryptography` package: since version 49 it ships no ready-made wheel for Intel Macs, so pip builds it, which needs a Rust toolchain and OpenSSL 3 (macOS only has LibreSSL). UMBA DIVE does not pin an older `cryptography` because those versions have known security advisories. To try anyway, at your own risk: install Rust with [rustup](https://rustup.rs) and OpenSSL 3 (for example Homebrew's `openssl@3` formula), then run `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and `make app` (the [cryptography install docs](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos) have the details). Other parts may still not work on an Intel Mac.
+<a id="intel-mac"></a>**Intel Mac?** Not supported, and not tested; UMBA DIVE says so plainly instead of failing. `UMBA-DIVE.dmg` is built for Apple silicon only. A source install (`make app`) stops at the `cryptography` package: since version 49 it ships no ready-made wheel for Intel Macs, so pip builds it, which needs a Rust toolchain and OpenSSL 3 (macOS only has LibreSSL). UMBA DIVE does not pin an older `cryptography` because those versions have known security advisories. To try anyway, at your own risk: install Rust with [rustup](https://rustup.rs) and OpenSSL 3 (for example Homebrew's `openssl@3` formula), then run `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and `make app` (the [cryptography install docs](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos) have the details). Other parts may still not work on an Intel Mac.
 
 ## Roadmap
 
@@ -574,8 +570,16 @@ Pull requests are welcome. Tests run offline with no network and no real input. 
 make test                     # Python tests, then Swift tests (CI runs the same on macOS)
 ```
 
+## Release and verification
+
+This checkout's local build, test, packaging and verification runbook is in [RELEASE.md](RELEASE.md). Installation steps are in [INSTALL.md](INSTALL.md), and the known limits of this unsigned local build are in [LIMITATIONS.md](LIMITATIONS.md).
+
+## Upstream attribution
+
+UMBA DIVE is a rebranded and independently maintained edition by UMBA Consulting Engineers of the open-source **Freefall** project (https://github.com/walidboulanouar/freefall), which is licensed under the MIT License. The original Freefall source code, copyright notice and permission notice are preserved in [LICENSE](LICENSE); see [NOTICE](NOTICE) for provenance and modification details. UMBA DIVE does not claim original authorship of upstream Freefall code.
+
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Original Freefall code Copyright (c) 2026 Freefall contributors; UMBA DIVE modifications by UMBA Consulting Engineers.
 
 The optional pointer lane talks to [Dexter-1 0.8B](https://huggingface.co/SteelmanLabs/Dexter-1-0.8B) by Steelman Labs, whose model and [server code](https://github.com/Steelman-Labs/dexter) are licensed under Apache 2.0. Neither is bundled; you run the server yourself.

@@ -136,7 +136,7 @@ def test_bench_picks_bundled_native_client_or_override(monkeypatch, tmp_path, ov
     from umbadive.cli import build_parser
 
     root = tmp_path / "repo"
-    monkeypatch.setattr(bench_live, "__file__", str(root / "src/freefall/bench_live.py"))
+    monkeypatch.setattr(bench_live, "__file__", str(root / "src/umbadive/bench_live.py"))
     build = root / "app/build"
     build.mkdir(parents=True)
     (build / "FixtureApp.app").mkdir()
@@ -234,7 +234,7 @@ def test_bench_runs_each_client_and_writes_the_summary(monkeypatch, tmp_path):
 
     from umbadive.cli import build_parser
 
-    monkeypatch.setattr(bench_live, "__file__", str(tmp_path / "src/freefall/bench_live.py"))
+    monkeypatch.setattr(bench_live, "__file__", str(tmp_path / "src/umbadive/bench_live.py"))
     (tmp_path / "app/build/FixtureApp.app").mkdir(parents=True)
     (tmp_path / "app/build/umbadive-client").touch()
     monkeypatch.setattr(bench_live, "read_wav", lambda _path: (b"\x00\x00" * 480, 24000))
@@ -288,7 +288,7 @@ def test_bench_runs_each_client_and_writes_the_summary(monkeypatch, tmp_path):
 def test_bench_refuses_an_unknown_client_before_any_run(monkeypatch, tmp_path):
     from umbadive.cli import build_parser
 
-    monkeypatch.setattr(bench_live, "__file__", str(tmp_path / "src/freefall/bench_live.py"))
+    monkeypatch.setattr(bench_live, "__file__", str(tmp_path / "src/umbadive/bench_live.py"))
     (tmp_path / "app/build/FixtureApp.app").mkdir(parents=True)
     (tmp_path / "app/build/umbadive-client").touch()
     monkeypatch.setattr(bench_live, "read_wav", lambda _path: (b"\x00\x00" * 480, 24000))

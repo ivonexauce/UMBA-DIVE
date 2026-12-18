@@ -1,6 +1,6 @@
 #!/bin/sh
-# Capture Freefall UI screenshots into ../.scratch/ui/, each cropped to a
-# Freefall-owned window (the demo stage or an app window), never the desktop.
+# Capture UMBA DIVE UI screenshots into ../.scratch/ui/, each cropped to a
+# UMBA DIVE-owned window (the demo stage or an app window), never the desktop.
 #
 #   scripts/ui-shots.sh [overlay|windows|all]
 #

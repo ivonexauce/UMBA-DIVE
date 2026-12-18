@@ -1,10 +1,10 @@
 #!/bin/sh
-# Prove a UMBADIVE.dmg works on this Mac without any outside Python:
+# Prove a UMBA-DIVE.dmg works on this Mac without any outside Python:
 # mount it read-only, run the app's own self-test from the mounted volume with
 # a PATH that has no Homebrew, pyenv, uv or system Python, and check that the
 # app started its bundled brain, picked the Demo model and finished a dry run.
 #
-#   scripts/check_dmg.sh [path/to/UMBADIVE.dmg]      default: dist/UMBADIVE.dmg
+#   scripts/check_dmg.sh [path/to/UMBA-DIVE.dmg]      default: dist/UMBA-DIVE.dmg
 #
 # Uses only tools every Mac has (hdiutil, codesign, plutil, grep). Writes the
 # self-test output (result.json, brain.log, three onboarding PNGs) to
@@ -15,7 +15,7 @@ set -eu
 # Resolved (pwd -P), as dmg_brain.py resolves the paths it builds from, so a
 # checkout reached through a symlink is still found by the leak check below.
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
-DMG="${1:-$ROOT/dist/UMBADIVE.dmg}"
+DMG="${1:-$ROOT/dist/UMBA-DIVE.dmg}"
 OUTPUT_ROOT="${FREEFALL_CHECK_OUT:-$ROOT/build/dmg/check}"
 MNT="$ROOT/build/dmg/mnt"
 CLEAN_PATH=/bin:/sbin
@@ -29,7 +29,7 @@ echo "== self-test output: $OUT"
 echo "== mount $DMG (read-only)"
 hdiutil attach -quiet -nobrowse -readonly -noautoopen -mountpoint "$MNT" "$DMG"
 trap 'hdiutil detach -quiet "$MNT" 2>/dev/null || hdiutil detach -quiet -force "$MNT" 2>/dev/null || true' EXIT INT TERM
-APP="$MNT/UMBADIVE.app"
+APP="$MNT/UMBA DIVE.app"
 PY="$APP/Contents/Resources/brain/python/bin/python3"
 [ -x "$PY" ] || fail "no bundled brain at $PY"
 codesign --verify --strict --deep "$APP" || fail "the app's signature does not verify"

@@ -1,6 +1,6 @@
 """One version for a release: every copy matches pyproject.toml, and the Release
 workflow refuses a tag that does not. A copy that lags makes a release that
-reports the wrong version (freefall --version, the MSI, the Mac updater)."""
+reports the wrong version (umbadive --version, the MSI, the Mac updater)."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def test_the_client_crates_and_their_lock_entries_carry_it():
     cargo = tomllib.loads((ROOT / "clients" / "Cargo.toml").read_text(encoding="utf-8"))
     assert cargo["workspace"]["package"]["version"] == VERSION
     lock = tomllib.loads((ROOT / "clients" / "Cargo.lock").read_text(encoding="utf-8"))
-    ours = {p["name"]: p["version"] for p in lock["package"] if p["name"].startswith("freefall-") and "source" not in p}
+    ours = {p["name"]: p["version"] for p in lock["package"] if p["name"].startswith(("freefall-", "umbadive-")) and "source" not in p}
     assert ours, "no workspace crates in Cargo.lock"
     assert {name: VERSION for name in ours} == ours
 
@@ -60,7 +60,7 @@ def test_the_msi_build_defaults_to_it():
 
 def test_the_msi_check_example_names_it():
     script = (ROOT / "clients" / "windows" / "packaging" / "check-msi.ps1").read_text(encoding="utf-8")
-    assert re.findall(r"out/Freefall-(\d+\.\d+\.\d+)-x64\.msi", script) == [VERSION]
+    assert re.findall(r"out/UMBA-DIVE-(\d+\.\d+\.\d+)-x64\.msi", script) == [VERSION]
 
 
 def test_the_release_workflow_refuses_a_tag_for_another_version():

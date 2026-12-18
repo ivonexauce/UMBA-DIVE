@@ -46,7 +46,7 @@ def run(provider, replies, max_tokens=600):
             out += chunk
         return out
 
-    with patch("freefall.providers._http.client", return_value=client):
+    with patch("umbadive.providers._http.client", return_value=client):
         return asyncio.run(go()), seen
 
 

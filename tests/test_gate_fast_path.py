@@ -423,9 +423,9 @@ async def run_task(monkeypatch, script, platform="macos", reply=None, sent=None,
     gives the client's result fields for a command (default ok); `sent`
     collects every command dict the client got."""
     decider = FakeDecider({"risk": risk_score, "step_done": 1.0})
-    monkeypatch.setattr("freefall.decide.fake.create", lambda *_: decider)
+    monkeypatch.setattr("umbadive.decide.fake.create", lambda *_: decider)
     planner = FakeProvider(script=[script, 'done "stopped"\n'])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: planner)
     ran = []
     as_brain_host(monkeypatch, platform)
     async with client(decider="fake", platform=platform) as (ws, s):

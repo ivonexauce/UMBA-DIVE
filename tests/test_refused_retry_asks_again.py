@@ -44,7 +44,7 @@ async def to_the_end(ws, timeout=20):
 def run_task(monkeypatch, turns, step_done, script):
     seen = []
     planner(monkeypatch, turns, seen)
-    monkeypatch.setattr("freefall.server.session.get_decider", lambda *_: FakeDecider({"step_done": step_done}))
+    monkeypatch.setattr("umbadive.server.session.get_decider", lambda *_: FakeDecider({"step_done": step_done}))
 
     async def run():
         async with client("background", platform="macos") as (ws, s):

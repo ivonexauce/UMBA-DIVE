@@ -64,7 +64,7 @@ def server(reply, seen=None):
     # Jev opens its own httpx.AsyncClient; Nemotron uses the pooled one.
     with (
         patch("httpx.AsyncClient", return_value=client),
-        patch("freefall.decide.nemotron.client", return_value=client),
+        patch("umbadive.decide.nemotron.client", return_value=client),
     ):
         yield
 

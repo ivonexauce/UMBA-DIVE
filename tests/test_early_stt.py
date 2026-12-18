@@ -199,7 +199,7 @@ def test_an_unknown_setting_is_a_config_error_naming_the_choices(monkeypatch):
 
 def test_push_to_talk_is_transcribed_once_when_the_release_comes_after_a_pause(monkeypatch):
     stt = CountingSTT(delay=0.05)
-    monkeypatch.setattr("freefall.server.session.make_stt", lambda *a, **kw: stt)
+    monkeypatch.setattr("umbadive.server.session.make_stt", lambda *a, **kw: stt)
 
     async def run():
         async with client() as (ws, s):
@@ -219,7 +219,7 @@ def test_push_to_talk_is_transcribed_once_when_the_release_comes_after_a_pause(m
 
 def test_push_to_talk_that_continues_after_a_pause_is_transcribed_in_full(monkeypatch):
     stt = CountingSTT()
-    monkeypatch.setattr("freefall.server.session.make_stt", lambda *a, **kw: stt)
+    monkeypatch.setattr("umbadive.server.session.make_stt", lambda *a, **kw: stt)
 
     async def run():
         async with client() as (ws, s):
@@ -242,7 +242,7 @@ def test_push_to_talk_that_continues_after_a_pause_is_transcribed_in_full(monkey
 
 def test_early_transcription_is_off_for_cloud_speech_by_default(monkeypatch):
     stt = CountingSTT()
-    monkeypatch.setattr("freefall.server.session.make_stt", lambda *a, **kw: stt)
+    monkeypatch.setattr("umbadive.server.session.make_stt", lambda *a, **kw: stt)
 
     async def run():
         async with client() as (ws, s):
@@ -286,7 +286,7 @@ def test_nothing_is_planned_or_run_before_push_to_talk_is_released(monkeypatch):
     it only waits: no task, no plan, no command and no confirmation reaches
     the client until input.audio.end, and none if the recording is dropped."""
     stt = CountingSTT(text="click the send button")
-    monkeypatch.setattr("freefall.server.session.make_stt", lambda *a, **kw: stt)
+    monkeypatch.setattr("umbadive.server.session.make_stt", lambda *a, **kw: stt)
 
     async def run():
         async with client() as (ws, s):
@@ -317,7 +317,7 @@ def test_nothing_is_planned_or_run_before_push_to_talk_is_released(monkeypatch):
 
 def test_a_dropped_recording_never_uses_its_early_transcript(monkeypatch):
     stt = CountingSTT(text="delete everything")
-    monkeypatch.setattr("freefall.server.session.make_stt", lambda *a, **kw: stt)
+    monkeypatch.setattr("umbadive.server.session.make_stt", lambda *a, **kw: stt)
 
     async def run():
         async with client() as (ws, s):

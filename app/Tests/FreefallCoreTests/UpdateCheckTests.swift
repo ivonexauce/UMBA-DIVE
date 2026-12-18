@@ -11,7 +11,7 @@ import Testing
         let t = tag ?? "v" + version
         var s = #"{"status":"\#(status)","current":"0.2.0","version":"\#(version)","tag":"\#(t)","#
             + #""notes_url":"https://github.com/o/freefall/releases/tag/\#(t)","releases_url":"https://github.com/o/freefall/releases","#
-            + #""asset":{"name":"UMBADIVE-macOS.dmg","size":123,"sha256":"\#(sha)","team_id":null,"publisher":null}"#
+            + #""asset":{"name":"UMBA-DIVE.dmg","size":123,"sha256":"\#(sha)","team_id":null,"publisher":null}"#
         if let path { s += #","path":"\#(path)""# }
         return Data((s + extra + "}").utf8)
     }
@@ -74,9 +74,9 @@ import Testing
         }
         #expect(o.version == "0.3.0" && o.tag == "v0.3.0" && o.asset.size == 123 && o.asset.teamID == nil)
         #expect(o.releasesURL?.absoluteString == "https://github.com/o/freefall/releases")
-        let d = UpdateCheck.parse(Self.json("downloaded", path: "/p/Updates/UMBADIVE-macOS.dmg"), current: "0.2.0")
+        let d = UpdateCheck.parse(Self.json("downloaded", path: "/p/Updates/UMBA-DIVE.dmg"), current: "0.2.0")
         guard case .downloaded(let o2) = d else { Issue.record("expected downloaded"); return }
-        #expect(o2.path == "/p/Updates/UMBADIVE-macOS.dmg")
+        #expect(o2.path == "/p/Updates/UMBA-DIVE.dmg")
     }
 
     @Test func parsesOtherStatuses() {
@@ -134,7 +134,7 @@ import Testing
         #expect(UpdateCheck.checkArguments(current: "0.2.0")
             == ["-m", "umbadive.cli", "update", "check", "--json", "--current", "0.2.0", "--platform", "macos-arm64"])
         #expect(UpdateCheck.downloadArguments(current: "0.2.0", to: "/p/Updates").suffix(2) == ["--to", "/p/Updates"])
-        let bundle = "/Applications/UMBADIVE.app"
+        let bundle = "/Applications/UMBA DIVE.app"
         let bundled = try BrainLaunch.pythonCommand(UpdateCheck.module, install: nil, bundlePath: bundle, uvCandidates: [],
                                                     exists: { $0 == BrainLaunch.bundledPython(bundlePath: bundle) })
         let r = UpdateCheck.Runner(command: bundled, environment: [:])

@@ -385,8 +385,13 @@ def make_codex_stub(folder: Path) -> tuple[Path, Path]:
     settings = folder / "settings.json"
     settings.write_text("{}")
     exe = folder / "codex"
+    # A #! interpreter path cannot contain a space (a checkout folder may),
+    # so link Python under a path without one.
+    python_link = folder / "python"
+    if not python_link.exists():
+        python_link.symlink_to(sys.executable)
     exe.write_text(
-        f"#!{sys.executable}\nimport json, os, runpy, sys, time\n"
+        f"#!{python_link}\nimport json, os, runpy, sys, time\n"
         f"os.environ.update(json.load(open({str(settings)!r}, encoding='utf-8')))\n"
         "if sys.argv[1:2] == ['app-server']:\n"
         "    time.sleep(float(os.environ.get('BENCH_CODEX_START_MS') or 0) / 1000)\n"
@@ -776,9 +781,9 @@ def main() -> int:
     args = ap.parse_args()
     if not args.endpoint == "vad" and not args.endpoint.startswith("release:"):
         ap.error("--endpoint is vad or release:MS")
-    import freefall
+    import umbadive
 
-    print(f"brain from {Path(freefall.__file__).parent}")
+    print(f"brain from {Path(umbadive.__file__).parent}")
     Path(args.scratch).mkdir(parents=True, exist_ok=True)
     saved = {k: v for k, v in vars(args).items() if k != "scratch"}  # no local paths in shared results
     if args.replay:

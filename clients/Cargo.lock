@@ -508,7 +508,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "freefall-linux"
+name = "umbadive-linux"
 version = "0.3.0"
 dependencies = [
  "umbadive-client-core",
@@ -536,7 +536,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "freefall-windows"
+name = "umbadive-windows"
 version = "0.3.0"
 dependencies = [
  "umbadive-client-core",

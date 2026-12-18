@@ -11,10 +11,10 @@ use std::rc::Rc;
 use std::sync::mpsc::Sender;
 use std::time::Duration;
 
-use freefall_client_core::backend::{Capture, Frame, Input};
-use freefall_client_core::plan::PlannedEvent;
-use freefall_client_core::privacy::{CapturePlan, TargetBinding, WindowInfo};
-use freefall_client_core::protocol::{DisplayInfo, Mode};
+use umbadive_client_core::backend::{Capture, Frame, Input};
+use umbadive_client_core::plan::PlannedEvent;
+use umbadive_client_core::privacy::{CapturePlan, TargetBinding, WindowInfo};
+use umbadive_client_core::protocol::{DisplayInfo, Mode};
 use zbus::blocking::Connection;
 use zbus::proxy::CacheProperties;
 use zbus::zvariant::{ObjectPath, OwnedFd, OwnedObjectPath, OwnedValue, Value};
@@ -90,7 +90,7 @@ impl Portal {
         let mut responses = proxy.receive_signal("Response").map_err(e)?;
         let (answer, answered) = std::sync::mpsc::channel();
         std::thread::Builder::new()
-            .name("freefall-portal-response".into())
+            .name("umbadive-portal-response".into())
             .spawn(move || {
                 let _ = answer.send(responses.next());
             })
@@ -496,7 +496,7 @@ pub fn start_shortcut_monitor(tx: Sender<monitor::Signal>) -> Result<(), String>
     let mut o = Options::new();
     o.insert("handle_token", Value::from(token.as_str()));
     let mut props: HashMap<&str, Value> = HashMap::new();
-    props.insert("description", Value::from("Stop Freefall (everything it is doing)"));
+    props.insert("description", Value::from("Stop UMBA DIVE (everything it is doing)"));
     props.insert("preferred_trigger", Value::from(monitor::STOP_SHORTCUT_TRIGGER));
     let shortcuts = vec![(monitor::STOP_SHORTCUT_ID, props)];
     let results = p
@@ -522,7 +522,7 @@ pub fn start_shortcut_monitor(tx: Sender<monitor::Signal>) -> Result<(), String>
         .map_err(e)?;
     let activated = proxy.receive_signal("Activated").map_err(e)?;
     std::thread::Builder::new()
-        .name("freefall-stop-shortcut".into())
+        .name("umbadive-stop-shortcut".into())
         .spawn(move || {
             let _keep = (p, session.clone());
             for msg in activated {

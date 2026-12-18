@@ -43,6 +43,6 @@
 	<key>NSAccessibilityUsageDescription</key>
 	<string>UMBA DIVE uses Accessibility to press buttons and type in apps for you, and to stop the moment you touch the mouse or keyboard.</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>MIT License</string>
+	<string>MIT License. Based on Freefall; UMBA DIVE modifications by UMBA Consulting Engineers.</string>
 </dict>
 </plist>

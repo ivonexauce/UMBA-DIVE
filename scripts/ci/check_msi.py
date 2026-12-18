@@ -1,6 +1,6 @@
 """Check the built Windows MSI and its client before anyone installs them. Stdlib only.
 
-    python3 scripts/ci/check_msi.py tables <UMBADIVE-x.y.z-x64.msi>
+    python3 scripts/ci/check_msi.py tables <UMBA-DIVE-x.y.z-x64.msi>
     python3 scripts/ci/check_msi.py imports <umbadive-windows.exe>
 
 The v0.2.0 MSI installed no launcher (no umbadive.cmd, no bin\\umbadive-brain.cmd),
@@ -37,10 +37,10 @@ from pathlib import Path
 UPGRADE_CODE = "{8CE23E8A-4ACA-422D-93C7-FC73103F1D20}"
 # Paths under the install folder, compared without case.
 REQUIRED_FILES = (
-    "freefall.cmd",
-    "freefall-brain.cmd",
-    "bin\\freefall-brain.cmd",
-    "bin\\freefall-windows.exe",
+    "umbadive.cmd",
+    "umbadive-brain.cmd",
+    "bin\\umbadive-brain.cmd",
+    "bin\\umbadive-windows.exe",
     "brain\\python\\python.exe",
     "LICENSE.txt",
 )
@@ -200,17 +200,17 @@ def problems(tables: dict[str, Table]) -> list[str]:
     if "Shortcut" not in tables:
         out.append("no Shortcut table: no Start menu entry")
     else:
-        launcher = shipped.get("freefall.cmd")
-        targets = {"[installfolder]freefall.cmd"} | ({f"[#{launcher}]".lower()} if launcher else set())
+        launcher = shipped.get("umbadive.cmd")
+        targets = {"[installfolder]umbadive.cmd"} | ({f"[#{launcher}]".lower()} if launcher else set())
         entry = [
             s
             for s in tables["Shortcut"]
             if s.get("Directory_") == "ProgramMenuFolder"
-            and _long(s.get("Name", "")) == "Freefall"
+            and _long(s.get("Name", "")) == "UMBA DIVE"
             and s.get("Target", "").lower() in targets
         ]
         if not entry:
-            out.append("Shortcut table: no Start menu entry Freefall running freefall.cmd")
+            out.append("Shortcut table: no Start menu entry UMBA DIVE running umbadive.cmd")
 
     if not any(
         re.fullmatch(r"[=+!*-]*PATH", e.get("Name", ""), re.IGNORECASE) and "[INSTALLFOLDER]bin" in e.get("Value", "")
@@ -229,7 +229,7 @@ def problems(tables: dict[str, Table]) -> list[str]:
         c.get("Source") == "WIXUI_EXITDIALOGOPTIONALTEXT" and "[INSTALLFOLDER]" in c.get("Target", "")
         for c in tables.get("CustomAction", [])
     ):
-        out.append("the last page does not say where Freefall went (WIXUI_EXITDIALOGOPTIONALTEXT)")
+        out.append("the last page does not say where UMBA DIVE went (WIXUI_EXITDIALOGOPTIONALTEXT)")
 
     props = {p["Property"]: p["Value"] for p in tables.get("Property", [])}
     if props.get("UpgradeCode", "").upper() != UPGRADE_CODE:

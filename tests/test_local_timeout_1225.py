@@ -77,7 +77,7 @@ def test_a_local_model_read_timeout_tells_the_linux_client_what_helps(monkeypatc
             yield ""  # an async generator
 
     planner(monkeypatch, [["done"]], [])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: Slow())
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: Slow())
 
     async def run():
         async with client("dry-run", platform="linux") as (ws, s):

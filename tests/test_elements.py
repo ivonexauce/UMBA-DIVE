@@ -392,7 +392,7 @@ def test_tables_only_from_a_target_app_client():
 
 def test_planner_gets_the_table_and_acts_by_id(monkeypatch):
     planner = FakeProvider(script=['type #1 "Jev"\npress #2\ndone "searched"\n'])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: planner)
 
     async def run():
         async with client(decider="fake") as (ws, s):
@@ -416,7 +416,7 @@ def test_planner_gets_the_table_and_acts_by_id(monkeypatch):
 
 def test_stale_element_result_replans_on_a_newer_frame(monkeypatch):
     planner = FakeProvider(script=["press #2\n", 'done "new"'])
-    monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("umbadive.server.session.get_provider", lambda *_: planner)
 
     async def run():
         async with client(decider="fake") as (ws, s):

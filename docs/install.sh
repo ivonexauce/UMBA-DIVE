@@ -3,7 +3,7 @@
 #
 #   curl -fsSL https://ivonexauce.github.io/UMBA-DIVE/install.sh | sh
 #
-# macOS 14+: downloads UMBADIVE.dmg from the latest release of
+# macOS 14+: downloads UMBA-DIVE.dmg from the latest release of
 # https://github.com/ivonexauce/UMBA-DIVE, checks it against SHA256SUMS from the same release, copies
 # UMBA DIVE.app to /Applications (or ~/Applications when /Applications is not
 # writable), clears the download quarantine flag on that app only, and opens it.
@@ -21,9 +21,9 @@
 set -eu
 
 REPO='ivonexauce/UMBA-DIVE'
-DMG_NAME=UMBADIVE-macOS.dmg
-APPIMAGE_NAME=UMBADIVE-linux-x86_64.AppImage
-MSI_NAME=UMBADIVE-windows-x64.msi
+DMG_NAME=UMBA-DIVE.dmg
+APPIMAGE_NAME=UMBA-DIVE-linux-x86_64.AppImage
+MSI_NAME=UMBA-DIVE-windows-x64.msi
 SUMS_NAME=SHA256SUMS
 
 TMP=""
@@ -114,30 +114,30 @@ install_macos() {
   mkdir "$MNT"
   hdiutil attach -nobrowse -readonly -noautoopen -quiet -mountpoint "$MNT" "$TMP/$DMG_NAME" \
     || fail "could not open $DMG_NAME"
-  [ -d "$MNT/UMBADIVE.app" ] || fail "UMBADIVE.app is not in $DMG_NAME"
+  [ -d "$MNT/UMBA DIVE.app" ] || fail "UMBA DIVE.app is not in $DMG_NAME"
 
   mkdir -p "$DEST" || fail "cannot create $DEST"
   [ -w "$DEST" ] || fail "cannot write to $DEST"
-  STAGE="$DEST/.UMBADIVE.app.installing"
+  STAGE="$DEST/.UMBA DIVE.app.installing"
   rm -rf "$STAGE"
-  ditto "$MNT/UMBADIVE.app" "$STAGE" || fail "could not copy UMBA DIVE.app to $DEST"
+  ditto "$MNT/UMBA DIVE.app" "$STAGE" || fail "could not copy UMBA DIVE.app to $DEST"
   hdiutil detach -quiet "$MNT" >/dev/null 2>&1 || hdiutil detach -force -quiet "$MNT" >/dev/null 2>&1 || true
   MNT=""
 
-  if [ -e "$DEST/UMBADIVE.app" ]; then
-    rm -rf "$DEST/UMBADIVE.app" || fail "could not replace $DEST/UMBADIVE.app"
+  if [ -e "$DEST/UMBA DIVE.app" ]; then
+    rm -rf "$DEST/UMBA DIVE.app" || fail "could not replace $DEST/UMBA DIVE.app"
   fi
-  mv "$STAGE" "$DEST/UMBADIVE.app" || fail "could not move UMBA DIVE.app into $DEST"
+  mv "$STAGE" "$DEST/UMBA DIVE.app" || fail "could not move UMBA DIVE.app into $DEST"
   STAGE=""
   # Only this app, and only after its checksum matched.
-  xattr -dr com.apple.quarantine "$DEST/UMBADIVE.app" 2>/dev/null || true
+  xattr -dr com.apple.quarantine "$DEST/UMBA DIVE.app" 2>/dev/null || true
   say "Installed $DEST/UMBA DIVE.app"
 
   if pgrep -x UMBADIVE >/dev/null 2>&1; then
     say "UMBA DIVE is running: quit it from the menu bar and open it again to use this version."
   fi
   if [ "${FREEFALL_NO_OPEN:-0}" != 1 ]; then
-    open "$DEST/UMBADIVE.app" || say "Open it from $DEST."
+    open "$DEST/UMBA DIVE.app" || say "Open it from $DEST."
   fi
 }
 

@@ -22,7 +22,7 @@ def signed32(value: int) -> int:
 def backend(monkeypatch):
     from umbadive.act.windows import WindowsBackend
 
-    monkeypatch.setattr("freefall.act.windows.time", SimpleNamespace(sleep=lambda _s: None))
+    monkeypatch.setattr("umbadive.act.windows.time", SimpleNamespace(sleep=lambda _s: None))
     instance = WindowsBackend.__new__(WindowsBackend)
     instance._user32 = SimpleNamespace(MapVirtualKeyW=lambda vk, mode: 30)
     instance._virtual_screen = lambda: (0, 0, 1920, 1080)

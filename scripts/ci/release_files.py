@@ -14,8 +14,8 @@ import hashlib
 import sys
 from pathlib import Path
 
-INSTALLERS = ("UMBADIVE-macOS.dmg", "UMBADIVE-linux-x86_64.AppImage", "UMBADIVE-windows-x64.msi")
-ALLOWED = frozenset(INSTALLERS + ("freefall.rb", "umbadive-sbom.spdx.json", "SHA256SUMS"))
+INSTALLERS = ("UMBA-DIVE.dmg", "UMBA-DIVE-linux-x86_64.AppImage", "UMBA-DIVE-windows-x64.msi")
+ALLOWED = frozenset(INSTALLERS + ("umbadive.rb", "umbadive-sbom.spdx.json", "SHA256SUMS"))
 
 
 def sha256(path: Path) -> str:

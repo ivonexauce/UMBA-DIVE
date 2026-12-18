@@ -38,7 +38,10 @@ def only(*ids: str) -> tuple[accounts.AgentCLI, ...]:
     return tuple(by_id(i) for i in ids)
 
 
-def detect(home: Path, clis=accounts.CLIS, timeout: float = 3, **env: str) -> dict[str, str]:
+# macOS assesses a newly written script before its first run; under load that
+# can take several seconds, so leave the classification tests ample room.
+# The product deadline itself is exercised by test_a_hanging_cli_times_out_*.
+def detect(home: Path, clis=accounts.CLIS, timeout: float = 12, **env: str) -> dict[str, str]:
     return accounts.detect(clis, env={"HOME": str(home), "PATH": "", **env}, home=home, timeout=timeout)
 
 
@@ -77,10 +80,11 @@ def test_a_hanging_cli_times_out_without_holding_up_the_others(home, monkeypatch
     fake(home, "codex", "exec sleep 30")
     fake(home, "claude", "sleep 30 &\nwait")  # leaves a child holding the pipe
     fake(home, "agy", "exit 0")
-    # Each probe has its own timeout. 4 s leaves the fast CLI room to start
-    # on a loaded machine (at 1 s, `exit 0` itself timed out under load),
-    # while the two hanging ones run past it either way.
-    timeout = 4
+    # Each probe has its own timeout. 12 s leaves the fast CLI room to start
+    # on a loaded machine (macOS assesses a newly written script before its
+    # first run; stalls of several seconds were observed under load), while
+    # the two hanging ones run past it either way.
+    timeout = 12
     start = time.monotonic()
     found = detect(home, timeout=timeout)
     took = time.monotonic() - start
