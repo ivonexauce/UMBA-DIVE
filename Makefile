@@ -112,7 +112,7 @@ test-brain: venv
 test-protocol: venv
 	$(PY) -m pytest -p no:cacheprovider tests/test_protocol_spec.py
 	app/scripts/test.sh --filter ProtocolSpecTests
-	cargo test --locked --manifest-path $(CLIENTS) -p freefall-client-core --test spec
+	cargo test --locked --manifest-path $(CLIENTS) -p umbadive-client-core --test spec
 	cargo test --locked --manifest-path $(CLIENTS) -p freefall-protocol --test spec
 
 # The Rust brain's safety gate against the Python gate's verdicts
@@ -151,7 +151,7 @@ check-linux:
 	$(RUSTUP) toolchain install $(RUST_TOOLCHAIN) --profile minimal --target $(LINUX_TARGET) --no-self-update
 	RUSTC="$$($(RUSTUP) which rustc --toolchain $(RUST_TOOLCHAIN))" CARGO_TARGET_DIR=clients/target/linux-check \
 		"$$($(RUSTUP) which cargo --toolchain $(RUST_TOOLCHAIN))" check --locked --manifest-path $(CLIENTS) \
-		-p freefall-linux -p freefall-client-core --target $(LINUX_TARGET) --tests
+		-p freefall-linux -p umbadive-client-core --target $(LINUX_TARGET) --tests
 
 # Linux only: Xvfb, at-spi2-core and the GTK fixture (clients/linux/scripts/e2e.sh).
 e2e-linux: venv

@@ -1537,7 +1537,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     lb.add_argument("--decider", help="decider for the safety gate and check (default from config)")
     lb.add_argument("--stt", help="speech-to-text for the planner path")
-    lb.add_argument("--freefall", help="path to the native client (default app/build/freefall-client)")
+    lb.add_argument("--freefall", help="path to the native client (default app/build/umbadive-client)")
     lb.add_argument("--fixture", help="path to FixtureApp.app (default app/build/FixtureApp.app)")
     lb.add_argument("--wav", help="request WAV (16-bit mono); default: generated with `say`")
     lb.add_argument("--timeout", type=float, default=40.0, help="seconds per run")

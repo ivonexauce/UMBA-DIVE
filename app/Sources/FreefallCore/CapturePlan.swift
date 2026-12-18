@@ -10,7 +10,7 @@ public enum CaptureMode: String, Codable, CaseIterable, Sendable {
 
     public static let defaultMode: CaptureMode = .screen
 
-    /// `freefall-client connect --capture`: an explicit value wins. Without one, naming a
+    /// `umbadive-client connect --capture`: an explicit value wins. Without one, naming a
     /// target app keeps its old meaning (capture only that app), so older
     /// scripts never start streaming the whole screen; otherwise `screen`.
     public static func resolve(_ raw: String?, targetApp: String?) -> CaptureMode? {

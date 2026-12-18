@@ -98,10 +98,10 @@ sign() {
   if [ -n "$SIGN_KC" ]; then codesign --keychain "$SIGN_KC" "$@"; else codesign "$@"; fi
 }
 
-echo "==> swift build -c $CONFIG (FreefallApp, FixtureApp, freefall-client)"
+echo "==> swift build -c $CONFIG (FreefallApp, FixtureApp, umbadive-client)"
 swift build -c "$CONFIG" --product FreefallApp
 swift build -c "$CONFIG" --product FixtureApp
-swift build -c "$CONFIG" --product freefall-client
+swift build -c "$CONFIG" --product umbadive-client
 BIN="$(swift build -c "$CONFIG" --show-bin-path)"
 
 make_app() {
@@ -133,15 +133,15 @@ mkdir -p "$OUT"
 make_app "UMBA DIVE" UMBADIVE Resources/UMBADIVE-Info.plist Resources/Freefall.entitlements Resources/AppIcon.icns
 make_app "FixtureApp" FixtureApp Resources/FixtureApp-Info.plist Resources/FixtureApp.entitlements
 # Headless client next to the apps, same signature.
-cp "$BIN/freefall-client" "$OUT/freefall-client"
+cp "$BIN/umbadive-client" "$OUT/umbadive-client"
 if [ -n "$SIGN_ID" ]; then
-  sign --force --options runtime "$TIMESTAMP" --sign "$SIGN_ID" "$OUT/freefall-client"
+  sign --force --options runtime "$TIMESTAMP" --sign "$SIGN_ID" "$OUT/umbadive-client"
 else
-  codesign --force --options runtime --sign - "$OUT/freefall-client"
+  codesign --force --options runtime --sign - "$OUT/umbadive-client"
 fi
 
 plutil -lint "$OUT/UMBA DIVE.app/Contents/Info.plist" "$OUT/FixtureApp.app/Contents/Info.plist" >/dev/null
-echo "==> done: $OUT/UMBA DIVE.app $OUT/FixtureApp.app $OUT/freefall-client"
+echo "==> done: $OUT/UMBA DIVE.app $OUT/FixtureApp.app $OUT/umbadive-client"
 if [ -z "$SIGN_ID" ]; then
   echo "    signing: ad hoc. Each rebuild drops macOS permissions (Screen Recording, Accessibility, Microphone)."
   echo "    make app signs with a stable identity so they stay; FREEFALL_SIGN_ID signs with a Developer ID (docs/app.md)."

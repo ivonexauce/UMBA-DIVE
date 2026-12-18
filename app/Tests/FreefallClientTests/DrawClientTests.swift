@@ -176,7 +176,7 @@ import Testing
 
     @Test func capabilitiesSayWhatTheClientDraws() {
         var cfg = SessionConfig()
-        #expect(ClientSession(config: cfg).capabilities.contains("draw") == false)  // no overlay (freefall-client)
+        #expect(ClientSession(config: cfg).capabilities.contains("draw") == false)  // no overlay (umbadive-client)
         let withOverlay = ClientSession(config: cfg, overlay: OverlayController()).capabilities
         #expect(withOverlay.contains("draw") && withOverlay.contains("draw.visible"))
         cfg.drawingsVisible = false

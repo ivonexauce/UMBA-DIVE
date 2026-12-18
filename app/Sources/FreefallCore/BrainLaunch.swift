@@ -417,7 +417,7 @@ public enum BrainLaunch {
                                  exists: exists)
     }
 
-    /// Any `freefall-client` subcommand (Settings > Voice runs `speech-model`), with the
+    /// Any `umbadive-client` subcommand (Settings > Voice runs `speech-model`), with the
     /// same Python as the brain: the one bundled in the app first.
     public static func tool(install: Install?, bundlePath: String, uvCandidates: [String], arguments: [String],
                             exists: (String) -> Bool) throws -> Command {

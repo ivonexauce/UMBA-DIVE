@@ -2,7 +2,7 @@
 # Built-in updates end to end, all on this Mac (design: src/freefall/update.py):
 #   two ad-hoc signed stub apps (0.2.0 and 0.3.0) in .scratch/e2e-update,
 #   0.3.0 in a DMG published on a fake GitHub on 127.0.0.1 with a signed
-#   manifest (a throwaway key made for this run), then `freefall-client update` (the
+#   manifest (a throwaway key made for this run), then `umbadive-client update` (the
 #   app's own updater code) refuses every tampered release, upgrades the
 #   0.2.0 stub after two confirmations, and rolls it back after its brain
 #   fails twice.
@@ -11,7 +11,7 @@
 set -eu
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PY="${PYTHON:-$ROOT/.venv/bin/python}"
-FREEFALL_CLIENT="$ROOT/app/.build/debug/freefall-client"
+FREEFALL_CLIENT="$ROOT/app/.build/debug/umbadive-client"
 FAKE="$ROOT/tests/fake_github.py"
 W="$ROOT/.scratch/e2e-update"
 APPS="$W/Applications"
@@ -20,7 +20,7 @@ PROFILE="$W/profile"
 ID="ai.umba.dive.e2e-stub"
 
 [ -x "$PY" ] || { echo "missing $PY: run make venv" >&2; exit 2; }
-if [ ! -x "$FREEFALL_CLIENT" ]; then swift build --package-path "$ROOT/app" --product freefall-client >/dev/null; fi
+if [ ! -x "$FREEFALL_CLIENT" ]; then swift build --package-path "$ROOT/app" --product umbadive-client >/dev/null; fi
 
 rm -rf "$W"
 mkdir -p "$APPS" "$PROFILE" "$W/v3" "$W/feed"
@@ -69,7 +69,7 @@ FREEFALL_UPDATE_TEST_KEYS="$W/keys.json"
 export FREEFALL_UPDATE_TEST_FEED FREEFALL_UPDATE_TEST_KEYS
 echo "fixtures ready in $(( $(date +%s) - T0 ))s, fake GitHub at $FREEFALL_UPDATE_TEST_FEED"
 
-upd() { "$FREEFALL_CLIENT" update "$@" --app "$APP" --profile "$PROFILE" --python "$PY" 2>>"$W/freefall-client.err"; }
+upd() { "$FREEFALL_CLIENT" update "$@" --app "$APP" --profile "$PROFILE" --python "$PY" 2>>"$W/umbadive-client.err"; }
 unchanged() {  # the installed stub is still 0.2.0, nothing staged next to it
   [ "$(version "$APP")" = 0.2.0 ] || die "$1: the installed app changed"
   [ "$(ls -A "$APPS")" = UMBADIVE.app ] || die "$1: something was left next to the app: $(ls -A "$APPS")"

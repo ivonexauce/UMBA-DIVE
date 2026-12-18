@@ -54,7 +54,7 @@ public enum InputReadiness {
     }
 
     public struct Problem: Equatable, Sendable {
-        /// Stable name, also written to the status file `freefall-client doctor` reads.
+        /// Stable name, also written to the status file `umbadive-client doctor` reads.
         public let id: String
         /// Short, for the companion (40 characters at most).
         public let short: String
@@ -126,9 +126,9 @@ public enum InputReadiness {
         problems(p, for: input, controlName: controlName).first
     }
 
-    // MARK: - Status file for `freefall-client doctor`
+    // MARK: - Status file for `umbadive-client doctor`
 
-    /// What the app found, written to Application Support so `freefall-client doctor`
+    /// What the app found, written to Application Support so `umbadive-client doctor`
     /// (run in a terminal, whose own permissions are a different app's) can
     /// say what Freefall.app itself is missing. No keys, no text, no paths
     /// other than the app's own.

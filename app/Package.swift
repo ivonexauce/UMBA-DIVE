@@ -43,7 +43,7 @@ let package = Package(
         .library(name: "FreefallCore", targets: ["FreefallCore"]),
         .library(name: "FreefallClient", targets: ["FreefallClient"]),
         .executable(name: "FreefallApp", targets: ["FreefallApp"]),
-        .executable(name: "freefall-client", targets: ["freefall-client"]),
+        .executable(name: "umbadive-client", targets: ["umbadive-client"]),
         .executable(name: "FixtureApp", targets: ["FixtureApp"]),
     ],
     targets: [
@@ -72,7 +72,7 @@ let package = Package(
             swiftSettings: v5,
             linkerSettings: [.linkedFramework("Carbon"), .linkedFramework("Security")]
         ),
-        .executableTarget(name: "freefall-client", dependencies: ["FreefallCore", "FreefallClient"], swiftSettings: v5),
+        .executableTarget(name: "umbadive-client", dependencies: ["FreefallCore", "FreefallClient"], swiftSettings: v5),
         .executableTarget(name: "FixtureApp", swiftSettings: v5),
         .testTarget(name: "FreefallAppTests", dependencies: ["FreefallApp"], swiftSettings: testSwift, linkerSettings: testLink),
         .testTarget(name: "FreefallCoreTests", dependencies: ["FreefallCore"], swiftSettings: testSwift, linkerSettings: testLink),

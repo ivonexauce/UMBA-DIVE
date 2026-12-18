@@ -1,7 +1,7 @@
 //! Freefall client for Linux.
 //!
 //! The session, protocol, safety and privacy rules come from
-//! `freefall-client-core`. This crate adds the Linux backends:
+//! `umbadive-client-core`. This crate adds the Linux backends:
 //!
 //! - X11 ([`x11`]): full screen from the root window (the default); Private
 //!   mode pastes only the bound process's own window pixmaps (Composite,

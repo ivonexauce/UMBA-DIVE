@@ -4,13 +4,13 @@
 #
 #   scripts/ui-shots.sh [overlay|windows|all]
 #
-# Uses `freefall-client overlay-demo` (own backdrop, no input injected) and
+# Uses `umbadive-client overlay-demo` (own backdrop, no input injected) and
 # `FreefallApp --shot NAME` (renders one window offscreen-safe and exits).
 set -eu
 cd "$(dirname "$0")/.."
 OUT="../.scratch/ui"
 mkdir -p "$OUT"
-FREEFALL_CLIENT=".build/debug/freefall-client"
+FREEFALL_CLIENT=".build/debug/umbadive-client"
 APP=".build/debug/FreefallApp"
 WHAT="${1:-all}"
 FRAME="$(mktemp -t ffframe)"

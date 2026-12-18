@@ -28,7 +28,7 @@ public struct SessionConfig {
     /// the reported frontmost app stay limited to that app.
     public var isPrivate: Bool { captureMode.guardsFrames(targetApp: targetApp) }
     public var captureEnabled = true
-    /// Without an overlay (freefall-client), confirmations are answered by this policy.
+    /// Without an overlay (umbadive-client), confirmations are answered by this policy.
     public var autoConfirm: Bool? = nil
     public var staleMs: Double = 1500
     /// The companion flies to each pointer or element action. It flies
@@ -46,18 +46,18 @@ public struct SessionConfig {
     /// Applies in Drive and Dry-run; Background keeps Standard.
     public var pointerTolerance: PointerTolerance = .standard
     public var takeoverTolerance: PointerTolerance { pointerTolerance.effective(for: mode) }
-    /// Live mode: play the agent's voice (brain -> client PCM). Off for freefall-client.
+    /// Live mode: play the agent's voice (brain -> client PCM). Off for umbadive-client.
     public var speakLive = false
     /// This client streams the microphone (the app). The command-line client
     /// streams none, so its overlay never shows Listening: Live sees the
     /// screen there but hears nothing (public #1182).
     public var sendsMicrophone = true
-    /// Spoken `say` lines (Settings > Voice). nil = silent (freefall-client default).
+    /// Spoken `say` lines (Settings > Voice). nil = silent (umbadive-client default).
     public var speech: SpeechSettings?
     /// The OpenAI key for the optional cloud voice, read only when it is picked.
     public var speechKey: () -> String? = { nil }
     /// Push to talk's last speech path (OnDeviceSpeech.swift): nil = none
-    /// (freefall-client). The app passes Apple's on-device recognizer.
+    /// (umbadive-client). The app passes Apple's on-device recognizer.
     public var onDeviceSpeech: OnDeviceRecognizer?
     /// The language Apple's on-device speech listens for.
     public var speechLocale: Locale = .current
@@ -91,7 +91,7 @@ public struct GuideMark: Equatable, Sendable {
     }
 }
 
-/// What the UI (or freefall-client) hears about. All callbacks run on the main queue.
+/// What the UI (or umbadive-client) hears about. All callbacks run on the main queue.
 public struct SessionEvents {
     public var log: (String) -> Void = { _ in }
     public var connected: (SessionCreated) -> Void = { _ in }

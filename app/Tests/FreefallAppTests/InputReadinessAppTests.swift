@@ -5,7 +5,7 @@ import Testing
 @testable import FreefallApp
 
 /// A request made while Freefall.app lacks a grant is not queued or sent: the
-/// answer card names the missing grant, and the status for `freefall-client doctor` is
+/// answer card names the missing grant, and the status for `umbadive-client doctor` is
 /// recorded either way.
 private final class CountingMic: MicrophoneStreaming {
     var onChunk: ((Data) -> Void)?

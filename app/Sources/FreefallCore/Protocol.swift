@@ -138,7 +138,7 @@ public struct SessionCreate: Codable, Equatable, Sendable {
 // MARK: - Live mode (README: Live mode)
 
 /// Live backends the app may start. Untested ones (the Qwen Omni stub) and
-/// the offline fake stay reachable from `freefall-client` for development only.
+/// the offline fake stay reachable from `umbadive-client` for development only.
 public enum LiveProviders {
     public static let appDefault = "gemini-live:gemini-live-1"
     public static let appVendors: Set<String> = ["gemini-live", "gemini", "gemini-duplex", "openai-realtime", "realtime", "openai"]

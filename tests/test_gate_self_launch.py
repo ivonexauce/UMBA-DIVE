@@ -34,7 +34,7 @@ DENY = [
     "fr''eefall run --live --yes-live --text hi",
     "cd ~; freefall run --live --yes-live --text hi",
     "true && freefall run --live --no-confirm --text hi",
-    "freefall-client connect --mode drive --confirmations off",
+    "umbadive-client connect --mode drive --confirmations off",
     "freefall connect --mode drive --confirmations=off",
     "freefall connect --mode drive --drive-consent --confirm yes",  # a headless client then says yes to every confirmation
     # Separators inside the quoted task text do not end the command.
@@ -57,7 +57,7 @@ CONFIRM = [
     "freefall run --text hi",
     "uvx freefall serve",
     "freefall serve --port 8765",
-    "freefall-client connect --mode drive",
+    "umbadive-client connect --mode drive",
     "freefall mcp",
     "python3 -I -B -u -m freefall.cli serve --host 127.0.0.1",
     # In prose, Markdown code or a docs table the command asks; only the start

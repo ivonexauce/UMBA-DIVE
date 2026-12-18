@@ -16,7 +16,7 @@ license = "MIT"
 publish = false
 
 [workspace.dependencies]
-freefall-client-core = { path = "core" }
+umbadive-client-core = { path = "core" }
 freefall-protocol = { path = "protocol" }
 freefall-gate = { path = "brain/gate" }
 freefall-pycompat = { path = "brain/pycompat" }

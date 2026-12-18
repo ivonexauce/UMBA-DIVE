@@ -411,7 +411,7 @@ final class AppState: ObservableObject {
             DispatchQueue.main.async { self.connect() }  // connect() still waits for the disclosure
         }
     }
-    /// Writes what the app found for `freefall-client doctor`; replaced in tests so no file is written.
+    /// Writes what the app found for `umbadive-client doctor`; replaced in tests so no file is written.
     var recordReadiness: (InputReadiness.Status) -> Void = { InputReadiness.write($0) }
     /// `--self-test` sessions: no screen capture (plain gray frames instead),
     /// no input tap, no Drop flight and no voice, so its dry run asks for no
@@ -694,7 +694,7 @@ final class AppState: ObservableObject {
     }
 
     /// Checks this app's own permissions for a request, records what it found
-    /// for `freefall-client doctor`, and returns the problem that stops the request.
+    /// for `umbadive-client doctor`, and returns the problem that stops the request.
     /// `--self-test` sessions use gray frames and ask for nothing, so nothing stops them.
     func checkReadiness(for input: InputReadiness.Input) -> InputReadiness.Problem? {
         let permissions = currentPermissions()
@@ -712,7 +712,7 @@ final class AppState: ObservableObject {
         return p
     }
 
-    /// Writes the status file `freefall-client doctor` reads (no keys, no text).
+    /// Writes the status file `umbadive-client doctor` reads (no keys, no text).
     func recordStatus(_ permissions: InputReadiness.Permissions? = nil) {
         let account = BrainLaunch.provider(named: provider).keyAccount
         let key = account.map { keyIsSaved($0) ? "saved" : "missing" } ?? "not-needed"

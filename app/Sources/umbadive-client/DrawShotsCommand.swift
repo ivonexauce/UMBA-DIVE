@@ -3,7 +3,7 @@ import FreefallClient
 import FreefallCore
 import SwiftUI
 
-/// `freefall-client draw-shots --fixture PATH [--fixture-dark PATH] --out DIR`
+/// `umbadive-client draw-shots --fixture PATH [--fixture-dark PATH] --out DIR`
 ///
 /// Screenshots of every drawing over FixtureApp, rendered offscreen with
 /// ImageRenderer: the background is FixtureApp's own render

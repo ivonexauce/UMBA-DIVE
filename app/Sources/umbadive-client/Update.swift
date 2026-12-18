@@ -1,14 +1,14 @@
 import Foundation
 import FreefallCore
 
-/// `freefall-client update ...`: the app's updater without the UI, for app/scripts/e2e_update.sh.
+/// `umbadive-client update ...`: the app's updater without the UI, for app/scripts/e2e_update.sh.
 /// Same code path as "Check for Updates…" (UpdateCheck + UpdateInstaller);
 /// the two dialogs are stood in for by `--confirm download,restart`.
 ///
-///   freefall-client update check    --app APP [--python PY]
-///   freefall-client update install  --app APP --profile DIR [--python PY] --confirm download,restart
-///   freefall-client update brain    --app APP --profile DIR --result ok|fail
-///   freefall-client update rollback --app APP --profile DIR --confirm yes
+///   umbadive-client update check    --app APP [--python PY]
+///   umbadive-client update install  --app APP --profile DIR [--python PY] --confirm download,restart
+///   umbadive-client update brain    --app APP --profile DIR --result ok|fail
+///   umbadive-client update rollback --app APP --profile DIR --confirm yes
 ///
 /// Prints one JSON object per step with its time in ms. Exit 0 when the
 /// step did what was asked, 1 when it was refused or failed.
