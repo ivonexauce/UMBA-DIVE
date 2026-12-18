@@ -1,8 +1,8 @@
 <h1 align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/freefall-logo-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/freefall-logo-light.png">
-    <img src="assets/freefall-logo-light.png" alt="UMBA DIVE" width="320">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/umba-logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/umba-logo-light.png">
+    <img src="assets/umba-logo-light.png" alt="UMBA DIVE" width="320">
   </picture>
 </h1>
 
