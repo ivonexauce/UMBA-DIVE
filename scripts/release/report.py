@@ -212,7 +212,8 @@ def main() -> int:
     signing = code_signing(app)
     commit = git_value(root, "rev-parse", "HEAD")
     branch = git_value(root, "branch", "--show-current")
-    status = git_value(root, "status", "--porcelain")
+    # Empty output means clean; git_value() would turn that into "unknown".
+    status = text_of(run(["git", "status", "--porcelain"], cwd=root))
     dirty = "yes" if status else "no"
     macos = (
         f"{text_of(run(['sw_vers', '-productVersion']))} "
