@@ -14,9 +14,9 @@ import time
 
 import pytest
 
-from freefall.commands import MAX_TYPE_CHARS, parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.safety.gate import LINE_BREAKS, SafetyGate, starts_freefall_agent
+from umbadive.commands import MAX_TYPE_CHARS, parse_line
+from umbadive.decide.fake import FakeDecider
+from umbadive.safety.gate import LINE_BREAKS, SafetyGate, starts_freefall_agent
 
 from brain_host import as_brain_host
 

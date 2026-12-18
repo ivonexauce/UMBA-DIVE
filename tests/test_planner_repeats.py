@@ -4,10 +4,10 @@ import asyncio
 
 import pytest
 
-from freefall.config import Config
-from freefall.providers.fake import FakeProvider
-from freefall.server.session import Session
-from freefall.types import Frame
+from umbadive.config import Config
+from umbadive.providers.fake import FakeProvider
+from umbadive.server.session import Session
+from umbadive.types import Frame
 from test_brain import _clicks, _live, _screen_moves_after_each_action
 
 

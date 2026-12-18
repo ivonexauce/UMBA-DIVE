@@ -8,8 +8,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from freefall import cli
-from freefall.cli import _perm_checks_windows
+from umbadive import cli
+from umbadive.cli import _perm_checks_windows
 
 
 def microphone():

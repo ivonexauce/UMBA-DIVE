@@ -1,5 +1,5 @@
 #!/usr/bin/env swift
-// Generate Freefall's macOS AppIcon.icns from the brand Drop geometry.
+// Generate UMBA DIVE's macOS AppIcon.icns from the brand Drop geometry.
 // Usage: swift app/scripts/make_icon.swift [output.icns]
 import AppKit
 import CoreGraphics
@@ -165,7 +165,7 @@ func drawIcon(size px: Int) -> NSBitmapImageRep {
 }
 
 let fm = FileManager.default
-let tmpDir = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("Freefall-\(ProcessInfo.processInfo.processIdentifier).iconset")
+let tmpDir = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("UMBADIVE-\(ProcessInfo.processInfo.processIdentifier).iconset")
 try? fm.removeItem(at: tmpDir)
 try fm.createDirectory(at: tmpDir, withIntermediateDirectories: true)
 

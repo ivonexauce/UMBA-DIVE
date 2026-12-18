@@ -10,14 +10,14 @@ import pytest
 from brain_host import as_brain_host
 from ws_test_server import socket_dir, ws_connection
 
-from freefall import instant, platforms
-from freefall.brain.prompt import SYSTEM_PROMPT, GUIDE_PROMPT, system_prompt
-from freefall.commands import parse_line
-from freefall.config import Config
-from freefall.safety.gate import SafetyGate
-from freefall.server import Hub
-from freefall.server.dispatch import WireGate
-from freefall.server.session import PLATFORMS, Session
+from umbadive import instant, platforms
+from umbadive.brain.prompt import SYSTEM_PROMPT, GUIDE_PROMPT, system_prompt
+from umbadive.commands import parse_line
+from umbadive.config import Config
+from umbadive.safety.gate import SafetyGate
+from umbadive.server import Hub
+from umbadive.server.dispatch import WireGate
+from umbadive.server.session import PLATFORMS, Session
 from test_server import frame, send, until
 
 

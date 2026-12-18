@@ -7,12 +7,12 @@ import sys
 
 import pytest
 
-from freefall.app_notes import MAX_APPS, MAX_CHARS, MAX_LINES, AppNotes, AppNotesError, app_key
-from freefall.brain.prompt import build_context
-from freefall.cli import main
-from freefall.config import Config
-from freefall.server.session import Session
-from freefall.types import Frame
+from umbadive.app_notes import MAX_APPS, MAX_CHARS, MAX_LINES, AppNotes, AppNotesError, app_key
+from umbadive.brain.prompt import build_context
+from umbadive.cli import main
+from umbadive.config import Config
+from umbadive.server.session import Session
+from umbadive.types import Frame
 
 from test_brain import make
 
@@ -414,7 +414,7 @@ def test_cli_hints_when_macos_shows_the_app_under_another_name(cli, monkeypatch)
 
 
 def test_shown_name_hint_matches_the_bundle_name_only():
-    from freefall.app_notes import shown_name_hint
+    from umbadive.app_notes import shown_name_hint
 
     running = [("Mail.app", "Courrier"), ("Notes.app", "Notes")]
     assert shown_name_hint("mail", running) == "Courrier"

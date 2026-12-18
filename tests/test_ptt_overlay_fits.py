@@ -14,11 +14,11 @@ import pytest
 from test_server import HEADER, client, send, until
 from test_voice_local import CONNECT_FAILS, FakeWhisper, offline  # noqa: F401  (fixture)
 
-from freefall.audio import stt as stt_mod
-from freefall.audio.local_speech import NO_RUNTIME, LocalSpeechError
-from freefall.config import Config
-from freefall.server import session as session_mod
-from freefall.server.session import OVERLAY_CHARS, Session
+from umbadive.audio import stt as stt_mod
+from umbadive.audio.local_speech import NO_RUNTIME, LocalSpeechError
+from umbadive.config import Config
+from umbadive.server import session as session_mod
+from umbadive.server.session import OVERLAY_CHARS, Session
 
 VOICED = b"\x00\x10\x00\xf0" * 8000  # speech-like PCM16, not silence
 LIMIT = 40  # app/Sources/FreefallCore/CompanionNotice.swift: limit

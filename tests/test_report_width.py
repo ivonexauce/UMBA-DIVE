@@ -15,8 +15,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall import cli
-from freefall.config import Config
+from umbadive import cli
+from umbadive.config import Config
 
 
 @pytest.fixture
@@ -38,7 +38,7 @@ def doctor(monkeypatch, capsys, tmp_path):
     monkeypatch.setattr(cli, "doctor_notes", lambda cfg: [])
     monkeypatch.delenv("TEST_OPENAI_KEY", raising=False)
 
-    from freefall.capture import displays
+    from umbadive.capture import displays
 
     monkeypatch.setattr(displays, "list_displays", lambda: [])
     monkeypatch.setattr(displays, "cursor_position", lambda: (0, 0))

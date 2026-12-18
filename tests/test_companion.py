@@ -5,8 +5,8 @@ provider, dry run, no real input."""
 import asyncio
 import json
 
-from freefall.providers.fake import FakeProvider
-from freefall.server.session import MAX_MEMORY_CHARS, MEMORY_END, MEMORY_START, insert_text, memory_hint
+from umbadive.providers.fake import FakeProvider
+from umbadive.server.session import MAX_MEMORY_CHARS, MEMORY_END, MEMORY_START, insert_text, memory_hint
 
 from test_server import ack, client, send, until
 
@@ -112,7 +112,7 @@ def test_insert_dangerous_text_is_blocked_by_the_gate():
 
 
 def test_insert_waits_for_the_user_when_the_gate_asks(monkeypatch):
-    from freefall.safety.gate import SafetyGate, Verdict
+    from umbadive.safety.gate import SafetyGate, Verdict
 
     async def risky(self, cmd, frame=None, context="", under="", targets=(), held=(), app=None):
         return Verdict("confirm", "risk 0.90 >= 0.6", 0.9)
@@ -182,7 +182,7 @@ def test_only_user_started_tasks_are_marked_for_memory(monkeypatch):
 
 
 def test_memory_stays_out_of_run_logs(monkeypatch):
-    from freefall.brain.loop import Brain
+    from umbadive.brain.loop import Brain
 
     planner = FakeProvider(script='done "ok"\n')
     monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)
@@ -279,7 +279,7 @@ async def updates_until(ws, title, state):
 
 def test_live_delegated_task_is_never_a_user_task(monkeypatch):
     # The live model writes the delegated text, so it comes back as "model".
-    from freefall.live.agent import LiveAgent
+    from umbadive.live.agent import LiveAgent
 
     planner = FakeProvider(script='done "ok"\n')
     monkeypatch.setattr("freefall.server.session.get_provider", lambda *_: planner)

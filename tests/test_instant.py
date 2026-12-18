@@ -13,12 +13,12 @@ from io import BytesIO
 import pytest
 from PIL import Image
 
-from freefall import instant
-from freefall.commands import Command, Rejected, parse_line
-from freefall.config import Config
-from freefall.safety.gate import SafetyGate
-from freefall.server import Hub
-from freefall.server.session import HEADER
+from umbadive import instant
+from umbadive.commands import Command, Rejected, parse_line
+from umbadive.config import Config
+from umbadive.safety.gate import SafetyGate
+from umbadive.server import Hub
+from umbadive.server.session import HEADER
 from brain_host import as_brain_host
 from ws_test_server import APP_OWNER_TOKEN, owner_fields, socket_dir, ws_connection
 

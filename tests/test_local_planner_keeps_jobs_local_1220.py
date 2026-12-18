@@ -13,11 +13,11 @@ import os
 import pytest
 from test_ptt_overlay_fits import _listen
 
-from freefall import config as config_mod
-from freefall.audio.stt import OffSTT, SpeechOff, make_stt
-from freefall.config import Config, load_config
-from freefall.safety import egress
-from freefall.server.session import OVERLAY_CHARS
+from umbadive import config as config_mod
+from umbadive.audio.stt import OffSTT, SpeechOff, make_stt
+from umbadive.config import Config, load_config
+from umbadive.safety import egress
+from umbadive.server.session import OVERLAY_CHARS
 
 HOSTED_DECIDER = Config().decider
 HOSTED_STT = Config().stt
@@ -150,7 +150,7 @@ def test_the_logged_config_is_json(env):
 
 
 def test_the_brain_start_notes_say_what_was_kept_local(env):
-    from freefall.cli import serve_notes
+    from umbadive.cli import serve_notes
 
     cfg = load_config(overrides={"provider": "ollama:m"})
     notes = serve_notes(cfg)

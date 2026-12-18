@@ -18,11 +18,11 @@ from brain_host import as_brain_host
 from test_background_recovery import planner
 from test_server import client, send, until
 
-from freefall.config import Config
-from freefall.providers import _http
-from freefall.providers._http import DEFAULT_TIMEOUT, LOCAL_TIMEOUT, timeout_for
-from freefall.providers.fake import FakeProvider
-from freefall.server.session import slow_local_hint, timed_out, with_hint
+from umbadive.config import Config
+from umbadive.providers import _http
+from umbadive.providers._http import DEFAULT_TIMEOUT, LOCAL_TIMEOUT, timeout_for
+from umbadive.providers.fake import FakeProvider
+from umbadive.server.session import slow_local_hint, timed_out, with_hint
 
 
 @pytest.mark.parametrize(

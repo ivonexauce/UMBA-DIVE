@@ -17,11 +17,11 @@ import pytest
 from websockets.exceptions import ConnectionClosedOK
 from websockets.frames import Close
 
-from freefall.commands import Command, parse_line
-from freefall.config import Config
-from freefall.providers import _http
-from freefall.providers.base import Frame, Message, Provider, ProviderError, ToolSpec
-from freefall.providers.gemini_computer_use import (
+from umbadive.commands import Command, parse_line
+from umbadive.config import Config
+from umbadive.providers import _http
+from umbadive.providers.base import Frame, Message, Provider, ProviderError, ToolSpec
+from umbadive.providers.gemini_computer_use import (
     DEFAULT_ENVIRONMENT,
     DEFAULT_MODEL as CU_DEFAULT_MODEL,
     GeminiComputerUseProvider,
@@ -33,7 +33,7 @@ from freefall.providers.gemini_computer_use import (
     denormalize_point,
     normalize_gemini_key,
 )
-from freefall.providers.gemini_live import (
+from umbadive.providers.gemini_live import (
     DEFAULT_MODEL as LIVE_DEFAULT_MODEL,
     RESUMPTION_HANDLE_TTL_S,
     GeminiLiveProvider,

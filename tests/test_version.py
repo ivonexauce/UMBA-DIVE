@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-import freefall
+import umbadive
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
@@ -22,7 +22,7 @@ def test_the_version_is_a_release_version():
 
 
 def test_the_package_reports_it():
-    assert freefall.__version__ == VERSION
+    assert umbadive.__version__ == VERSION
 
 
 def test_the_client_crates_and_their_lock_entries_carry_it():
@@ -35,7 +35,7 @@ def test_the_client_crates_and_their_lock_entries_carry_it():
 
 
 def test_the_mac_app_carries_it():
-    plist = ROOT / "app" / "Resources" / "Freefall-Info.plist"
+    plist = ROOT / "app" / "Resources" / "UMBADIVE-Info.plist"
     if not plist.exists():
         pytest.skip("no Mac app in this tree")
     assert plistlib.loads(plist.read_bytes())["CFBundleShortVersionString"] == VERSION
@@ -49,7 +49,7 @@ def test_the_mac_app_shows_it_in_settings():
     assert re.findall(r'public static let version = "([^"]+)"', text) == [VERSION]
     # The hello's client name carries MAJOR.MINOR only.
     major_minor = ".".join(VERSION.split(".")[:2])
-    assert re.findall(r'public static let clientName = "Freefall\.app/([^"]+)"', text) == [major_minor]
+    assert re.findall(r'public static let clientName = "UMBADIVE\.app/([^"]+)"', text) == [major_minor]
 
 
 def test_the_msi_build_defaults_to_it():

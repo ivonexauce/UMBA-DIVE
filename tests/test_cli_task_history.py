@@ -2,9 +2,9 @@
 
 from contextlib import closing
 
-from freefall import cli
-from freefall.providers.fake import FakeProvider
-from freefall.tasks import TaskStore
+from umbadive import cli
+from umbadive.providers.fake import FakeProvider
+from umbadive.tasks import TaskStore
 from test_voice_local import _fake_capture
 
 
@@ -55,7 +55,7 @@ def test_another_cli_process_cannot_redirect_a_pending_note(monkeypatch, tmp_pat
 
 
 def test_a_job_that_runs_during_startup_does_not_duplicate_the_request(monkeypatch, tmp_path):
-    from freefall.brain import Brain
+    from umbadive.brain import Brain
 
     run = Brain.run
 

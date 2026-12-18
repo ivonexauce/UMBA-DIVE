@@ -11,7 +11,7 @@ import pytest
 
 from ws_test_server import APP_OWNER_TOKEN, owner_fields, socket_dir, ws_connection
 
-from freefall.cli import (
+from umbadive.cli import (
     app_selection,
     build_parser,
     doctor_fixes,
@@ -21,13 +21,13 @@ from freefall.cli import (
     selected_key_report,
     serve_notes,
 )
-from freefall.commands import Command, parse_all, parse_line
-from freefall.config import Config
-from freefall.providers import get_provider
-from freefall.providers.fake import DEMO_SCRIPT
-from freefall.server import Hub
-from freefall.server.dispatch import DryRunOnly, WireSink
-from freefall.server.session import HEADER, Session
+from umbadive.commands import Command, parse_all, parse_line
+from umbadive.config import Config
+from umbadive.providers import get_provider
+from umbadive.providers.fake import DEMO_SCRIPT
+from umbadive.server import Hub
+from umbadive.server.dispatch import DryRunOnly, WireSink
+from umbadive.server.session import HEADER, Session
 
 FAKE_OR_KEY = "sk-or-v1-" + "x" * 24  # synthetic, built at runtime
 ALL_OK = [

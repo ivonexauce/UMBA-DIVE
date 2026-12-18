@@ -5,8 +5,8 @@ import sys
 
 import pytest
 
-from freefall.audio import local_speech
-from freefall.cli import main
+from umbadive.audio import local_speech
+from umbadive.cli import main
 
 SPEC = "whisper:small"
 

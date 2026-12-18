@@ -5,14 +5,14 @@ from unittest.mock import AsyncMock, patch
 
 import httpx
 
-from freefall.decide.base import Question
-from freefall.decide.jev import JevDecider
-from freefall.decide.nemotron import NemotronDecider
-from freefall.decide.openai_decisions import OpenAIDecisions
-from freefall.decide.structured import StructuredDecider
-from freefall.providers.base import Frame, Message, ProviderError, ToolSpec
-from freefall.providers.openai_realtime import OpenAIRealtime
-from freefall.providers.openai_responses import OpenAIResponses
+from umbadive.decide.base import Question
+from umbadive.decide.jev import JevDecider
+from umbadive.decide.nemotron import NemotronDecider
+from umbadive.decide.openai_decisions import OpenAIDecisions
+from umbadive.decide.structured import StructuredDecider
+from umbadive.providers.base import Frame, Message, ProviderError, ToolSpec
+from umbadive.providers.openai_realtime import OpenAIRealtime
+from umbadive.providers.openai_responses import OpenAIResponses
 
 FRAME = Frame(b"abc", 2, 1, 0)
 QUESTIONS = [
@@ -118,9 +118,9 @@ class AdapterTests(IsolatedAsyncioTestCase):
             await NemotronDecider().decide(QUESTIONS[:1], images=[FRAME])
 
     def test_nemotron_spec_needs_no_key(self):
-        from freefall.cli import _key_vendor
-        from freefall.config import Config
-        from freefall.decide import get_decider
+        from umbadive.cli import _key_vendor
+        from umbadive.config import Config
+        from umbadive.decide import get_decider
 
         with patch.dict("os.environ", {"FREEFALL_NEMOTRON_BASE_URL": "http://127.0.0.1:18004/v1"}):
             d = get_decider("nemotron", Config())
@@ -162,9 +162,9 @@ class AdapterTests(IsolatedAsyncioTestCase):
         self.assertEqual(result[0].probability, 0.7)
 
     def test_jev_openrouter_spec_is_opt_in(self):
-        from freefall.cli import _key_vendor
-        from freefall.config import Config
-        from freefall.decide import get_decider
+        from umbadive.cli import _key_vendor
+        from umbadive.config import Config
+        from umbadive.decide import get_decider
 
         d = get_decider("jev:openrouter:typesafe/jev-1.14", Config())
         self.assertTrue(d.openrouter)

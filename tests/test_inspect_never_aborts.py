@@ -18,10 +18,10 @@ from io import BytesIO
 
 from PIL import Image
 
-from freefall.commands import parse_line
-from freefall.providers.fake import FakeProvider
-from freefall.server.dispatch import stale
-from freefall.types import Frame
+from umbadive.commands import parse_line
+from umbadive.providers.fake import FakeProvider
+from umbadive.server.dispatch import stale
+from umbadive.types import Frame
 
 from test_server import ack, client, send, until
 

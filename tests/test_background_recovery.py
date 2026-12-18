@@ -17,11 +17,11 @@ import asyncio
 
 import pytest
 
-from freefall.brain.prompt import BACKGROUND_HINT, system_prompt
-from freefall.decide.fake import FakeDecider
-from freefall.providers.fake import FakeProvider
-from freefall.server.dispatch import CLIPBOARD_NOTICE, MAX_RECOVERIES, RECOVERY_HINTS, recoverable
-from freefall.server.session import HISTORY_END, HISTORY_START, HISTORY_TTL_S, history_hint
+from umbadive.brain.prompt import BACKGROUND_HINT, system_prompt
+from umbadive.decide.fake import FakeDecider
+from umbadive.providers.fake import FakeProvider
+from umbadive.server.dispatch import CLIPBOARD_NOTICE, MAX_RECOVERIES, RECOVERY_HINTS, recoverable
+from umbadive.server.session import HISTORY_END, HISTORY_START, HISTORY_TTL_S, history_hint
 from brain_host import as_brain_host
 from test_server import ack, client, send, until
 
@@ -30,7 +30,7 @@ from io import BytesIO
 
 from PIL import Image
 
-from freefall.commands import GUIDE_VERBS, MUTATING, Command, grid_to_frame, parse_line
+from umbadive.commands import GUIDE_VERBS, MUTATING, Command, grid_to_frame, parse_line
 
 
 def planner(monkeypatch, turns, seen):
@@ -404,7 +404,7 @@ def test_an_opened_apps_name_never_changes_the_shared_app_or_the_excluded_apps(m
     """A localized name only changes which app `open` targets. What the client
     reports back never touches the --exclude-app bundle list, the app Private
     mode shares, or what is captured; Background drops the name entirely."""
-    from freefall.server.dispatch import WireSink
+    from umbadive.server.dispatch import WireSink
 
     as_brain_host(monkeypatch, "macos")
     seen, results = [], []

@@ -13,7 +13,7 @@ The fake planner and a fake decider scoring every action low; no real model.
 import asyncio
 import json
 
-from freefall.providers.fake import FakeProvider
+from umbadive.providers.fake import FakeProvider
 
 from test_elements import client, payload
 from test_gate_round3 import DELETE, LOW, REPORT

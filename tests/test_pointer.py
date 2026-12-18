@@ -12,25 +12,25 @@ from PIL import Image
 
 from ws_test_server import socket_dir, ws_connection, ws_endpoint
 
-from freefall.act.executor import Executor
-from freefall.act.quartz import DryRunBackend
-from freefall.brain import Brain, BrainConfig
-from freefall.capture.ring import FrameRing
-from freefall.cli import pointer_check
-from freefall.clock import SessionClock
-from freefall.commands import Command, Rejected, parse_line
-from freefall.config import Config, load_config
-from freefall.decide.fake import FakeDecider
-from freefall.point import PointerError, get_pointer, guard_for, pointer_url
-from freefall.point.dexter import DexterPointer, PointResult, cleartext_remote, probe
-from freefall.point.gestures import Gesture, Lane, classify
-from freefall.point.wire import Rect, WireError, decode
-from freefall.privacy import box_around
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate
-from freefall.safety.killswitch import KillSwitch
-from freefall.server.session import Session
-from freefall.types import Frame
+from umbadive.act.executor import Executor
+from umbadive.act.quartz import DryRunBackend
+from umbadive.brain import Brain, BrainConfig
+from umbadive.capture.ring import FrameRing
+from umbadive.cli import pointer_check
+from umbadive.clock import SessionClock
+from umbadive.commands import Command, Rejected, parse_line
+from umbadive.config import Config, load_config
+from umbadive.decide.fake import FakeDecider
+from umbadive.point import PointerError, get_pointer, guard_for, pointer_url
+from umbadive.point.dexter import DexterPointer, PointResult, cleartext_remote, probe
+from umbadive.point.gestures import Gesture, Lane, classify
+from umbadive.point.wire import Rect, WireError, decode
+from umbadive.privacy import box_around
+from umbadive.providers.fake import FakeProvider
+from umbadive.safety.gate import SafetyGate
+from umbadive.safety.killswitch import KillSwitch
+from umbadive.server.session import Session
+from umbadive.types import Frame
 from brain_host import as_brain_host
 
 
@@ -402,8 +402,8 @@ def test_pointer_lines_cannot_nest_a_point():
 def test_background_point_goes_through_session_brain_and_wire_sink(monkeypatch):
     """A point line in background mode: each pointer line gets a cmd id, the
     gate and a computer.commands round trip in background mode; nothing else."""
-    from freefall.server import Hub
-    from freefall.server.session import HEADER
+    from umbadive.server import Hub
+    from umbadive.server.session import HEADER
 
     pointer = ScriptedPointer(["move 150 100", "click 200 150"])
     monkeypatch.setattr(Session, "pointer", lambda self: pointer if self.target_app else None)
@@ -520,7 +520,7 @@ def test_pointer_config_and_url_rules(monkeypatch, empty_config):
 
 
 def test_url_errors_never_print_a_secret():
-    from freefall.point.dexter import check_url
+    from umbadive.point.dexter import check_url
 
     at = chr(64)
     bad = [
@@ -589,7 +589,7 @@ def test_probe_handshake_sends_no_frames():
 
 
 def test_mcp_point_tool_quotes_the_instruction():
-    from freefall.mcp import build
+    from umbadive.mcp import build
 
     class Bridge:
         async def call(self, op, **args):
