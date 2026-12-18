@@ -16,10 +16,10 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from freefall.audio import stt as stt_mod
-from freefall.audio import write_wav
-from freefall.audio.voice import TranscriptionFailed, stt_failure_reason
-from freefall.cli import main
+from umbadive.audio import stt as stt_mod
+from umbadive.audio import write_wav
+from umbadive.audio.voice import TranscriptionFailed, stt_failure_reason
+from umbadive.cli import main
 
 from test_voice_local import _fake_capture
 

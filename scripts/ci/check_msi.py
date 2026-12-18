@@ -1,9 +1,9 @@
 """Check the built Windows MSI and its client before anyone installs them. Stdlib only.
 
-    python3 scripts/ci/check_msi.py tables <Freefall-x.y.z-x64.msi>
-    python3 scripts/ci/check_msi.py imports <freefall-windows.exe>
+    python3 scripts/ci/check_msi.py tables <UMBADIVE-x.y.z-x64.msi>
+    python3 scripts/ci/check_msi.py imports <umbadive-windows.exe>
 
-The v0.2.0 MSI installed no launcher (no freefall.cmd, no bin\\freefall-brain.cmd),
+The v0.2.0 MSI installed no launcher (no umbadive.cmd, no bin\\umbadive-brain.cmd),
 no Start menu entry, and showed no setup pages: a progress bar that closed
 with no last page, so to a new user the install looked like it had stopped
 (public #1440, #1462). Its client also needed the Visual C++ runtime, which a
@@ -13,7 +13,7 @@ clean Windows does not have.
 what the sources say. It fails unless the package has:
   - the launchers, the client, the brain's python.exe and LICENSE.txt, at
     their paths under the install folder;
-  - the Start menu entry "Freefall" running freefall.cmd;
+  - the Start menu entry "UMBA DIVE" running umbadive.cmd;
   - bin\\ added to PATH;
   - the setup pages (license, progress, a last page naming the folder);
   - the upgrade code of every earlier release, so it upgrades in place.

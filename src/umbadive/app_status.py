@@ -1,0 +1,127 @@
+"""What UMBA DIVE itself is missing, for `umbadive doctor`.
+
+`umbadive doctor` runs in a terminal, and macOS gives that terminal its own
+permissions. After an install done by an AI agent, the grants often end up
+on the terminal while UMBA DIVE has none, and the app "does not take
+input". The app records its own grants in
+~/Library/Application Support/UMBA DIVE/readiness.json (written by
+FreefallCore/InputReadiness.swift at launch and on each request: no keys, no
+request text). This module reads that file and words the fixes for the app,
+not for the terminal.
+
+The bundled app keeps the historical FreefallCore name internally; only the
+user-facing path and messages here carry the UMBA DIVE brand.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from datetime import datetime
+from pathlib import Path
+
+STATUS_FILE = Path("Library/Application Support/UMBA DIVE/readiness.json")
+APP_PLACES = (Path("/Applications/UMBADIVE.app"), Path("Applications/UMBADIVE.app"))
+SETTINGS = "System Settings > Privacy & Security"
+
+
+def status_path(home: Path | None = None) -> Path:
+    return (home or Path.home()) / STATUS_FILE
+
+
+def installed_app(home: Path | None = None) -> Path | None:
+    """UMBADIVE.app in /Applications or ~/Applications, else None."""
+    home = home or Path.home()
+    for place in APP_PLACES:
+        path = place if place.is_absolute() else home / place
+        if path.is_dir():
+            return path
+    return None
+
+
+def read_status(path: Path) -> dict | None:
+    """The app's last check, or None when missing or not readable as one."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or data.get("version") != 1:
+        return None
+    needed = {"checked_at": str, "screen_recording": bool, "accessibility": bool, "microphone": str}
+    if any(not isinstance(data.get(k), t) for k, t in needed.items()):
+        return None
+    return data
+
+
+def _age(checked_at: str, now: float) -> str:
+    try:
+        then = datetime.fromisoformat(checked_at.replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return "at an unknown time"
+    s = max(0, int(now - then))
+    if s < 90:
+        return "just now"
+    if s < 90 * 60:
+        return f"{round(s / 60)} min ago"
+    if s < 36 * 3600:
+        return f"{round(s / 3600)} h ago"
+    return f"{round(s / 86400)} days ago"
+
+
+MIC_WORDS = {
+    "allowed": "ok",
+    "not-asked": "not asked yet (asked when you first hold the talk key)",
+    "denied": "DENIED",
+    "restricted": "restricted",
+}
+
+
+def report(status: dict | None, app: Path | None, now: float | None = None) -> tuple[list[str], list[str]]:
+    """(lines to print, fixes) for UMBA DIVE's own permissions."""
+    now = time.time() if now is None else now
+    if status is None:
+        if app is None:
+            return ["UMBADIVE.app: not found in /Applications or ~/Applications (CLI only)."], []
+        return [f"UMBADIVE.app at {app}: no check recorded yet."], [
+            "Open UMBA DIVE once (open -a \"UMBA DIVE\") so it records its own permissions, then run umbadive doctor again. "
+            "The permissions listed at the top belong to this terminal, not to UMBA DIVE."
+        ]
+    where = status.get("app_path") or (str(app) if app else "UMBADIVE.app")
+    lines = [f"UMBADIVE.app's own permissions (recorded by the app {_age(status['checked_at'], now)}, {where}):"]
+    lines.append(f"  {'Screen Recording':<17} {'ok' if status['screen_recording'] else 'MISSING'}")
+    lines.append(f"  {'Accessibility':<17} {'ok' if status['accessibility'] else 'MISSING'}")
+    lines.append(f"  {'Microphone':<17} {MIC_WORDS.get(status['microphone'], status['microphone'])}")
+    talk = status.get("talk_shortcut_problem")
+    lines.append(f"  {'Talk shortcut':<17} {'ok' if not talk else 'NOT WORKING: ' + str(talk)}")
+
+    fixes = []
+    tail = "turn on UMBA DIVE (not this terminal), then quit and reopen UMBA DIVE."
+    if not status["screen_recording"]:
+        fixes.append(
+            "UMBADIVE.app cannot see the screen: Screen Recording is off for UMBA DIVE. Open "
+            f"{SETTINGS} > Screen & System Audio Recording, {tail}"
+        )
+    if not status["accessibility"]:
+        fixes.append(
+            "UMBADIVE.app cannot read or use other apps, so no screen is sent and nothing is clicked or typed: "
+            f"Accessibility is off for UMBA DIVE. Open {SETTINGS} > Accessibility (on macOS 27.3 and later: System & "
+            f"App Protection Override), {tail} Already on? Remove UMBA DIVE with - and add this copy with +."
+        )
+    if status["microphone"] == "denied":
+        fixes.append(
+            f"UMBADIVE.app cannot hear you: the microphone is off for UMBA DIVE. Open {SETTINGS} > Microphone and "
+            "turn on UMBA DIVE, or type your request instead."
+        )
+    if talk:
+        fixes.append(
+            f"UMBADIVE.app's talk shortcut does not work: {talk} Pick another in UMBA DIVE > Settings > Shortcuts."
+        )
+    return lines, fixes
+
+
+def check(home: Path | None = None, now: float | None = None) -> tuple[list[str], list[str], bool]:
+    """(lines, fixes, the app is installed or has recorded a check)."""
+    app = installed_app(home)
+    status = read_status(status_path(home))
+    lines, fixes = report(status, app, now)
+    return lines, fixes, app is not None or status is not None

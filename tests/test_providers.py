@@ -4,11 +4,11 @@ import json
 import httpx
 import pytest
 
-from freefall.config import Config, load_config, split_spec
-from freefall.decide import get_decider
-from freefall.providers import _http, get_provider
-from freefall.providers.base import Message, ProviderError
-from freefall.types import Frame
+from umbadive.config import Config, load_config, split_spec
+from umbadive.decide import get_decider
+from umbadive.providers import _http, get_provider
+from umbadive.providers.base import Message, ProviderError
+from umbadive.types import Frame
 
 FRAME = Frame(b"jpg", 4, 2, 0.0)
 MSGS = [Message("system", "sys"), Message("user", "do it")]
@@ -437,7 +437,7 @@ def test_gemini_reuses_encoded_frames_only_within_a_retry(mock, monkeypatch, gem
 
 
 def test_gemini_thinking_defaults_and_400_retry(mock, monkeypatch):
-    from freefall.providers.gemini import default_thinking
+    from umbadive.providers.gemini import default_thinking
 
     assert default_thinking("gemini-2.5-flash") == {"thinkingBudget": 0}
     assert default_thinking("gemini-3.5-flash-lite") == {"thinkingLevel": "minimal"}

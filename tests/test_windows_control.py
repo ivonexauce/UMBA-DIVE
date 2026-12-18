@@ -13,9 +13,9 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from freefall import server
-from freefall.config import Config
-from freefall.mcp import Bridge
+from umbadive import server
+from umbadive.config import Config
+from umbadive.mcp import Bridge
 
 
 async def ask(port, payload):

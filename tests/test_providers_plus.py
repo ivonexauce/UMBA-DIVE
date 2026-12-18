@@ -13,13 +13,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from freefall import catalog
-from freefall.cli import main
-from freefall.config import Config, load_config
-from freefall.providers import get_provider
-from freefall.providers.base import Frame, Message, ProviderError, ToolSpec
-from freefall.providers.openai_compatible import is_ollama
-from freefall.providers.vercel import tool_call_line
+from umbadive import catalog
+from umbadive.cli import main
+from umbadive.config import Config, load_config
+from umbadive.providers import get_provider
+from umbadive.providers.base import Frame, Message, ProviderError, ToolSpec
+from umbadive.providers.openai_compatible import is_ollama
+from umbadive.providers.vercel import tool_call_line
 
 KEY = "vck_test0000secret0000value0000"
 OR_KEY = "sk-or-v1-test0000secret0000value"
@@ -444,7 +444,7 @@ def test_ollama_is_detected_by_spec_or_its_loopback_port():
 
 
 def test_doctor_lists_the_vercel_key_by_name_only(monkeypatch, capsys):
-    from freefall import cli
+    from umbadive import cli
 
     monkeypatch.setenv("AI_GATEWAY_API_KEY", KEY)
     monkeypatch.setattr(cli, "_perm_checks", lambda: [])
@@ -468,7 +468,7 @@ def test_doctor_lists_the_vercel_key_by_name_only(monkeypatch, capsys):
 
 
 def test_vercel_key_shape_is_redacted():
-    from freefall.redact import redact
+    from umbadive.redact import redact
 
     assert redact("bad key vck_AbCdEf0123456789xyz here") == "bad key [redacted] here"
 

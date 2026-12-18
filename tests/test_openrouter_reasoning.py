@@ -16,8 +16,8 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from freefall.providers.base import Message, ProviderError
-from freefall.providers.openrouter import REASONING_HEADROOM, OpenRouterProvider
+from umbadive.providers.base import Message, ProviderError
+from umbadive.providers.openrouter import REASONING_HEADROOM, OpenRouterProvider
 
 MANDATORY = {"error": {"message": "Reasoning is mandatory for this endpoint and cannot be disabled.", "code": 400}}
 

@@ -1,16 +1,16 @@
 # Homebrew cask template, filled at release: the Release workflow sets `version`
-# and `sha256` (the SHA-256 of Freefall-macOS.dmg as listed in SHA256SUMS) and
+# and `sha256` (the SHA-256 of UMBADIVE.dmg as listed in SHA256SUMS) and
 # attaches the filled freefall.rb to the release. The zero placeholder below
 # never matches a real download, so an unfilled cask fails closed.
-cask "freefall" do
+cask "umbadive" do
   version "0.0.0"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
 
-  url "https://github.com/walidboulanouar/freefall/releases/download/v#{version}/Freefall-macOS.dmg",
-      verified: "github.com/walidboulanouar/freefall/"
-  name "Freefall"
-  desc "Open-source voice and screen agent that clicks and types in your apps"
-  homepage "https://freefall.run/"
+  url "https://github.com/ivonexauce/UMBA-DIVE/releases/download/v#{version}/UMBADIVE.dmg",
+      verified: "github.com/ivonexauce/UMBA-DIVE/"
+  name "UMBA DIVE"
+  desc "UMBA DIVE: premium enterprise voice-and-screen computer-use agent for macOS, by UMBA Consulting Engineers"
+  homepage "https://umbaconsulting.com"
 
   livecheck do
     url :url
@@ -20,18 +20,18 @@ cask "freefall" do
   depends_on arch: :arm64
   depends_on macos: ">= :sonoma"
 
-  app "Freefall.app"
+  app "UMBA DIVE.app"
 
   zap trash: [
-    "~/.config/freefall",
-    "~/.freefall",
-    "~/Library/Application Support/Freefall",
-    "~/Library/Logs/Freefall",
-    "~/Library/Preferences/ai.freefall.app.plist",
+    "~/.config/umbadive",
+    "~/.umbadive",
+    "~/Library/Application Support/UMBA DIVE",
+    "~/Library/Logs/UMBA DIVE",
+    "~/Library/Preferences/ai.umba.dive.plist",
   ]
 
   caveats <<~EOS
-    Freefall is not notarized yet. The first time you open it, macOS blocks it:
+    UMBA DIVE is not notarized yet. The first time you open it, macOS blocks it:
     open System Settings > Privacy & Security and click Open Anyway.
   EOS
 end

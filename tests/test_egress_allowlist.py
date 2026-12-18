@@ -6,10 +6,10 @@ import asyncio
 import pytest
 from test_firstrun import _session
 
-from freefall import config as config_mod
-from freefall.config import Config
-from freefall.safety import egress
-from freefall.server.session import LiveStartError
+from umbadive import config as config_mod
+from umbadive.config import Config
+from umbadive.safety import egress
+from umbadive.server.session import LiveStartError
 
 
 def _cfg(**kw):

@@ -6,10 +6,10 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall import bench_live
-from freefall.audio.sources import write_wav
-from freefall.commands import Command, parse_all
-from freefall.config import Config
+from umbadive import bench_live
+from umbadive.audio.sources import write_wav
+from umbadive.commands import Command, parse_all
+from umbadive.config import Config
 
 
 class StubProcess:
@@ -133,7 +133,7 @@ def test_calibration_requires_fixture_readback_even_after_zero_exit(monkeypatch,
 
 @pytest.mark.parametrize("override", [False, True])
 def test_bench_picks_bundled_native_client_or_override(monkeypatch, tmp_path, override):
-    from freefall.cli import build_parser
+    from umbadive.cli import build_parser
 
     root = tmp_path / "repo"
     monkeypatch.setattr(bench_live, "__file__", str(root / "src/freefall/bench_live.py"))
@@ -232,7 +232,7 @@ def test_overlay_client_runs_the_same_client_with_the_companion():
 def test_bench_runs_each_client_and_writes_the_summary(monkeypatch, tmp_path):
     import json
 
-    from freefall.cli import build_parser
+    from umbadive.cli import build_parser
 
     monkeypatch.setattr(bench_live, "__file__", str(tmp_path / "src/freefall/bench_live.py"))
     (tmp_path / "app/build/FixtureApp.app").mkdir(parents=True)
@@ -286,7 +286,7 @@ def test_bench_runs_each_client_and_writes_the_summary(monkeypatch, tmp_path):
 
 
 def test_bench_refuses_an_unknown_client_before_any_run(monkeypatch, tmp_path):
-    from freefall.cli import build_parser
+    from umbadive.cli import build_parser
 
     monkeypatch.setattr(bench_live, "__file__", str(tmp_path / "src/freefall/bench_live.py"))
     (tmp_path / "app/build/FixtureApp.app").mkdir(parents=True)

@@ -20,10 +20,10 @@ import pytest
 from jsonschema import Draft202012Validator
 from PIL import Image
 
-import freefall
-from freefall.config import Config
-from freefall.server import session as session_mod
-from freefall.server.session import HEADER, MODES, Session
+import umbadive
+from umbadive.config import Config
+from umbadive.server import session as session_mod
+from umbadive.server.session import HEADER, MODES, Session
 
 SPEC_NAME = "protocol/freefall-protocol.v1.json"
 C2B, B2C = "client-to-brain", "brain-to-client"
@@ -235,8 +235,8 @@ DELETING_COMBOS = ("press cmd+delete", "press shift+del")
 
 
 def confirmed_combo(session) -> str:
-    from freefall.commands import parse_line
-    from freefall.server.dispatch import WireGate
+    from umbadive.commands import parse_line
+    from umbadive.server.dispatch import WireGate
 
     gate = WireGate(session, None)
     for line in DELETING_COMBOS:
@@ -253,8 +253,8 @@ def test_every_frame_of_a_fake_dry_run_session_validates(brain_os, monkeypatch):
     # client names no platform).
     from types import SimpleNamespace
 
-    from freefall import platforms
-    from freefall.act import keys
+    from umbadive import platforms
+    from umbadive.act import keys
 
     for module in (keys, platforms):
         monkeypatch.setattr(module, "sys", SimpleNamespace(platform=brain_os))

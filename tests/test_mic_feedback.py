@@ -6,9 +6,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall import audio, cli
-from freefall.config import Config
-from freefall.decide import Answer
+from umbadive import audio, cli
+from umbadive.config import Config
+from umbadive.decide import Answer
 
 SPEECH = "private speech"
 

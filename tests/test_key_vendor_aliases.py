@@ -10,12 +10,12 @@ import asyncio
 import pytest
 from test_firstrun import ALL_OK, _clear_keys, _session
 
-from freefall.cli import _key_vendor, _vendor_has_key, doctor_fixes, serve_notes
-from freefall.config import DEFAULT_KEY_ENVS, Config
-from freefall.decide import DECIDERS
-from freefall.live import LIVE_VENDORS
-from freefall.providers import VENDORS
-from freefall.server.dispatch import MissingKey
+from umbadive.cli import _key_vendor, _vendor_has_key, doctor_fixes, serve_notes
+from umbadive.config import DEFAULT_KEY_ENVS, Config
+from umbadive.decide import DECIDERS
+from umbadive.live import LIVE_VENDORS
+from umbadive.providers import VENDORS
+from umbadive.server.dispatch import MissingKey
 
 # STT vendors make_stt accepts (audio/stt.py). groq has no default key env:
 # its endpoint and key both come from config (base_urls, key_envs).

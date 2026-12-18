@@ -7,14 +7,14 @@ from types import SimpleNamespace
 import pytest
 from PIL import Image
 
-from freefall import cli, providers
-from freefall.act import backend
-from freefall.act.quartz import DryRunBackend
-from freefall.capture import backends, displays
-from freefall.config import Config
-from freefall.providers.fake import FakeProvider
-from freefall.telemetry import read_run
-from freefall.types import DisplayGeometry
+from umbadive import cli, providers
+from umbadive.act import backend
+from umbadive.act.quartz import DryRunBackend
+from umbadive.capture import backends, displays
+from umbadive.config import Config
+from umbadive.providers.fake import FakeProvider
+from umbadive.telemetry import read_run
+from umbadive.types import DisplayGeometry
 
 
 @pytest.mark.parametrize("when", ["startup", "between turns", "during turn"])

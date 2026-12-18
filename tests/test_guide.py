@@ -8,10 +8,10 @@ import asyncio
 
 import pytest
 
-from freefall.brain import BrainConfig
-from freefall.brain.loop import Brain
-from freefall.brain.prompt import build_context, system_prompt
-from freefall.commands import (
+from umbadive.brain import BrainConfig
+from umbadive.brain.loop import Brain
+from umbadive.brain.prompt import build_context, system_prompt
+from umbadive.commands import (
     GUIDE_VERBS,
     MUTATING,
     NORM1000,
@@ -21,15 +21,15 @@ from freefall.commands import (
     parse_all,
     parse_line,
 )
-from freefall.clock import SessionClock
-from freefall.act.executor import ExecResult
-from freefall.act.events import HeldState
-from freefall.capture.ring import FrameRing
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate
-from freefall.safety.killswitch import KillSwitch
-from freefall.server.dispatch import WireSink
-from freefall.types import Frame
+from umbadive.clock import SessionClock
+from umbadive.act.executor import ExecResult
+from umbadive.act.events import HeldState
+from umbadive.capture.ring import FrameRing
+from umbadive.providers.fake import FakeProvider
+from umbadive.safety.gate import SafetyGate
+from umbadive.safety.killswitch import KillSwitch
+from umbadive.server.dispatch import WireSink
+from umbadive.types import Frame
 
 from test_elements import FIELD, RESULT, SEARCH, SEND, W, H, client, payload, table
 from test_server import frame, send, until
@@ -381,8 +381,8 @@ def test_guide_needs_the_client_to_offer_it():
 
 
 def test_scripted_planner_may_guide():
-    from freefall.server.session import Session
-    from freefall.config import Config
+    from umbadive.server.session import Session
+    from umbadive.config import Config
 
     s = Session(Config(provider="fake", decider="local"), ws=None)
     assert s.scripted_ok("guide") and s.scripted_ok("dry-run") and not s.scripted_ok("drive")

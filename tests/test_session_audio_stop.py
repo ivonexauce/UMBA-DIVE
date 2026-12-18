@@ -6,9 +6,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from freefall.config import Config
-from freefall.providers.fake import FakeProvider
-from freefall.server.session import HEADER, Session
+from umbadive.config import Config
+from umbadive.providers.fake import FakeProvider
+from umbadive.server.session import HEADER, Session
 
 from test_server import frame
 

@@ -17,12 +17,12 @@ from io import BytesIO
 from PIL import Image
 
 from brain_host import as_brain_host
-from freefall.act.executor import ExecResult
-from freefall.capture.ring import META_GRACE_S, FrameRing, shows_after
-from freefall.decide.fake import FakeDecider
-from freefall.providers.fake import FakeProvider
-from freefall.server.session import HEADER
-from freefall.types import Frame
+from umbadive.act.executor import ExecResult
+from umbadive.capture.ring import META_GRACE_S, FrameRing, shows_after
+from umbadive.decide.fake import FakeDecider
+from umbadive.providers.fake import FakeProvider
+from umbadive.server.session import HEADER
+from umbadive.types import Frame
 from test_server import client, send, until
 
 TIMEOUT = 1.5

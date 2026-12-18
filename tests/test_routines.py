@@ -6,11 +6,11 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from freefall.config import Config
-from freefall.decide.fake import FakeDecider
-from freefall.providers.fake import FakeProvider
-from freefall.server.session import HEADER, Session
-from freefall.telemetry import read_run
+from umbadive.config import Config
+from umbadive.decide.fake import FakeDecider
+from umbadive.providers.fake import FakeProvider
+from umbadive.server.session import HEADER, Session
+from umbadive.telemetry import read_run
 from test_protocol_spec import client_says, envelope, errors, jpeg
 from test_routine_steps import BUTTON, FIELD, SEND, search, table
 

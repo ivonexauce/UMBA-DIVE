@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from freefall import config
-from freefall.cli import main
+from umbadive import config
+from umbadive.cli import main
 
 
 def test_optional_default_config_files_may_be_absent(monkeypatch, tmp_path):

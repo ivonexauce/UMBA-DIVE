@@ -6,10 +6,10 @@ from unittest.mock import AsyncMock, Mock
 
 import pytest
 
-from freefall import audio, cli
-from freefall.brain import RunResult
-from freefall.config import Config
-from freefall.decide import Answer
+from umbadive import audio, cli
+from umbadive.brain import RunResult
+from umbadive.config import Config
+from umbadive.decide import Answer
 
 from test_voice_local import _fake_capture
 

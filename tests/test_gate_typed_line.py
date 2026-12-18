@@ -11,9 +11,9 @@ import asyncio
 import pytest
 from brain_host import as_brain_host
 
-from freefall.commands import parse_line
-from freefall.safety import gate
-from freefall.safety.gate import TYPED_LINE_CAP, TYPED_LINE_NOTE, SafetyGate, Verdict
+from umbadive.commands import parse_line
+from umbadive.safety import gate
+from umbadive.safety.gate import TYPED_LINE_CAP, TYPED_LINE_NOTE, SafetyGate, Verdict
 
 TERMINAL = 'text area "Terminal"'
 
@@ -196,10 +196,10 @@ def test_joining_never_drops_the_space_reading():
 def test_the_line_spans_the_session_not_one_gate(monkeypatch):
     """Every task, MCP act and Live act builds a new gate. Before, typing
     "su" in one act and "do ls" plus Return in the next passed."""
-    from freefall.config import Config
-    from freefall.decide.fake import FakeDecider
-    from freefall.server.dispatch import WireGate
-    from freefall.server.session import Session
+    from umbadive.config import Config
+    from umbadive.decide.fake import FakeDecider
+    from umbadive.server.dispatch import WireGate
+    from umbadive.server.session import Session
 
     as_brain_host(monkeypatch, "macos")
 

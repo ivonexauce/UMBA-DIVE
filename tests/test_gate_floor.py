@@ -21,11 +21,11 @@ decider returning the same low scores. No real model is called.
 import asyncio
 import json
 
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.elements import parse_table
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate
+from umbadive.commands import parse_line
+from umbadive.decide.fake import FakeDecider
+from umbadive.elements import parse_table
+from umbadive.providers.fake import FakeProvider
+from umbadive.safety.gate import SafetyGate
 
 from test_brain import make
 from brain_host import as_brain_host

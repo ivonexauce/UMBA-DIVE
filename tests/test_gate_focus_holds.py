@@ -19,12 +19,12 @@ import json
 
 import pytest
 
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.decide.local import risky
-from freefall.elements import parse_table
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate
+from umbadive.commands import parse_line
+from umbadive.decide.fake import FakeDecider
+from umbadive.decide.local import risky
+from umbadive.elements import parse_table
+from umbadive.providers.fake import FakeProvider
+from umbadive.safety.gate import SafetyGate
 
 from brain_host import as_brain_host
 from test_elements import client, payload

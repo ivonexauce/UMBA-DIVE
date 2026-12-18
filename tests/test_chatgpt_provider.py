@@ -20,13 +20,13 @@ from PIL import Image
 from websockets.asyncio.client import unix_connect
 from websockets.asyncio.server import unix_serve
 
-from freefall.cli import _key_vendor, chatgpt_plan_check
-from freefall.config import Config
-from freefall.providers import chatgpt, get_provider
-from freefall.providers.base import Message, ProviderError
-from freefall.server import Hub
-from freefall.server.session import HEADER
-from freefall.types import Frame
+from umbadive.cli import _key_vendor, chatgpt_plan_check
+from umbadive.config import Config
+from umbadive.providers import chatgpt, get_provider
+from umbadive.providers.base import Message, ProviderError
+from umbadive.server import Hub
+from umbadive.server.session import HEADER
+from umbadive.types import Frame
 
 STUB = Path(__file__).with_name("codex_stub.py")
 MSGS = [Message("system", "SYSTEM PROMPT"), Message("user", "Task: open a new Safari tab")]

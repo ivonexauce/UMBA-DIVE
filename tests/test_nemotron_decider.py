@@ -20,12 +20,12 @@ from unittest.mock import patch
 import httpx
 import pytest
 
-from freefall.audio.voice import VoicePipeline
-from freefall.commands import parse_line
-from freefall.decide.base import Answer, MalformedDecision, Question
-from freefall.decide.jev import JevDecider
-from freefall.decide.nemotron import MODEL, NemotronDecider
-from freefall.safety.gate import SafetyGate, Verdict
+from umbadive.audio.voice import VoicePipeline
+from umbadive.commands import parse_line
+from umbadive.decide.base import Answer, MalformedDecision, Question
+from umbadive.decide.jev import JevDecider
+from umbadive.decide.nemotron import MODEL, NemotronDecider
+from umbadive.safety.gate import SafetyGate, Verdict
 from brain_host import as_brain_host
 
 

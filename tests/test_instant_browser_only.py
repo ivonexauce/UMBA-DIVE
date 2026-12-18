@@ -12,7 +12,7 @@ import pytest
 from brain_host import as_brain_host
 from test_instant import NoNetwork, ack, client, send, until
 
-from freefall import instant
+from umbadive import instant
 
 BROWSER_PHRASES = ["Open the find bar.", "find", "go back", "go forward", "reload", "refresh", "new tab", "atrás"]
 NOT_BROWSERS = [

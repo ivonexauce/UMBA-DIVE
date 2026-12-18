@@ -14,11 +14,11 @@ import json
 
 import pytest
 
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.elements import parse_table
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import SafetyGate, fast_name_ok, plain_line
+from umbadive.commands import parse_line
+from umbadive.decide.fake import FakeDecider
+from umbadive.elements import parse_table
+from umbadive.providers.fake import FakeProvider
+from umbadive.safety.gate import SafetyGate, fast_name_ok, plain_line
 
 from brain_host import as_brain_host
 from test_elements import FIELD, SEARCH, SEND, client, payload
@@ -331,9 +331,9 @@ def test_held_keys_turn_typing_into_chords_and_are_never_fast(monkeypatch):
 def wire_gate_verdicts(reported, lines, gate_held=()):
     """App-client gate (WireGate): the client reports `reported` held, the
     gate itself approved `gate_held`. Verdicts after `finalize`."""
-    from freefall.config import Config
-    from freefall.server.dispatch import WireGate
-    from freefall.server.session import Session
+    from umbadive.config import Config
+    from umbadive.server.dispatch import WireGate
+    from umbadive.server.session import Session
 
     async def go():
         s = Session(Config(decider="fake"))
@@ -410,7 +410,7 @@ def test_fast_path_off_and_risk_check_off():
 
 
 def test_config_default_and_untrusted_cwd_config():
-    from freefall.config import CWD_CONFIG_UNTRUSTED, Config
+    from umbadive.config import CWD_CONFIG_UNTRUSTED, Config
 
     assert Config().risk_fast_path is True
     assert "risk_fast_path" in CWD_CONFIG_UNTRUSTED

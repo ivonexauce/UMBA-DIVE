@@ -8,11 +8,11 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from freefall.capture.ring import FrameRing
-from freefall.clock import SessionClock
-from freefall.live.agent import ACT_LINE_LIMIT, TOOLS, LiveAgent
-from freefall.live.base import LiveEvent
-from freefall.live.fake import FakeLiveBackend
+from umbadive.capture.ring import FrameRing
+from umbadive.clock import SessionClock
+from umbadive.live.agent import ACT_LINE_LIMIT, TOOLS, LiveAgent
+from umbadive.live.base import LiveEvent
+from umbadive.live.fake import FakeLiveBackend
 
 
 def recording_agent():

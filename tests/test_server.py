@@ -12,14 +12,14 @@ from mcp.shared.memory import create_connected_server_and_client_session
 from brain_host import as_brain_host
 from ws_test_server import APP_OWNER_TOKEN, owner_fields, socket_dir, ws_connection
 
-from freefall.config import Config
-from freefall.mcp import build
-from freefall.decide.fake import FakeDecider
-from freefall.providers.fake import FakeProvider
-from freefall.server import Hub
-from freefall.server.session import HEADER, Session
-from freefall.server.dispatch import WireGate, stale
-from freefall.commands import parse_line
+from umbadive.config import Config
+from umbadive.mcp import build
+from umbadive.decide.fake import FakeDecider
+from umbadive.providers.fake import FakeProvider
+from umbadive.server import Hub
+from umbadive.server.session import HEADER, Session
+from umbadive.server.dispatch import WireGate, stale
+from umbadive.commands import parse_line
 
 # Use a shortcut that triggers the real platform's confirmation rule.
 # A Mac delete shortcut the gate always asks about; the tests using it run as a
@@ -286,7 +286,7 @@ def test_brain_rejects_browser_origins_and_bad_handshakes(monkeypatch):
     from websockets.asyncio.client import connect
     from websockets.asyncio.server import serve as listen
     from websockets.exceptions import InvalidStatus, ConnectionClosedError
-    from freefall import server
+    from umbadive import server
 
     async def run():
         ready = asyncio.get_running_loop().create_future()
@@ -375,9 +375,9 @@ def test_sdk_tools():
 def test_local_observe_uses_capture_settings(monkeypatch):
     from base64 import b64decode
 
-    from freefall.capture.capturer import Capturer
-    from freefall.capture.gate import downscale
-    from freefall.types import DisplayGeometry
+    from umbadive.capture.capturer import Capturer
+    from umbadive.capture.gate import downscale
+    from umbadive.types import DisplayGeometry
 
     screen = Image.new("RGB", (128, 96), "white")
     display = DisplayGeometry(1, 0, 0, 128, 96, 1)
@@ -419,9 +419,9 @@ def test_local_observe_uses_capture_settings(monkeypatch):
 
 
 def test_fallback_starts_capture_and_simulates(monkeypatch, tmp_path):
-    from freefall.mcp import Bridge
-    from freefall.capture.capturer import Capturer
-    from freefall.types import DisplayGeometry, Frame
+    from umbadive.mcp import Bridge
+    from umbadive.capture.capturer import Capturer
+    from umbadive.types import DisplayGeometry, Frame
 
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr("freefall.mcp.socket_path", lambda _: "unused")
@@ -524,7 +524,7 @@ def test_port_probes_do_not_log_handshake_tracebacks(monkeypatch):
     import logging
     from pathlib import Path
     from websockets.asyncio.server import serve as listen
-    from freefall import server
+    from umbadive import server
 
     records: list[logging.LogRecord] = []
 
@@ -610,7 +610,7 @@ def test_push_to_talk_over_the_cap_says_so_and_sends_nothing(monkeypatch):
     used to answer every extra chunk with "Invalid event or busy session".
     Now the rest is dropped quietly, the end says so plainly, and no audio
     leaves the Mac."""
-    from freefall.audio import stt as stt_mod
+    from umbadive.audio import stt as stt_mod
 
     sent = []
     monkeypatch.setattr(stt_mod, "client", lambda *_a, **_k: sent.append(1))  # any request would land here

@@ -7,9 +7,9 @@ from pathlib import Path
 import httpx
 import pytest
 
-from freefall import catalog
-from freefall.cli import main
-from freefall.config import Config
+from umbadive import catalog
+from umbadive.cli import main
+from umbadive.config import Config
 
 
 def refresh(cfg, model):

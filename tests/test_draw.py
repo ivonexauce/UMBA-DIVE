@@ -12,9 +12,9 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from freefall import draw
-from freefall.brain.prompt import DRAW_SECTION, DRAW_VISIBLE_NOTE, GUIDE_PROMPT, GUIDE_PROMPT_V1, system_prompt
-from freefall.commands import (
+from umbadive import draw
+from umbadive.brain.prompt import DRAW_SECTION, DRAW_VISIBLE_NOTE, GUIDE_PROMPT, GUIDE_PROMPT_V1, system_prompt
+from umbadive.commands import (
     ELEMENT_REF_VERBS,
     GUIDE_VERBS,
     MUTATING,
@@ -24,9 +24,9 @@ from freefall.commands import (
     Rejected,
     parse_line,
 )
-from freefall.config import Config
-from freefall.providers.fake import FakeProvider
-from freefall.server import Hub
+from umbadive.config import Config
+from umbadive.providers.fake import FakeProvider
+from umbadive.server import Hub
 
 from brain_host import as_brain_host
 from test_elements import FIELD, RESULT, SEARCH, SEND, W, H, payload, table
@@ -256,7 +256,7 @@ def test_kept_slots_free_when_dismissed_or_refused():
 def test_repeated_draw_feedback_is_dropped():
     from types import SimpleNamespace
 
-    from freefall.brain.loop import Brain
+    from umbadive.brain.loop import Brain
 
     b = SimpleNamespace(feedback=[], draw_budget=draw.DrawBudget())
     for _ in range(8):  # a window dragged: the client settles, but a repeat must not stack
@@ -270,7 +270,7 @@ def test_repeated_draw_feedback_is_dropped():
     Brain.draw_event(b, "dismissed", ["k"], "user")
     assert not b.draw_budget.kept
 
-    from freefall.server.session import Session
+    from umbadive.server.session import Session
 
     s = SimpleNamespace(planning=None, draw_notes=[])
     for _ in range(5):  # between tasks: the next task's hints hold it once

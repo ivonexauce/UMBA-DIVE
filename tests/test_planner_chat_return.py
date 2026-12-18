@@ -18,12 +18,12 @@ import json
 
 import pytest
 
-from freefall.brain.loop import Brain, BrainConfig, keeps_app
-from freefall.server.dispatch import SessionBrain
-from freefall.commands import parse_line
-from freefall.decide.fake import FakeDecider
-from freefall.providers.fake import FakeProvider
-from freefall.safety.gate import EDITOR_APPS, SafetyGate, return_may_send
+from umbadive.brain.loop import Brain, BrainConfig, keeps_app
+from umbadive.server.dispatch import SessionBrain
+from umbadive.commands import parse_line
+from umbadive.decide.fake import FakeDecider
+from umbadive.providers.fake import FakeProvider
+from umbadive.safety.gate import EDITOR_APPS, SafetyGate, return_may_send
 
 from brain_host import as_brain_host
 from test_elements import client, payload

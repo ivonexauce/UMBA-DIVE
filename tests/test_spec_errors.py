@@ -7,10 +7,10 @@ plain ValueError and only ConfigError is reported as `error: ...`.
 
 import pytest
 
-from freefall.cli import main
-from freefall.config import ConfigError
-from freefall.decide import get_decider
-from freefall.providers import get_provider
+from umbadive.cli import main
+from umbadive.config import ConfigError
+from umbadive.decide import get_decider
+from umbadive.providers import get_provider
 
 
 @pytest.mark.parametrize("spec", ["nonsense", ":", ":gpt", "open router:gpt"])

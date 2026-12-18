@@ -7,9 +7,9 @@ import math
 
 import pytest
 
-from freefall.audio.early import EarlyTranscriber, early_enabled
-from freefall.audio.voice import VoicePipeline
-from freefall.config import Config
+from umbadive.audio.early import EarlyTranscriber, early_enabled
+from umbadive.audio.voice import VoicePipeline
+from umbadive.config import Config
 from test_server import HEADER, client, send, until
 
 RATE = 24000
@@ -188,7 +188,7 @@ def test_an_unknown_setting_is_an_error():
 
 
 def test_an_unknown_setting_is_a_config_error_naming_the_choices(monkeypatch):
-    from freefall.config import ConfigError, load_config
+    from umbadive.config import ConfigError, load_config
 
     monkeypatch.setenv("FREEFALL_STT_EARLY", "sometimes")
     with pytest.raises(ConfigError, match="stt_early must be auto, on or off"):

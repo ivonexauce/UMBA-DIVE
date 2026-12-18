@@ -9,11 +9,11 @@ import asyncio
 import httpx
 import pytest
 
-from freefall.cli import build_parser, cmd_serve
-from freefall.config import load_config
-from freefall.providers import _http
-from freefall.providers.base import Message, ProviderError
-from freefall.providers.openai_compatible import OpenAICompatibleProvider
+from umbadive.cli import build_parser, cmd_serve
+from umbadive.config import load_config
+from umbadive.providers import _http
+from umbadive.providers.base import Message, ProviderError
+from umbadive.providers.openai_compatible import OpenAICompatibleProvider
 
 APP_DEFAULT = "ollama:qwen2.5vl:7b"  # the app's Local default (BrainLaunch.swift)
 MINIMAL = '[keys]\nollama = "OLLAMA_API_KEY"\n'
