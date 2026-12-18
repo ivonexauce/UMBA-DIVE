@@ -153,10 +153,6 @@ public struct CompanionNotice: Equatable, Sendable {
             short: "The brain keeps voice local: Live is off",
             full: "To use Live, start the brain with a cloud --stt, or set stt in ~/.config/umbadive/config.toml. "
                 + "If you just changed Settings > Voice, try again in a moment.")
-            )
-        }
-    }
-}
     }
 }
 
