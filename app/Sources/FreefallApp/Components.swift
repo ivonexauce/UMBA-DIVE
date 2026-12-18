@@ -1,3 +1,4 @@
+import AppKit
 import FreefallClient
 import FreefallCore
 import SwiftUI
@@ -5,14 +6,24 @@ import SwiftUI
 typealias P = Theme.Palette
 typealias T = Theme.Typography
 
-/// The Drop as a brand mark.
-struct DropMark: View {
+/// The UMBA DIVE lion as a brand mark.
+struct BrandMark: View {
     var size: CGFloat = 16
     var body: some View {
-        DropShape().fill(Theme.Gradient.body(for: .idle))
-            .overlay(DropShape().stroke(.white.opacity(0.9), lineWidth: 1))
-            .frame(width: size, height: size)
-            .accessibilityHidden(true)
+        Group {
+            if let url = Bundle.main.url(forResource: "umba-mark", withExtension: "png"),
+               let ns = NSImage(contentsOf: url) {
+                Image(nsImage: ns)
+                    .resizable()
+                    .interpolation(.high)
+                    .aspectRatio(contentMode: .fit)
+            } else {
+                DropShape().fill(Theme.Gradient.body(for: .idle))
+                    .overlay(DropShape().stroke(.white.opacity(0.9), lineWidth: 1))
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }
 

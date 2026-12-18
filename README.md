@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/umba-logo-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="assets/umba-logo-light.png">
-    <img src="assets/umba-logo-light.png" alt="UMBA DIVE" width="320">
+    <img src="assets/umba-logo-light.png" alt="UMBA DIVE" width="140" height="140">
   </picture>
 </h1>
 

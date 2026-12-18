@@ -1,4 +1,4 @@
-/* Freefall site. No web fonts, no scripts: system fonts, light and dark. */
+/* UMBA DIVE site. No web fonts, no scripts: system fonts, light and dark. */
 :root {
   --bg: #fbfaf8;
   --surface: #ffffff;
@@ -53,7 +53,8 @@ img { max-width: 100%; height: auto; display: block; }
 .top { border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; max-width: 1040px; }
 .brand { display: flex; align-items: center; text-decoration: none; }
-.brand img { height: 24px; width: auto; }
+.brand img { height: 24px; width: 24px; }
+.brand-name { margin-left: 8px; font-size: 15px; font-weight: 700; letter-spacing: 0.01em; color: var(--ink); white-space: nowrap; }
 .brand .dark { display: none; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .brand .light { display: none; }

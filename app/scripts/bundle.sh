@@ -118,6 +118,8 @@ make_app() {
     # The benchmark's model picks (best overall, best value, best local per
     # provider), read by the app for its defaults and the Models page.
     cp ../src/umbadive/model_picks.json "$app/Contents/Resources/model_picks.json"
+    # The UMBA lion brand mark used in the popover header, About and Share views.
+    cp Resources/umba-mark.png "$app/Contents/Resources/umba-mark.png"
   fi
   printf 'APPL????' > "$app/Contents/PkgInfo"
   if [ -n "$SIGN_ID" ]; then
