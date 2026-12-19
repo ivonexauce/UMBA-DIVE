@@ -30,6 +30,9 @@ struct PopoverView: View {
             if let note = state.brainNote, state.status != .connected {
                 brainProblem(note).padding(.horizontal, 14).padding(.bottom, 10)
             }
+            if let problem = state.liveProblem {
+                liveProblemCard(problem).padding(.horizontal, 14).padding(.bottom, 10)
+            }
             if state.status == .connected {
                 sending.padding(.horizontal, 14).padding(.bottom, 10)
             }
@@ -108,7 +111,19 @@ struct PopoverView: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// The selected model cannot do real work (the Demo model, or no key):
+    /// Live could not start or stay on: the whole reason, with Dismiss and a
+    /// one-click route to Settings > Models. Persisted until dismissed.
+    func liveProblemCard(_ problem: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 11)).foregroundStyle(P.cutaway)
+            Text(problem).font(T.callout).foregroundStyle(P.ink2).fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
+            Spacer(minLength: 0)
+            Button("Dismiss") { state.liveProblem = nil }.buttonStyle(LinkButton())
+            Button("Settings") { state.liveProblem = nil; openSettings() }.buttonStyle(LinkButton())
+        }
+        .accessibilityElement(children: .combine)
+    }
     /// say so plainly and offer one click to a model that can.
     func modelOffer(_ offer: ModelChoice.Offer) -> some View {
         VStack(alignment: .leading, spacing: 8) {

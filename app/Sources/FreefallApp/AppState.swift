@@ -336,7 +336,13 @@ final class AppState: ObservableObject {
     @Published var draft = ""
     @Published var listening = false
     @Published var live = false
+    /// The last line under the Live toggle: "Starting", "… · N fps", or nil.
+    /// Cleared by endLive; the failed-reconnect test expects it nil.
     @Published var liveDetail: String?
+    /// The full reason Live is off after a failure (missing key, bad URL, the
+    /// brain not starting). Persisted until the user dismisses it; endLive
+    /// does not clear it.
+    @Published var liveProblem: String?
     /// The model that transcribes on this Mac (LocalSpeechModel id); "" = in the cloud.
     @Published var speechModel: String {
         didSet {
@@ -1000,7 +1006,14 @@ final class AppState: ObservableObject {
         s.events.liveState = { [weak self, weak s] l in
             guard let self, let s, self.session === s else { return }
             self.liveDetail = l.error ?? l.provider.map { "\($0.split(separator: ":").last ?? "") · \(Int((l.fps ?? 1).rounded())) fps" }
-            if !l.on && self.live { self.endLive(notify: false) }
+            if !l.on && self.live {
+                // Record the failure reason before endLive clears liveDetail:
+                // endLive must not erase why Live is off.
+                if let error = l.error {
+                    self.liveProblem = CompanionNotice.liveProblem(error).full
+                }
+                self.endLive(notify: false)
+            }
         }
         s.events.say = { [weak self] text in
             self?.demoSaid = text
@@ -1325,6 +1338,7 @@ final class AppState: ObservableObject {
             return
         }
         live = true
+        liveProblem = nil
         liveDetail = "Starting"
         if let session, status == .connected { session.startLive(provider: LiveProviders.forApp(liveProvider)) } else if status != .connecting { connect() }
         overlay.model.set(state: .listening)

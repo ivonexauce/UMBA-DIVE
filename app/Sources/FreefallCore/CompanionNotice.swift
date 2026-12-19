@@ -154,6 +154,23 @@ public struct CompanionNotice: Equatable, Sendable {
             full: "To use Live, start the brain with a cloud --stt, or set stt in ~/.config/umbadive/config.toml. "
                 + "If you just changed Settings > Voice, try again in a moment.")
     }
+
+    /// Live could not start or stay on. The short line fits the overlay; the
+    /// card holds the whole reason and what to do next. A missing key names
+    /// the setting to fix, without exposing the key itself.
+    public static func liveProblem(_ error: String) -> CompanionNotice {
+        let lower = error.lowercased()
+        if lower.contains("no gemini api key") || (lower.contains("gemini") && lower.contains("api key")) {
+            return CompanionNotice(
+                short: "No Gemini key: Live is off",
+                full: error.trimmingCharacters(in: .whitespacesAndNewlines)
+                    + " Add GEMINI_API_KEY in Settings > Models.")
+        }
+        return CompanionNotice(
+            short: "Live is off",
+            full: withNextStep(error.isEmpty ? "Live is off" : error, code: "live")
+        )
+    }
 }
 
 /// When to try the brain again after the connection drops: a few quick tries
