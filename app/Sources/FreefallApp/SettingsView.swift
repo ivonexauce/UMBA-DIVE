@@ -205,14 +205,37 @@ struct SettingsView: View {
     }
 
     @ViewState var keyDraft = KeychainDraft()
+    /// The Keychain account the API-key picker shows. Defaults to the
+    /// selected provider's account; a manual pick is kept until the provider
+    /// changes again.
     @ViewState var keyAccount = "OPENAI_API_KEY"
+    @ViewState var keyAccountManuallyPicked = false
 
     var models: some View {
         Form {
             brainSection
             Section(header: FormHeader("API keys")) {
-                Picker("Key", selection: $keyAccount) {
+                Picker("Key", selection: Binding(get: { keyAccount }, set: { name in
+                    keyAccount = name
+                    keyAccountManuallyPicked = true
+                    keyDraft = KeychainDraft()
+                })) {
                     ForEach(BrainLaunch.keyAccounts, id: \.self) { Text($0).font(T.mono) }
+                }
+                .onAppear {
+                    // Sync the picker to the selected provider's account on first
+                    // appearance; a manual pick is kept for the rest of the session.
+                    if !keyAccountManuallyPicked {
+                        keyAccount = BrainLaunch.provider(named: state.provider).keyAccount ?? "OPENAI_API_KEY"
+                    }
+                }
+                .onChange(of: state.provider) { _, name in
+                    // Sync the picker to the selected provider's account,
+                    // unless the user picked one on purpose this session.
+                    if !keyAccountManuallyPicked {
+                        keyAccount = BrainLaunch.provider(named: name).keyAccount ?? "OPENAI_API_KEY"
+                    }
+                    keyDraft = KeychainDraft()
                 }
                 .onChange(of: keyAccount) { _, _ in
                     keyDraft = KeychainDraft()

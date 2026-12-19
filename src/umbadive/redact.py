@@ -99,8 +99,13 @@ _PATTERNS: list[tuple[re.Pattern[str], str]] = [
     ),
     # OpenAI, OpenRouter, Anthropic, DashScope style: sk-..., sk-or-v1-..., sk-ant-...
     (re.compile(r"\bsk-[A-Za-z0-9_\-]{8,}"), MARK),
+    # Google Gemini "AQ."-prefixed keys
+    (re.compile(r"\bAQ\.[A-Za-z0-9_\-]{16,}"), MARK),
     # Slack tokens: xoxb- (bot), xoxp- (user), xoxa-, xoxo-, xoxs-, xoxr-
     (re.compile(r"\bxox[abposr]-[A-Za-z0-9\-]{8,}"), MARK),
+    # Groq and xAI keys
+    (re.compile(r"\bgsk_[A-Za-z0-9]{16,}"), MARK),
+    (re.compile(r"\bxai-[A-Za-z0-9]{16,}"), MARK),
     # Vercel AI Gateway keys
     (re.compile(r"\bvck_[A-Za-z0-9_\-]{16,}"), MARK),
     # Google API keys

@@ -215,3 +215,17 @@ def test_ollama_api_key_is_scrubbed_from_provider_errors(mock, monkeypatch):
     mock(lambda r: httpx.Response(401, json={"error": {"message": f"bad key {odd_ollama}"}}))
     err = fail_with(get_provider("ollama:llava", Config()))
     assert odd_ollama not in err and MARK in err
+
+
+def test_known_key_shapes_are_scrubbed_without_env():
+    # Shapes with no env var set: still scrubbed by pattern. Synthetic values.
+    assert redact(f"key is AQ." + "x" * 48 + " now") == "key is [redacted] now"
+    assert redact(f"token is gsk_" + "B" * 32 + " done") == "token is [redacted] done"
+    assert redact(f"xai-" + "9" * 32 + " here") == "[redacted] here"
+
+
+def test_aq_key_is_not_left_half_visible_at_cut_off():
+    key = "AQ." + "x" * 60
+    text = key + " " + "y" * 380  # key starts at a word boundary
+    out = redact(text)
+    assert "AQ." not in out and key[:19] not in out  # key[:19] = AQ. + 16 x's, matched by the pattern
