@@ -219,9 +219,9 @@ def test_ollama_api_key_is_scrubbed_from_provider_errors(mock, monkeypatch):
 
 def test_known_key_shapes_are_scrubbed_without_env():
     # Shapes with no env var set: still scrubbed by pattern. Synthetic values.
-    assert redact(f"key is AQ." + "x" * 48 + " now") == "key is [redacted] now"
-    assert redact(f"token is gsk_" + "B" * 32 + " done") == "token is [redacted] done"
-    assert redact(f"xai-" + "9" * 32 + " here") == "[redacted] here"
+    assert redact("key is AQ." + "x" * 48 + " now") == "key is [redacted] now"
+    assert redact("token is gsk_" + "B" * 32 + " done") == "token is [redacted] done"
+    assert redact("xai-" + "9" * 32 + " here") == "[redacted] here"
 
 
 def test_aq_key_is_not_left_half_visible_at_cut_off():
