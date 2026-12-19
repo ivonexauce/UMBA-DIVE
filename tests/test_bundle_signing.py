@@ -15,10 +15,14 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 BUNDLE = ROOT / "app" / "scripts" / "bundle.sh"
+LOCAL_IDENTITY = ROOT / "app" / "scripts" / "local-identity.sh"
 if not BUNDLE.exists():
     pytest.skip("app/ not present", allow_module_level=True)
 if not shutil.which("sh"):
     pytest.skip("needs sh", allow_module_level=True)
+
+KEYCHAIN = "umbadive-signing.keychain-db"
+LEGACY_KEYCHAIN = "freefall-signing.keychain-db"
 
 DEV = '  1) 0123456789ABCDEF0123456789ABCDEF01234567 "Apple Development: Ada Lovelace (TEAM123456)"'
 DEV2 = '  2) 89ABCDEF0123456789ABCDEF0123456789ABCDEF "Apple Development: Grace Hopper (TEAM654321)"'
@@ -88,6 +92,20 @@ def test_a_bad_signing_mode_is_refused_before_anything_runs(tmp_path):
     assert not (tmp_path / "security.ran").exists()
 
 
+def test_bundle_and_local_identity_use_the_same_signing_keychain():
+    bundle = BUNDLE.read_text(encoding="utf-8")
+    local = LOCAL_IDENTITY.read_text(encoding="utf-8")
+    bundle_kc = re.search(r'^LOCAL_KC="\$HOME/Library/Keychains/([^"]+)"$', bundle, re.M)
+    local_kc = re.search(r'^KC="\$HOME/Library/Keychains/([^"]+)"$', local, re.M)
+    assert bundle_kc and local_kc
+    assert bundle_kc.group(1) == local_kc.group(1) == KEYCHAIN
+    assert LEGACY_KEYCHAIN not in bundle and LEGACY_KEYCHAIN not in local
+    # The keychain that bundle.sh adds to the search list and passes to codesign
+    # must be the one local-identity.sh created.
+    assert 'SIGN_KC="$LOCAL_KC"' in bundle
+    assert 'codesign --keychain "$SIGN_KC"' in bundle
+
+
 def make_dry(target: str) -> str:
     if not shutil.which("make"):
         pytest.skip("needs make")
@@ -100,7 +118,8 @@ def test_make_app_is_stable_and_make_app_adhoc_undoes_it():
     assert "FREEFALL_SIGNING=stable scripts/install.sh" in make_dry("app-stable")  # the old name still works
     assert "FREEFALL_SIGNING=adhoc scripts/install.sh" in make_dry("app-adhoc")
     forget = make_dry("forget-signing")
-    assert "security delete-keychain" in forget and "freefall-signing.keychain-db" in forget
+    assert "security delete-keychain" in forget and KEYCHAIN in forget
+    assert LEGACY_KEYCHAIN in forget  # pre-rebrand keychain is still cleaned up
     assert "signing-keychain.pass" in forget
 
 

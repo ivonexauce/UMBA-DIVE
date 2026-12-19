@@ -38,9 +38,11 @@ app-stable: app
 app-adhoc:
 	FREEFALL_SIGNING=adhoc scripts/install.sh
 
-# Removes only what app/scripts/local-identity.sh made. macOS then asks for
-# the permissions again after the next build.
+# Removes only what app/scripts/local-identity.sh made (plus the pre-rebrand
+# Freefall keychain when present). macOS then asks for the permissions again
+# after the next build.
 forget-signing:
+	-security delete-keychain "$(HOME)/Library/Keychains/umbadive-signing.keychain-db"
 	-security delete-keychain "$(HOME)/Library/Keychains/freefall-signing.keychain-db"
 	rm -f "$(HOME)/Library/Application Support/UMBA DIVE/signing-keychain.pass"
 	@echo "Removed the local signing identity. The next make app creates a new one, or use make app-adhoc."
