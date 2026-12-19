@@ -539,6 +539,10 @@ final class AppState: ObservableObject {
         Theme.Buddy.speed = cursorSpeed  // didSet does not run in init
         overlay.drawing.setVisibleToModel(drawingsVisible)
         if !drawingOn { overlay.drawing.store.setPaused(true) }
+        // Safe startup migration: a saved `model` that actually holds an API
+        // key (the key/model trap) is reset to the provider's default model.
+        // Only Keychain presence is checked, never the key value.
+        repairKeyShapedModel()
     }
 
     /// macOS's own shortcut table and enabled keyboards (read-only preferences).
@@ -732,6 +736,17 @@ final class AppState: ObservableObject {
         let p = BrainLaunch.provider(named: provider)
         guard let account = p.keyAccount, !KeychainStore.has(account: account) else { return nil }
         return "\(p.name) needs a key. Paste it in Settings > Models."
+    }
+
+    /// Safe startup migration: if the saved `model` field actually holds an
+    /// API key (the key/model trap), reset it to the provider's default
+    /// model. Only Keychain presence is checked; the key value is never read
+    /// here and never exposed. Called once at the end of init.
+    func repairKeyShapedModel() {
+        guard ModelKeyShape.isKeyShaped(model) else { return }
+        let p = BrainLaunch.provider(named: provider)
+        guard let account = p.keyAccount, KeychainStore.has(account: account) else { return }
+        model = p.defaultModel
     }
 
     var current: TaskRecord? { tasks.first { $0.state == "active" } }

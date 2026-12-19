@@ -197,3 +197,45 @@ private func freshState(suite: String = "ai.freefall.app.first-model-tests") -> 
     #expect(next.model == s.model)
     #expect(!next.providerPickedForMe)
 }
+
+/// Key/model trap: a saved `model` that actually holds a Gemini key is reset
+/// to the provider's default model at startup. Only Keychain presence is
+/// checked, never the key value.
+@MainActor @Test func aKeyShapedModelFieldIsResetToTheProviderDefault() {
+    KeychainStore.service = "ai.freefall.key-shape-tests"
+    try? KeychainStore.delete(account: "GEMINI_API_KEY")
+    #expect(!KeychainStore.has(account: "GEMINI_API_KEY"))
+    KeychainStore.save("AQ." + String(repeating: "x", count: 48), account: "GEMINI_API_KEY")
+    defer { try? KeychainStore.delete(account: "GEMINI_API_KEY") }
+
+    let suite = "ai.freefall.app.key-shape-tests"
+    let store = UserDefaults(suiteName: suite)!
+    store.removePersistentDomain(forName: suite)
+    store.set("Gemini", forKey: "provider")
+    store.set("AQ." + String(repeating: "x", count: 48), forKey: "model")
+
+    let s = AppState(store: store)
+    #expect(s.provider == "Gemini")
+    #expect(s.model == BrainLaunch.provider(named: "Gemini").defaultModel)
+    #expect(store.string(forKey: "model") == s.model)  // persisted
+    #expect(!ModelKeyShape.isKeyShaped(s.model))
+}
+
+/// With no key saved for the provider, a key-shaped `model` is left alone:
+/// there is nothing to repair without risking losing the user's model.
+@MainActor @Test func aKeyShapedModelWithNoSavedKeyIsNotReset() {
+    KeychainStore.service = "ai.freefall.key-shape-tests"
+    try? KeychainStore.delete(account: "GEMINI_API_KEY")
+    defer { try? KeychainStore.delete(account: "GEMINI_API_KEY") }
+
+    let suite = "ai.freefall.app.key-shape-no-key"
+    let store = UserDefaults(suiteName: suite)!
+    store.removePersistentDomain(forName: suite)
+    store.set("Gemini", forKey: "provider")
+    let keyShaped = "AQ." + String(repeating: "x", count: 48)
+    store.set(keyShaped, forKey: "model")
+
+    let s = AppState(store: store)
+    #expect(s.model == keyShaped)
+    #expect(ModelKeyShape.isKeyShaped(s.model))
+}
