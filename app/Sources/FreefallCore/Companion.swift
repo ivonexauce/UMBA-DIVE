@@ -33,13 +33,24 @@ public struct CompanionSettings: Codable, Equatable, Sendable {
     /// ⌃Space here (`SystemShortcuts.holds`), a talk shortcut of ⌃Space, the
     /// default or one saved before the clash was known, becomes ⌃⇧Space, once.
     /// `moved` is true when a saved ⌃Space was changed: the app says so.
+    ///
+    /// A stale `talkMovedOffControlSpace` flag with no saved `companion` blob
+    /// is not an explicit user choice: ⌃Space is still the default, so it is
+    /// still moved once. A saved ⌃Space that the user re-chose after the move
+    /// (blob holds ⌃Space and the flag is set) is kept on purpose.
     public static func load(from d: UserDefaults, symbolicHotKeys: [String: Any]?,
                             keyboardSources: Int) -> (settings: CompanionSettings, moved: Bool) {
         var s = load(from: d)
-        guard !d.bool(forKey: talkMovedKey), s.talk == Shortcut.defaultTalk,
-              SystemShortcuts.holds(s.talk, symbolicHotKeys: symbolicHotKeys, keyboardSources: keyboardSources)
+        let blobExists = d.data(forKey: defaultsKey) != nil
+        let talkIsDefault = s.talk == Shortcut.defaultTalk
+        let macOSHolds = SystemShortcuts.holds(s.talk, symbolicHotKeys: symbolicHotKeys,
+                                                keyboardSources: keyboardSources)
+        // A saved ⌃Space the user re-chose (flag set, blob holds ⌃Space) is
+        // kept. Anything else — default ⌃Space, or a stale flag with no blob —
+        // is moved once to ⌃⇧Space when macOS holds ⌃Space.
+        guard talkIsDefault && macOSHolds, !(blobExists && d.bool(forKey: talkMovedKey))
         else { return (s, false) }
-        let stored = d.data(forKey: defaultsKey) != nil
+        let stored = blobExists
         s.talk = SystemShortcuts.fallbackTalk
         if s.stop == s.talk { s.stop = nil }
         if stored { s.save(to: d) }
