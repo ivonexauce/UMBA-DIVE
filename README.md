@@ -23,48 +23,19 @@ UMBA DIVE is a voice and screen agent for Mac, Windows and Linux (Windows and Li
 
 ## Install
 
-Version 0.3.0 (17 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/ivonexauce/UMBA-DIVE/releases/latest).
+The current source version is **v0.3.0** (17 Dec 2026). The Git tag exists, but the automated release workflow did not complete and **there is no published GitHub Release with verified installer assets yet**. The macOS DMG, Windows MSI and Linux AppImage are therefore not available for public download at this time.
 
-<p>
-  <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/latest/download/UMBA-DIVE.dmg"><img src="https://img.shields.io/badge/Download-UMBA%20DIVE%20for%20macOS-black?style=for-the-badge&logo=apple" alt="Download UMBA DIVE for macOS (DMG)"></a>
-</p>
+- Check the [official download centre](https://dive.umbaconsulting.com/download/) for current package status.
+- Follow [GitHub Releases](https://github.com/ivonexauce/UMBA-DIVE/releases) for verified installers and SHA256SUMS when published.
+- Do not use direct `releases/latest/download` links or the one-line installer until a public release is available.
 
-<p align="center">
-  <sub>Special thanks to</sub><br>
-  <a href="https://looot.ai/?utm_source=umbadive&utm_medium=readme&utm_campaign=sponsor&utm_content=readme-top">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/looot-banner-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/looot-banner-light.png">
-      <img src="assets/sponsors/looot-banner-light.png" width="640" alt="looot: Give your agent a wallet. 4,500+ APIs to spend it on. Start with $2 free.">
-    </picture>
-  </a><br>
-  <a href="https://github.com/loootai/looot">Star looot on GitHub</a>
-</p>
-
-One line in Terminal (checks the SHA-256 before it installs anything, no sudo):
-
-```bash
-curl -fsSL https://ivonexauce.github.io/UMBA-DIVE/install.sh | sh
-```
-
-Homebrew is not published yet. Use the one-line installer or the DMG above.
-
-From source (needs the Command Line Tools, `xcode-select --install`, no Xcode, and Python 3.11+ or [uv](https://docs.astral.sh/uv/)):
+**Build from source (macOS):** needs the Command Line Tools (`xcode-select --install`, no Xcode) and Python 3.11+ or [uv](https://docs.astral.sh/uv/):
 
 ```bash
 git clone https://github.com/ivonexauce/UMBA-DIVE && cd UMBA-DIVE
-make app                      # Python brain in .venv + UMBA DIVE.app, one command
+make app
 open "app/build/UMBA DIVE.app"
 ```
-
-**First open of the DMG.** UMBA DIVE is not signed with an Apple Developer ID yet, so macOS blocks the first open:
-
-1. Drag UMBA DIVE to Applications and open it once. macOS says it cannot check it.
-2. Open System Settings > Privacy & Security and click **Open Anyway** (on macOS 14 you can instead right-click the app and choose **Open**).
-
-Once is enough. The one-line installer skips this step: it checks the download against the release's `SHA256SUMS` first and only then clears the quarantine flag on UMBA DIVE.app.
-
-The app starts its own brain. Before you pick anything, **See it work first** on the first page runs "scroll down" as a dry run: no model, no key, no permission; nothing is captured and nothing leaves your Mac. Onboarding then asks for three permissions, lets you pick a model and paste its key (saved in your login Keychain), tells you plainly what it will send and to whom (see [What leaves your computer](#what-leaves-your-computer)), then runs a **dry run**: UMBA DIVE plans steps on your real screen and shows where it would act, and clicks nothing. No key yet? Pick **Demo**, a scripted model that needs no key and no network.
 
 ### Install with an AI agent
 
@@ -73,8 +44,6 @@ You can ask an AI coding agent to install UMBA DIVE. The agent can download and 
 Steps for the agent:
 
 ```bash
-curl -fsSL https://ivonexauce.github.io/UMBA-DIVE/install.sh | sh      # checks the SHA-256, installs UMBA DIVE.app, opens it
-# or, from source:
 git clone https://github.com/ivonexauce/UMBA-DIVE && cd UMBA-DIVE && make app && open "app/build/UMBA DIVE.app"
 ```
 
