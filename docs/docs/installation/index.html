@@ -23,8 +23,8 @@
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../../" aria-label="UMBA DIVE home">
-      <img class="light" src="../../assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
-      <img class="dark" src="../../assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
+      <img class="light" src="../../assets/umba-mark-light.png" alt="" width="24" height="24">
+      <img class="dark" src="../../assets/umba-mark-dark.png" alt="" width="24" height="24">
       <span class="brand-name">UMBA DIVE</span>
     </a>
     <nav id="main-nav">
@@ -59,18 +59,16 @@
   <h2 id="macos">macOS</h2>
   <p><strong>macOS 14 or later, Apple silicon.</strong> Intel Macs are not supported and not tested; UMBA DIVE says so plainly instead of failing.</p>
   <ul>
-    <li><strong>DMG:</strong> Download <code>UMBA-DIVE.dmg</code> from <a href="../../download/">the download centre</a>, drag UMBA DIVE to Applications and open it.</li>
-    <li><strong>One-line installer:</strong> <code>curl -fsSL https://ivonexauce.github.io/UMBA-DIVE/install.sh | sh</code> &mdash; checks the download against SHA256SUMS, no sudo needed.</li>
+    <li><strong>Public installer:</strong> The v0.3.0 source tag exists, but no verified DMG has been published yet. Check <a href="../../download/">the official download centre</a> before installing.</li>
+    <li><strong>Developer build:</strong> You can build from source using the instructions below. This is not a signed public installer.</li>
   </ul>
-  <p class="note"><strong>First open.</strong> The app is ad-hoc signed and not notarized. macOS will say it cannot check the app. Open System Settings &gt; Privacy &amp; Security and click <b>Open Anyway</b>. Once is enough; the one-line installer skips this step.</p>
+  <p class="note"><strong>First open.</strong> When a public DMG is released, its signing and notarization status will be stated in the release notes. Do not bypass macOS security warnings for packages obtained outside the official release page.</p>
 
   <h2 id="windows">Windows (preview)</h2>
-  <p><strong>Windows x64.</strong> Download <code>UMBA-DIVE-windows-x64.msi</code> from <a href="../../download/">the download centre</a>. It is not signed yet, so SmartScreen may warn the first time. Installing over a previous version upgrades it in place.</p>
+  <p><strong>Windows x64 (preview).</strong> The MSI package is a project target, but no verified public installer has been published yet. Check <a href="../../download/">the download centre</a> for availability.</p>
 
   <h2 id="linux">Linux (preview)</h2>
-  <p><strong>Linux x86_64.</strong> Download <code>UMBA-DIVE-linux-x86_64.AppImage</code> from <a href="../../download/">the download centre</a>. Make it executable and run it:</p>
-  <pre><code>chmod +x UMBA-DIVE-linux-x86_64.AppImage
-./UMBA-DIVE-linux-x86_64.AppImage</code></pre>
+  <p><strong>Linux x86_64 (preview).</strong> The AppImage is a project target, but no verified public installer has been published yet. Check <a href="../../download/">the download centre</a> for availability.</p>
 
   <h2 id="from-source">From source</h2>
   <p>Build the Python brain and the macOS app in one command:</p>
