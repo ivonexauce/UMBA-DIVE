@@ -63,12 +63,13 @@ def test_comparison_pages_answer_first_with_all_three_platforms():
         assert "Mac, Windows and Linux" in first, rel
 
 
-def test_home_page_has_a_dated_whats_new_linking_the_release():
+def test_home_page_identifies_source_version_without_claiming_public_release():
     text = (SITE / "index.html").read_text(encoding="utf-8")
     section = text.split('id="whats-new"', 1)[1].split("<h2", 1)[0]
-    assert "v0.3.0" in text.split('id="whats-new"', 1)[1][:80]
-    assert "17 Dec 2026" in section
-    assert re.search(REPO_URL + r"/releases/tag/v0\.3\.0", section)
+    assert "v0.3.0" in text.split('id="whats-new"', 1)[1][:100]
+    assert "Installer publication is pending" in section
+    assert "releases" in section
+    assert "releases/latest/download" not in text
 
 
 def test_llms_txt_says_umbadive_is_not_macos_only():
