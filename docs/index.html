@@ -27,8 +27,8 @@
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="./" aria-label="UMBA DIVE home">
-      <img class="light" src="assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
-      <img class="dark" src="assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
+      <img class="light" src="assets/umba-mark-light.png" alt="" width="24" height="24">
+      <img class="dark" src="assets/umba-mark-dark.png" alt="" width="24" height="24">
       <span class="brand-name">UMBA DIVE</span>
     </a>
     <nav id="main-nav">
@@ -43,25 +43,35 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <span class="badge">By UMBA Consulting Engineers &middot; MIT licensed</span>
-    <h1>Your AI workspace.<br>Your computer.<br>Your control.</h1>
-    <p class="lede">UMBA DIVE is a voice-and-screen agent for Mac, Windows and Linux. Talk to your computer and it acts in your apps &mdash; clicks, types, scrolls &mdash; with any model you choose: OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan, or a local model running on your own machine.</p>
-    <div class="hero-actions">
-      <a class="btn" href="download/">Download UMBA DIVE</a>
-      <a class="btn secondary" href="docs/">Explore documentation</a>
+<section class="hero hero-premium">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> DESKTOP AI, WITH YOU IN CONTROL</span>
+      <h1>Make your computer <span>work with you.</span></h1>
+      <p class="lede">UMBA DIVE is a voice-and-screen agent for macOS, Windows and Linux. Speak naturally, let it understand your screen, and carry out tasks in your apps — with the AI model you choose.</p>
+      <div class="hero-actions">
+        <a class="btn" href="download/">Explore downloads <span aria-hidden="true">↗</span></a>
+        <a class="btn secondary" href="docs/">Read the documentation</a>
+      </div>
+      <div class="hero-proof"><span><b>MIT</b> open source</span><span><b>Any model</b> your choice</span><span><b>Local-first</b> by design</span></div>
     </div>
-    <p class="stars">Open source (MIT) &middot; Based on the Freefall project by <a href="https://github.com/walidboulanouar/freefall">Walid Boulanouar and contributors</a></p>
-    <div class="hero-media">
-      <img src="assets/umbadive-hook-talk-small.gif" alt="UMBA DIVE in motion: you say what you want, and the UMBA DIVE companion flies to the right spot on screen and does it." width="460" height="460" loading="eager">
+    <div class="hero-visual">
+      <div class="visual-window">
+        <div class="visual-toolbar"><span></span><span></span><span></span><i>UMBA DIVE · DESKTOP AGENT</i></div>
+        <img src="assets/umbadive-readme-hero-dark.png" alt="UMBA DIVE desktop interface showing an AI-assisted computer workflow." width="1200" height="675" fetchpriority="high">
+      </div>
+      <p class="visual-caption"><span class="caption-mark"></span> Talk to your computer. Stay in control of every action.</p>
     </div>
   </div>
 </section>
+<section class="release-strip"><div class="wrap release-strip-inner">
+  <div><span class="strip-kicker">CURRENT SOURCE VERSION</span><strong>UMBA DIVE v0.3.0</strong><span class="strip-copy">Public installer publication is still pending.</span></div>
+  <a href="download/">Check download availability <span aria-hidden="true">→</span></a>
+</div></section>
 
 <section class="wrap">
   <h2 id="whats-new">What's new in v0.3.0</h2>
-  <p class="muted small">Released 17 Dec 2026. <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">Release notes and downloads</a>.</p>
+  <p class="muted small">The current source version. Installer publication is pending; follow the <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">GitHub release page</a> for verified packages.</p>
   <p>About 200 changes since 0.2.0, most of them reported or written by people testing 0.2.0.</p>
   <ul>
     <li><b>Mac, Windows and Linux downloads.</b> A Mac app, a Windows installer and a Linux AppImage in one release. Windows and Linux are previews.</li>
@@ -171,14 +181,14 @@
 </section>
 
 <section class="wrap" id="release">
-  <h2>Latest release</h2>
-  <p class="dateline">UMBA DIVE v0.3.0 &middot; Released 17 Dec 2026</p>
-  <p>About 200 changes since 0.2.0, most reported or written by people testing 0.2.0. Full-duplex Live voice, push to talk that always hears you, and a much-improved Windows installer.</p>
+  <h2>Release and download status</h2>
+  <p class="dateline">Source tag: v0.3.0 · Public installers: pending publication</p>
+  <p>The v0.3.0 source tag exists, but its automated release workflow has not completed successfully. Platform installers will be published only after the build and verification pipeline finishes.</p>
   <ul class="links">
-    <li><a href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">Release notes and downloads &rarr;</a></li>
+    <li><a href="https://github.com/ivonexauce/UMBA-DIVE/releases">Check published releases &rarr;</a></li>
     <li><a href="changelog/">Full changelog &rarr;</a></li>
   </ul>
-  <div class="note">The Mac app is ad-hoc signed and not notarized yet, so macOS asks you to approve the first open. The one-line installer checks the download against SHA256SUMS and skips that step.</div>
+  <div class="note"><strong>Security notice:</strong> Download only from the official GitHub Releases page. Verify the SHA-256 checksum supplied with each published installer.</div>
 </section>
 
 <section class="wrap" id="docs-preview">
@@ -194,8 +204,8 @@
 </section>
 
 <section class="wrap" id="community">
-  <h2>Open-source community</h2>
-  <p>UMBA DIVE is open source under the MIT license. Explore the source, report issues, request features or contribute improvements on GitHub.</p>
+  <h2>Built by UMBA Consulting Engineers</h2>
+  <p>UMBA DIVE is an independently maintained open-source desktop product from <a href="https://umbaconsulting.com">UMBA Consulting Engineers</a>. Our work spans AI systems, software engineering and practical digital infrastructure. UMBA DIVE is released under the MIT license, with upstream Freefall attribution preserved.</p>
   <div class="hero-actions" style="justify-content: center;">
     <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE">View on GitHub</a>
     <a class="btn secondary" href="https://github.com/ivonexauce/UMBA-DIVE/issues">Report an issue</a>
@@ -204,9 +214,9 @@
 
 <section class="cta">
   <div class="wrap">
-    <h2>Discover a more capable way to work with AI.</h2>
+    <h2>Give your AI a place on your desktop.</h2>
     <p>UMBA DIVE puts an AI agent on your desktop, under your control, with any model you choose.</p>
-    <a class="btn" href="download/">Download UMBA DIVE</a>
+    <a class="btn" href="download/">View download status</a>
     <a class="btn secondary" href="docs/">Explore the documentation</a>
   </div>
 </section>
