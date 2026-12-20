@@ -102,7 +102,7 @@ import Testing
     /// onto the persistent Live-off card.
     @Test func liveProblemRedactsEchoedCredentials() {
         let gemini = CompanionNotice.liveProblem(
-            "invalid key: AQ.xxxxxxxxxxxxxxxxxxxxxxxx for project my-app")
+            "no Gemini API key: AQ.xxxxxxxxxxxxxxxxxxxxxxxx invalid")
         #expect(!gemini.full.contains("AQ."))
         #expect(gemini.full.contains("[redacted]"))
         #expect(gemini.short == "No Gemini key: Live is off")
