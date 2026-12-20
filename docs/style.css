@@ -30,8 +30,8 @@
     --accent: #2fd1f6;
     --accent-ink: #090d12;
     --accent-soft: #07232e;
-    --secondary: #ff7a45;
-    --secondary-ink: #090d12;
+    --secondary: #f45b36;
+    --secondary-ink: #ffffff;
     --code-bg: #0b0c0e;
     --code-ink: #eeedea;
     color-scheme: dark;
@@ -41,7 +41,7 @@
   --bg: #090d12; --surface: #141d29; --surface-secondary: #1c2735; --ink: #f7f9fc;
   --muted: #a6adba; --muted-soft: #7a828e; --line: #293443;
   --accent: #2fd1f6; --accent-ink: #090d12; --accent-soft: #07232e;
-  --secondary: #ff7a45; --secondary-ink: #090d12;
+  --secondary: #f45b36; --secondary-ink: #ffffff;
   --code-bg: #0b0c0e; --code-ink: #eeedea; color-scheme: dark;
 }
 
