@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide — UMBA DIVE documentation</title>
+<meta name="description" content="UMBA DIVE user guide: main interface, conversations, agent workflows, modes, configuration.">
+<link rel="canonical" href="https://dive.umbaconsulting.com/docs/user-guide/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UMBA DIVE">
+<meta property="og:title" content="User guide — UMBA DIVE documentation">
+<meta property="og:description" content="Main interface, conversations, agent workflows, modes and configuration.">
+<meta property="og:url" content="https://dive.umbaconsulting.com/docs/user-guide/">
+<meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+<header class="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="../../" aria-label="UMBA DIVE home">
+      <img class="light" src="../../assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
+      <img class="dark" src="../../assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
+      <span class="brand-name">UMBA DIVE</span>
+    </a>
+    <nav id="main-nav">
+      <a href="../../#features">Features</a>
+      <a href="../../#providers">AI providers</a>
+      <a href="../../download/">Downloads</a>
+      <a href="../">Documentation</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding: 56px 0 32px;">
+  <div class="wrap">
+    <h1>User guide</h1>
+    <p class="lead">Main interface, conversations, agent workflows, input modes and configuration.</p>
+  </div>
+</section>
+
+<article class="wrap">
+  <h2>Main interface</h2>
+  <p>UMBA DIVE for Mac is a menu-bar app. Hold the talk shortcut (⌃Space by default) and speak, or click the menu bar icon and type. The companion shows where UMBA DIVE is about to act.</p>
+
+  <h2>Input modes</h2>
+  <div class="table">
+  <table>
+    <thead><tr><th>Mode</th><th>What it does</th><th>Your pointer</th></tr></thead>
+    <tbody>
+      <tr><th>Dry-run</th><td>Plans the input and shows the companion at the target. Posts nothing.</td><td>Untouched</td></tr>
+      <tr><th>Background (default)</th><td>Acts in the app it is working on through Accessibility. Another app can stay in front.</td><td>Never moves</td></tr>
+      <tr><th>Drive</th><td>Uses the real mouse and keyboard, like a person. Needs "Allow Drive mode" in Settings.</td><td>Moves; you take over</td></tr>
+      <tr><th>Guide</th><td>Answers "how do I?" out loud, flies the companion to the right spot, circles or highlights. Never clicks or types.</td><td>Never moves</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Pick one in the popover. In Drive and Dry-run, moving the mouse or typing stops the agent. Esc twice stops everything in every mode.</p>
+
+  <h2>Conversations</h2>
+  <p>UMBA DIVE keeps a history of tasks. Each action logs observation, transport, inference, dispatch, app response and feedback time to local JSONL under <code>runs/</code>. Use <code>umbadive replay</code> to print the timing table.</p>
+
+  <h2>Instant commands</h2>
+  <p>Some requests skip the model entirely and run through the same safety gate:</p>
+  <ul>
+    <li><strong>Scroll:</strong> "scroll up", "scroll down", "scroll down a bit"</li>
+    <li><strong>Tabs:</strong> "next tab", "previous tab"</li>
+    <li><strong>Zoom:</strong> "zoom in", "zoom out"</li>
+    <li><strong>Press keys:</strong> "press cmd+t", "press return"</li>
+    <li><strong>Click:</strong> "click", "double click", "right click"</li>
+    <li><strong>Type:</strong> "type hello", "type \"see you at 5, ok\""</li>
+    <li><strong>Open:</strong> "open Safari", "open the Downloads folder", "open example.com"</li>
+    <li><strong>Repeat:</strong> "again", "a little more"</li>
+  </ul>
+
+  <h2>Configuration</h2>
+  <p>Configuration lives in <code>~/.config/umbadive/config.toml</code>. Keys are read from environment variables at call time. See <code>.env.example</code> in the repository.</p>
+
+  <p class="muted small">Next: <a href="../providers/">AI providers</a> &middot; <a href="../troubleshooting/">Troubleshooting</a></p>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-col">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="../">Documentation portal</a></li>
+        <li><a href="../installation/">Installation</a></li>
+        <li><a href="../providers/">AI providers</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="../../#features">Features</a></li>
+        <li><a href="../../download/">Download centre</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+  <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). Not affiliated with OpenAI.</div>
+</footer>
+
+<script>
+(function() {
+  var btn = document.getElementById('menu-btn');
+  var nav = document.getElementById('main-nav');
+  btn.addEventListener('click', function() {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

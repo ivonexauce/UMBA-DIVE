@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer guide — UMBA DIVE documentation</title>
+<meta name="description" content="UMBA DIVE developer guide: architecture, building from source, running tests, contributing.">
+<link rel="canonical" href="https://dive.umbaconsulting.com/docs/developers/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UMBA DIVE">
+<meta property="og:title" content="Developer guide — UMBA DIVE documentation">
+<meta property="og:description" content="Architecture, building from source, running tests and contributing to UMBA DIVE.">
+<meta property="og:url" content="https://dive.umbaconsulting.com/docs/developers/">
+<meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+<header class="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="../../" aria-label="UMBA DIVE home">
+      <img class="light" src="../../assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
+      <img class="dark" src="../../assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
+      <span class="brand-name">UMBA DIVE</span>
+    </a>
+    <nav id="main-nav">
+      <a href="../../#features">Features</a>
+      <a href="../../#providers">AI providers</a>
+      <a href="../../download/">Downloads</a>
+      <a href="../">Documentation</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding: 56px 0 32px;">
+  <div class="wrap">
+    <h1>Developer guide</h1>
+    <p class="lead">Architecture, building from source, running tests and contributing to UMBA DIVE.</p>
+  </div>
+</section>
+
+<article class="wrap">
+  <h2>Repository structure</h2>
+  <ul>
+    <li><code>app/</code> &mdash; Swift macOS app (FreefallApp, FixtureApp, umbadive-client)</li>
+    <li><code>src/umbadive/</code> &mdash; Python brain (redaction, config, providers, gate)</li>
+    <li><code>clients/</code> &mdash; Rust clients (Windows, Linux)</li>
+    <li><code>tests/</code> &mdash; Python tests</li>
+    <li><code>app/Tests/</code> &mdash; Swift tests</li>
+    <li><code>docs/</code> &mdash; This website (static)</li>
+  </ul>
+
+  <h2>Prerequisites</h2>
+  <ul>
+    <li>macOS 14 or later, Command Line Tools (<code>xcode-select --install</code>)</li>
+    <li>Python 3.11+ or <a href="https://docs.astral.sh/uv/">uv</a></li>
+    <li>Rust toolchain (for clients)</li>
+  </ul>
+
+  <h2>Build from source</h2>
+  <pre><code>git clone https://github.com/ivonexauce/UMBA-DIVE && cd UMBA-DIVE
+make app                      # Python brain in .venv + UMBA DIVE.app
+make app-debug                # faster debug build
+make brain-only               # Python brain only, no Swift build</code></pre>
+
+  <h2>Run tests</h2>
+  <pre><code>make test                     # Python tests, then Swift tests</code></pre>
+  <p>Tests run offline with no network and no real input.</p>
+
+  <h2>Code quality</h2>
+  <pre><code>/opt/anaconda3/bin/ruff check .            # Python lint
+/opt/anaconda3/bin/ruff format --check .     # Python format
+cargo fmt --manifest-path clients/Cargo.toml --all --check  # Rust format</code></pre>
+
+  <h2>Contributing</h2>
+  <p>Pull requests are welcome. Every change is reviewed by the maintainer before it lands. Nothing lands unless <code>make ci</code> passes. Read <a href="https://github.com/ivonexauce/UMBA-DIVE/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for setup and the rules that keep this safe to run on people's machines.</p>
+  <p class="muted small">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project. Original Freefall code remains under the MIT License (see <a href="../../../LICENSE">LICENSE</a> and <a href="../../../NOTICE">NOTICE</a>).</p>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-col">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="../">Documentation portal</a></li>
+        <li><a href="../installation/">Installation</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="../../#features">Features</a></li>
+        <li><a href="../../#providers">AI providers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+  <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). Not affiliated with OpenAI.</div>
+</footer>
+
+<script>
+(function() {
+  var btn = document.getElementById('menu-btn');
+  var nav = document.getElementById('main-nav');
+  btn.addEventListener('click', function() {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

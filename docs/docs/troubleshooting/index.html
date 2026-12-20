@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting — UMBA DIVE documentation</title>
+<meta name="description" content="Troubleshoot UMBA DIVE: installation errors, launch problems, AI provider errors, connection and permission problems.">
+<link rel="canonical" href="https://dive.umbaconsulting.com/docs/troubleshooting/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UMBA DIVE">
+<meta property="og:title" content="Troubleshooting — UMBA DIVE documentation">
+<meta property="og:description" content="Troubleshoot UMBA DIVE installation, launch, provider and permission problems.">
+<meta property="og:url" content="https://dive.umbaconsulting.com/docs/troubleshooting/">
+<meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+<header class="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="../../" aria-label="UMBA DIVE home">
+      <img class="light" src="../../assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
+      <img class="dark" src="../../assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
+      <span class="brand-name">UMBA DIVE</span>
+    </a>
+    <nav id="main-nav">
+      <a href="../../#features">Features</a>
+      <a href="../../#providers">AI providers</a>
+      <a href="../../download/">Downloads</a>
+      <a href="../">Documentation</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding: 56px 0 32px;">
+  <div class="wrap">
+    <h1>Troubleshooting</h1>
+    <p class="lead">Common problems and how to fix them.</p>
+  </div>
+</section>
+
+<article class="wrap">
+  <h2>First things to try</h2>
+  <ul class="steps">
+    <li>Run <code>umbadive doctor</code> &mdash; it shows what is missing and how to fix it, in plain words.</li>
+    <li>Check <code>~/Library/Application Support/UMBA DIVE/readiness.json</code> for an empty problems list.</li>
+    <li>Grant Screen Recording, Accessibility and Microphone to UMBA DIVE (or your terminal for the CLI), then quit and reopen.</li>
+  </ul>
+
+  <h2>Installation</h2>
+  <dl>
+    <dt><strong>macOS says it cannot check the app.</strong></dt>
+    <dd>UMBA DIVE is ad-hoc signed and not notarized. Open System Settings &gt; Privacy &amp; Security and click <b>Open Anyway</b>.</dd>
+    <dt><strong>One-line installer fails.</strong></dt>
+    <dd>It checks SHA256SUMS before installing. Verify the download checksum manually with <code>shasum -a 256 -c SHA256SUMS</code>.</dd>
+    <dt><strong>Intel Mac.</strong></dt>
+    <dd>Intel Macs are not supported. UMBA DIVE says so plainly instead of failing.</dd>
+  </dl>
+
+  <h2>Launch and permissions</h2>
+  <dl>
+    <dt><strong>The app cannot find its brain.</strong></dt>
+    <dd>Run <code>make app</code> in the UMBA DIVE folder (it records where the brain lives), then click Retry.</dd>
+    <dt><strong>Permissions quietly stop working after a rebuild.</strong></dt>
+    <dd>Each ad-hoc build has a new signature, and macOS ties permissions to it. Use <code>make app-stable</code> to sign with a stable identity so permissions survive rebuilds.</dd>
+    <dt><strong>Screen Recording says missing.</strong></dt>
+    <dd>Grant it in System Settings &gt; Privacy &amp; Security, then quit and reopen UMBA DIVE &mdash; macOS applies the permission only to a new launch.</dd>
+  </dl>
+
+  <h2>AI provider errors</h2>
+  <dl>
+    <dt><strong>"No key for &lt;provider&gt;".</strong></dt>
+    <dd>Save the key in Settings &gt; Models, or set it as an environment variable. Use <code>--key-env</code> for another variable name.</dd>
+    <dt><strong>Provider error echoes a key back.</strong></td>
+    <dd>Keys are scrubbed before being shown or logged. If you still see a key, open an issue.</dd>
+    <dt><strong>Model unreachable.</strong></dt>
+    <dd>Check your network and the provider's status. <code>umbadive doctor --ping</code> sends a short request to each supported provider.</dd>
+  </dl>
+
+  <h2>Still stuck?</h2>
+  <p>Run <code>make doctor</code> (source checkout) or <code>umbadive doctor</code> (installed app) and share the output when you open an issue.</p>
+  <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/issues">Open an issue on GitHub</a>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-col">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="../">Documentation portal</a></li>
+        <li><a href="../installation/">Installation</a></li>
+        <li><a href="../user-guide/">User guide</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="../../#features">Features</a></li>
+        <li><a href="../../download/">Download centre</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+  <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). Not affiliated with OpenAI.</div>
+</footer>
+
+<script>
+(function() {
+  var btn = document.getElementById('menu-btn');
+  var nav = document.getElementById('main-nav');
+  btn.addEventListener('click', function() {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

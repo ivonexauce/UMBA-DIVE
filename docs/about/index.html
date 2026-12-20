@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About UMBA Consulting Engineers</title>
+<meta name="description" content="About UMBA DIVE and UMBA Consulting Engineers: product objectives, open-source foundations, upstream attribution.">
+<link rel="canonical" href="https://dive.umbaconsulting.com/about/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UMBA DIVE">
+<meta property="og:title" content="About UMBA Consulting Engineers">
+<meta property="og:description" content="About UMBA DIVE and UMBA Consulting Engineers.">
+<meta property="og:url" content="https://dive.umbaconsulting.com/about/">
+<meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+<header class="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="../" aria-label="UMBA DIVE home">
+      <img class="light" src="../assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
+      <img class="dark" src="../assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
+      <span class="brand-name">UMBA DIVE</span>
+    </a>
+    <nav id="main-nav">
+      <a href="../#features">Features</a>
+      <a href="../#providers">AI providers</a>
+      <a href="../download/">Downloads</a>
+      <a href="../docs/">Documentation</a>
+      <a href="../changelog/">Changelog</a>
+      <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding: 56px 0 32px;">
+  <div class="wrap">
+    <h1>About UMBA Consulting Engineers</h1>
+    <p class="lead">UMBA DIVE is developed and maintained by UMBA Consulting Engineers.</p>
+  </div>
+</section>
+
+<article class="wrap">
+  <h2>UMBA DIVE</h2>
+  <p>UMBA DIVE is a voice-and-screen agent for Mac, Windows and Linux. Talk to your computer and it acts in your apps &mdash; clicks, types, scrolls &mdash; with any model you choose: OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan, or a local model running on your own machine.</p>
+
+  <h2>Open-source foundations</h2>
+  <p>UMBA DIVE is a rebranded and independently maintained edition of the open-source <strong>Freefall</strong> project by Walid Boulanouar and contributors. UMBA DIVE does not claim original authorship of upstream Freefall code.</p>
+  <ul>
+    <li><strong>Upstream:</strong> https://github.com/walidboulanouar/freefall</li>
+    <li><strong>License:</strong> MIT License</li>
+    <li><strong>Original copyright:</strong> Copyright (c) 2026 Freefall contributors</li>
+  </ul>
+  <p>The original MIT license text and copyright notice are preserved verbatim in <a href="../../LICENSE">LICENSE</a>. See <a href="../../NOTICE">NOTICE</a> for provenance and modification details.</p>
+
+  <h2>Product objectives</h2>
+  <ul>
+    <li>Put an AI agent on your desktop, under your control.</li>
+    <li>Work with any model &mdash; no vendor lock-in.</li>
+    <li>Keep your data on your machine whenever possible.</li>
+    <li>Ask before doing anything you cannot undo.</li>
+  </ul>
+
+  <h2>Independent maintenance and development</h2>
+  <p>UMBA Consulting Engineers maintains and develops UMBA DIVE independently. Changes are reviewed before they land; nothing is merged unless the full test suite passes.</p>
+
+  <h2>Links</h2>
+  <ul>
+    <li><a href="https://github.com/ivonexauce/UMBA-DIVE">Source on GitHub</a></li>
+    <li><a href="https://github.com/ivonexauce/UMBA-DIVE/issues">Report an issue</a></li>
+    <li><a href="https://github.com/ivonexauce/UMBA-DIVE/blob/main/CONTRIBUTING.md">Contributing</a></li>
+    <li><a href="https://github.com/ivonexauce/UMBA-DIVE/blob/main/SECURITY.md">Report a security issue</a></li>
+    <li><a href="https://umbaconsulting.com">UMBA Consulting Engineers</a></li>
+  </ul>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="../#features">Features</a></li>
+        <li><a href="../#providers">AI providers</a></li>
+        <li><a href="../changelog/">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="https://umbaconsulting.com">UMBA Consulting Engineers</a></li>
+        <li><a href="../security/">Security &amp; privacy</a></li>
+        <li><a href="../support/">Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+  <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). UMBA DIVE does not claim original authorship of upstream Freefall code. Not affiliated with OpenAI.</div>
+</footer>
+
+<script>
+(function() {
+  var btn = document.getElementById('menu-btn');
+  var nav = document.getElementById('main-nav');
+  btn.addEventListener('click', function() {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

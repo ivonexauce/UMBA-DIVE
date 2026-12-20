@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ivonexauce.github.io/UMBA-DIVE/sitemap.xml
+Sitemap: https://dive.umbaconsulting.com/sitemap.xml

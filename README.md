@@ -3,6 +3,7 @@
 </h1>
 
 <p align="center">
+  <a href="https://dive.umbaconsulting.com"><img src="https://img.shields.io/badge/official%20website-dive.umbaconsulting.com-black?style=for-the-badge" alt="Official website"></a>
   <a href="https://github.com/ivonexauce/UMBA-DIVE/actions/workflows/ci.yml"><img src="https://github.com/ivonexauce/UMBA-DIVE/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-black?logo=apple" alt="macOS 14 or later">
@@ -10,7 +11,9 @@
   <img src="https://img.shields.io/badge/Linux-preview-555555" alt="Linux preview">
 </p>
 
-<p align="center"><b>UMBA DIVE — premium enterprise voice-and-screen agent by UMBA Consulting Engineers. Talk, it clicks.</b></p>
+<p align="center"><b>UMBA DIVE — voice-and-screen agent by UMBA Consulting Engineers. Talk, it clicks.</b></p>
+
+<p align="center"><a href="https://dive.umbaconsulting.com">Official website</a> · <a href="https://dive.umbaconsulting.com/download/">Download</a> · <a href="https://dive.umbaconsulting.com/docs/">Documentation</a></p>
 
 <p align="center">
   <img src="assets/umbadive-hook-talk-small.gif" alt="UMBA DIVE in motion: you say what you want, and the companion flies to the right spot on screen and does it." width="420">

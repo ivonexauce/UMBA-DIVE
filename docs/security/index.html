@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security &amp; privacy — UMBA DIVE</title>
+<meta name="description" content="UMBA DIVE security and privacy: permissions, data flows, credential handling, responsible disclosure.">
+<link rel="canonical" href="https://dive.umbaconsulting.com/security/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UMBA DIVE">
+<meta property="og:title" content="Security &amp; privacy — UMBA DIVE">
+<meta property="og:description" content="Permissions, data flows, credential handling and responsible disclosure for UMBA DIVE.">
+<meta property="og:url" content="https://dive.umbaconsulting.com/security/">
+<meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+<header class="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="../" aria-label="UMBA DIVE home">
+      <img class="light" src="../assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
+      <img class="dark" src="../assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
+      <span class="brand-name">UMBA DIVE</span>
+    </a>
+    <nav id="main-nav">
+      <a href="../#features">Features</a>
+      <a href="../#providers">AI providers</a>
+      <a href="../download/">Downloads</a>
+      <a href="../docs/">Documentation</a>
+      <a href="../changelog/">Changelog</a>
+      <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding: 56px 0 32px;">
+  <div class="wrap">
+    <h1>Security &amp; privacy</h1>
+    <p class="lead">Permissions, data flows, credential handling and responsible disclosure.</p>
+  </div>
+</section>
+
+<article class="wrap">
+  <div class="verdict">
+    <strong>You know what it sends.</strong>
+    <p>UMBA DIVE names every hosted service that gets your screen, text or audio. You accept disclosure once before any frame is sent. With a local planner, offline decision model and typed requests, nothing leaves your machine. There is no telemetry.</p>
+  </div>
+
+  <h2>Application permissions</h2>
+  <div class="table">
+  <table>
+    <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><th>Screen Recording</th><td>Frames for the model</td></tr>
+      <tr><th>Accessibility</th><td>Pressing buttons, focusing fields, inserting text</td></tr>
+      <tr><th>Microphone</th><td>Push to talk; open only while the talk shortcut is held</td></tr>
+      <tr><th>Input Monitoring</th><td>Only if macOS refuses the listen-only input tap without it</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>What leaves your computer</h2>
+  <ul>
+    <li><strong>Screen frames</strong> go only to the model providers you choose &mdash; never to UMBA DIVE's authors.</li>
+    <li><strong>Voice</strong> is open only while you hold the talk shortcut, or while Live is on.</li>
+    <li><strong>Accessibility text</strong> is read only from the target app; password fields are never listed.</li>
+    <li><strong>API keys</strong> stay in your login Keychain and are handed only to the local brain process &mdash; never written to files or logs.</li>
+  </ul>
+
+  <h2>What never leaves</h2>
+  <ul>
+    <li><strong>Telemetry.</strong> There is none. Timing logs are written locally under <code>runs/</code>.</li>
+    <li><strong>API keys,</strong> except to the provider they belong to.</li>
+    <li><strong>Password field values.</strong> They are never read from the accessibility tree.</li>
+  </ul>
+
+  <h2>Security limitations</h2>
+  <ul>
+    <li>The Mac app is ad-hoc signed and not notarized yet &mdash; macOS asks you to approve the first open.</li>
+    <li>No GitHub release was published by the local build; verify checksums against SHA256SUMS when a release exists.</li>
+    <li>Live mode is a preview.</li>
+  </ul>
+
+  <h2>Responsible disclosure</h2>
+  <p>Report vulnerabilities privately. Open a private security advisory on the repository. Do not open a public issue for vulnerabilities. We aim to reply within 7 days.</p>
+  <p class="muted small">Read the technical details: <a href="../what-leaves-your-computer/">What leaves your computer</a></p>
+</article>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-col">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="../docs/">Documentation portal</a></li>
+        <li><a href="../what-leaves-your-computer/">What leaves your computer</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="../#features">Features</a></li>
+        <li><a href="../download/">Download centre</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+  <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). Not affiliated with OpenAI.</div>
+</footer>
+
+<script>
+(function() {
+  var btn = document.getElementById('menu-btn');
+  var nav = document.getElementById('main-nav');
+  btn.addEventListener('click', function() {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+</body>
+</html>

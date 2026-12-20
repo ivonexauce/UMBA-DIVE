@@ -3,165 +3,265 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UMBA DIVE: the open-source alternative to OpenAI Skydive</title>
-<meta name="description" content="UMBA DIVE is a free, open-source (MIT) alternative to OpenAI Skydive for Mac, Windows and Linux. Talk to your computer and it sees the screen and clicks, types and scrolls in your apps, with any model: OpenAI, Anthropic, Gemini, OpenRouter or a local model.">
-<link rel="canonical" href="https://ivonexauce.github.io/UMBA-DIVE/">
+<title>UMBA DIVE — Talk, it clicks.</title>
+<meta name="description" content="UMBA DIVE is a voice-and-screen agent for Mac, Windows and Linux by UMBA Consulting Engineers. Talk to your computer and it acts in your apps, with any model. Free, MIT licensed.">
+<link rel="canonical" href="https://dive.umbaconsulting.com/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UMBA DIVE">
-<meta property="og:title" content="UMBA DIVE: the open-source alternative to OpenAI Skydive">
-<meta property="og:description" content="Talk to your computer. UMBA DIVE sees the screen and acts in your apps. Free, MIT, any model, on Mac, Windows and Linux.">
-<meta property="og:url" content="https://ivonexauce.github.io/UMBA-DIVE/">
-<meta property="og:image" content="https://ivonexauce.github.io/UMBA-DIVE/og.png">
+<meta property="og:title" content="UMBA DIVE — Talk, it clicks.">
+<meta property="og:description" content="UMBA DIVE is a voice-and-screen agent for Mac, Windows and Linux by UMBA Consulting Engineers. Talk to your computer and it acts in your apps, with any model.">
+<meta property="og:url" content="https://dive.umbaconsulting.com/">
+<meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ivonexauce.github.io/UMBA-DIVE/og.png">
+<meta name="twitter:image" content="https://dive.umbaconsulting.com/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://ivonexauce.github.io/UMBA-DIVE/#app",
-      "name": "UMBA DIVE",
-      "description": "Open-source alternative to OpenAI Skydive for Mac, Windows and Linux. You talk to your computer and it sees the screen and acts (clicks, types, scrolls) in your apps. Works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio).",
-      "url": "https://ivonexauce.github.io/UMBA-DIVE/",
-      "sameAs": ["https://github.com/ivonexauce/UMBA-DIVE"],
-      "downloadUrl": "https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0",
-      "softwareVersion": "0.3.0",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "macOS 14 or later (Apple silicon), Windows x64 (preview), Linux x86_64 (preview)",
-      "license": "https://opensource.org/licenses/MIT",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": [
-        "Downloads for Mac, Windows and Linux (Windows and Linux in preview)",
-        "Voice and text control of your computer",
-        "Full-duplex Live voice (opt-in): talk over it and it stops, say stop and the work stops",
-        "Picks the best working model from its public benchmark on first launch",
-        "Sign in with ChatGPT on Mac",
-        "Sees the screen and clicks, types and scrolls in your apps",
-        "Any model: OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio",
-        "Background mode: acts inside an app without moving your mouse pointer",
-        "MCP server so Claude Code, Codex and Cursor can drive it",
-        "Confirmation before sending messages, deleting, buying or paying, enforced in code on your computer",
-        "On Windows and Linux, nothing is captured or sent before you agree",
-        "Press Esc twice to stop everything",
-        "No telemetry"
-      ],
-      "dateModified": "2026-12-17"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://ivonexauce.github.io/UMBA-DIVE/#site",
-      "name": "UMBA DIVE",
-      "url": "https://ivonexauce.github.io/UMBA-DIVE/"
-    }
-  ]
-}
-</script>
 </head>
 <body>
+<button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
 <header class="top">
-  <div class="wrap">
+  <div class="wrap nav-wrap">
     <a class="brand" href="./" aria-label="UMBA DIVE home">
       <img class="light" src="assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
       <img class="dark" src="assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
       <span class="brand-name">UMBA DIVE</span>
     </a>
-    <nav aria-label="Main">
-      <a href="umbadive-vs-openai-skydive/">Vs OpenAI Skydive</a>
-      <a href="best-openai-skydive-alternatives/">Alternatives</a>
-      <a href="what-leaves-your-computer/">Privacy</a>
+    <nav id="main-nav">
+      <a href="./#features">Features</a>
+      <a href="./#providers">AI providers</a>
+      <a href="download/">Downloads</a>
+      <a href="docs/">Documentation</a>
+      <a href="changelog/">Changelog</a>
       <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+      <a class="btn" href="download/">Download</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="hero wrap">
-    <h1>The open-source alternative to OpenAI Skydive</h1>
-    <p class="lede">Talk to your computer. UMBA DIVE sees the screen and clicks, types and scrolls in your apps, with any model you choose. Free and open source (MIT), on Mac, Windows and Linux.</p>
-    <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
-      View on GitHub
-    </a>
-    <p class="stars">Open source (MIT) · Based on the Freefall project by <a href="https://github.com/walidboulanouar/freefall">Walid Boulanouar and contributors</a></p>
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">By UMBA Consulting Engineers &middot; MIT licensed</span>
+    <h1>Your AI workspace.<br>Your computer.<br>Your control.</h1>
+    <p class="lede">UMBA DIVE is a voice-and-screen agent for Mac, Windows and Linux. Talk to your computer and it acts in your apps &mdash; clicks, types, scrolls &mdash; with any model you choose: OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan, or a local model running on your own machine.</p>
+    <div class="hero-actions">
+      <a class="btn" href="download/">Download UMBA DIVE</a>
+      <a class="btn secondary" href="docs/">Explore documentation</a>
+    </div>
+    <p class="stars">Open source (MIT) &middot; Based on the Freefall project by <a href="https://github.com/walidboulanouar/freefall">Walid Boulanouar and contributors</a></p>
     <div class="hero-media">
-      <img src="assets/umbadive-hook-talk-small.gif" alt="UMBA DIVE in motion: you say what you want, and the UMBA DIVE companion flies to the right spot on the screen and does it." width="600" height="600" loading="eager">
+      <img src="assets/umbadive-hook-talk-small.gif" alt="UMBA DIVE in motion: you say what you want, and the UMBA DIVE companion flies to the right spot on screen and does it." width="460" height="460" loading="eager">
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="wrap">
-    <h2 id="whats-new">What's new in v0.3.0</h2>
-    <p class="muted small">Released 17 Dec 2026. <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">Release notes and downloads</a>.</p>
-    <p>About 200 changes since 0.2.0, most of them reported or written by people testing 0.2.0.</p>
-    <ul>
-      <li><b>Mac, Windows and Linux downloads.</b> A Mac app, a Windows installer and a Linux AppImage in one release. Windows and Linux are previews.</li>
-      <li><b>Full-duplex Live voice (opt-in).</b> Google's gemini-live-duplex-1 listens while it talks: talk over it and its voice and running actions stop; say "stop" and the work stops.</li>
-      <li><b>The best model, picked for you.</b> On first launch UMBA DIVE picks the best working model from <a href="https://github.com/ivonexauce/UMBA-DIVE/blob/main/BENCHMARKS.md">its public benchmark</a>, one that passed every safety check. A model you choose always wins.</li>
-      <li><b>Sign in with ChatGPT on Mac.</b> One click runs the Codex sign-in and switches to your ChatGPT plan, with the usual disclosure first.</li>
-      <li><b>Consent before the first frame on Windows and Linux.</b> Nothing is captured or sent before you agree. The client names every service that gets your screen and asks once.</li>
-      <li><b>Push to talk always hears you.</b> When your speech-to-text has no key or is down, UMBA DIVE uses a speech model already on your computer.</li>
-    </ul>
+<section class="wrap" id="demo">
+  <h2>See it work</h2>
+  <p class="muted small">A spoken request &mdash; "Find Jev in Directory" &mdash; and the UMBA DIVE companion moves to the search field of a contacts app on a Mac.</p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/umbadive-readme-hero-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/umbadive-readme-hero-light.png">
+    <img src="assets/umbadive-readme-hero-light.png" alt="Talk, it clicks. A spoken request and the UMBA DIVE companion moving to a search field on a Mac.">
+  </picture>
+</section>
 
-    <h2 id="install">Install</h2>
-    <p><b>Mac</b> (macOS 14 or later, Apple silicon): download <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/latest/download/UMBA-DIVE.dmg"><code>UMBA-DIVE.dmg</code></a>, the app and its brain in one, no Python or command line tools needed. It is not signed with an Apple Developer ID yet, so open it once, then click <b>Open Anyway</b> in System Settings &gt; Privacy &amp; Security. Or install with one line in Terminal, which checks the download against the release's <code>SHA256SUMS</code> and skips that step:</p>
-<pre><code>curl -fsSL https://ivonexauce.github.io/UMBA-DIVE/install.sh | sh</code></pre>
-    <p><b>Windows</b> (preview): <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/latest/download/UMBA-DIVE-windows-x64.msi"><code>UMBA-DIVE-windows-x64.msi</code></a>, the Windows client and its brain in one installer. It is not signed yet, so SmartScreen may warn the first time.</p>
-    <p><b>Linux</b> x86_64 (preview): <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/latest/download/UMBA-DIVE-linux-x86_64.AppImage"><code>UMBA-DIVE-linux-x86_64.AppImage</code></a>. Make it executable (<code>chmod +x UMBA-DIVE-linux-x86_64.AppImage</code>) and run it, or use the same one-line installer.</p>
-    <p>On the Mac, onboarding signs you in with an agent you already use (or a key, saved in your login Keychain), asks for permissions and picks a speech model. "See it work first" shows a safe dry run before any setup. To build from source instead, see the <a href="https://github.com/ivonexauce/UMBA-DIVE#readme">README</a>.</p>
+<section class="wrap" id="how-it-works">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Install.</strong> Download UMBA DIVE for macOS, Windows or Linux, or build from source with one command.</li>
+    <li><strong>Configure a model.</strong> Pick any model &mdash; OpenAI, Anthropic, Gemini, OpenRouter, your ChatGPT plan, or a local model. No key is needed to try the Demo model.</li>
+    <li><strong>Give it a task.</strong> Hold the talk shortcut (⌃Space by default) and speak, or type in the popover. Instant commands like "scroll down" run with no model call at all.</li>
+    <li><strong>Review and control.</strong> UMBA DIVE plans one command per line, each runs the moment it is complete, and Esc twice stops everything. It asks before sending, deleting, buying or paying.</li>
+  </ol>
+  <p class="muted small">Background mode is the default: UMBA DIVE acts inside your apps while your pointer stays put, so you keep working.</p>
+</section>
 
-    <h2>Why UMBA DIVE</h2>
-    <ul>
-      <li><b>Mac, Windows and Linux.</b> One open-source agent on all three; Windows and Linux are in preview. OpenAI Skydive launched for macOS only.</li>
-      <li><b>Any model, the best one by default.</b> OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan, or a local model with Ollama or LM Studio. On first launch it picks the best working model from its public benchmark. OpenAI Skydive works only with OpenAI's model.</li>
-      <li><b>Free.</b> MIT licensed. You pay only your own model API usage, or nothing with a local model. Skydive needs a ChatGPT Pro plan ($100+ a month) or a Business Premium seat.</li>
-      <li><b>A voice you can interrupt.</b> Full-duplex Live voice (opt-in) stops when you talk over it, and "stop" stops the work.</li>
-      <li><b>Background mode.</b> Acts inside an app without moving your mouse pointer, so you keep working.</li>
-      <li><b>Safety checks in code.</b> A confirmation before sending messages, deleting, buying or paying is enforced on your computer, not left to the model. Quitting an app or closing a window always asks. Press Esc twice to stop everything.</li>
-      <li><b>You know what it sends.</b> UMBA DIVE names every hosted service that gets your screen, text or audio, you can limit capture to the one app you pick, and there is no telemetry. <a href="what-leaves-your-computer/">What leaves your computer</a>.</li>
-      <li><b>Other agents can drive it.</b> An MCP server lets Claude Code, Codex and Cursor use it.</li>
-    </ul>
-
-    <h2>Since launch</h2>
-    <p class="muted small">As of 17 Dec 2026.</p>
-    <ul class="facts">
-      <li><b>MIT licensed</b>open source</li>
-      <li><b>Based on Freefall</b>upstream project by Walid Boulanouar and contributors</li>
-      <li><b>About 200 changes</b>in v0.3.0, most from people testing 0.2.0</li>
-      <li><b>3 platforms</b>Mac, Windows and Linux</li>
-    </ul>
-    <p>UMBA DIVE is a branded edition by UMBA Consulting Engineers of the open-source Freefall project, created by Walid Boulanouar and contributors on the night OpenAI Skydive launched (14 Dec 2026). v0.3.0 ships for Mac, Windows and Linux (<a href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">release</a>).</p>
-
-    <h2>Read next</h2>
-    <ul class="links">
-      <li><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a><br><span class="muted small">Verdict, comparison table with Opensky, DeskDive, Open Skydive and OpenDive, and FAQ, dated 17 Dec 2026.</span></li>
-      <li><a href="umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a><br><span class="muted small">Models, price, platforms, region limits and safety, side by side.</span></li>
-      <li><a href="umbadive-vs-opensky/">UMBA DIVE vs Opensky</a><br><span class="muted small">The two open-source OpenAI Skydive alternatives, compared.</span></li>
-      <li><a href="openai-skydive-alternative-windows/">OpenAI Skydive alternative for Windows</a> and <a href="openai-skydive-alternative-linux/">for Linux</a><br><span class="muted small">What runs there today. UMBA DIVE v0.3.0 has a Windows installer and a Linux AppImage (preview).</span></li>
-      <li><a href="openai-skydive-alternative-france-eu/">OpenAI Skydive alternative in France and the EU</a><br><span class="muted small">No Business Premium seat needed, and data can stay on your computer.</span></li>
-      <li><a href="what-leaves-your-computer/">What leaves your computer</a><br><span class="muted small">Frames, audio and accessibility text, per provider.</span></li>
-    </ul>
-
-    <div class="cta">
-      <p>UMBA DIVE is open source under the MIT license and is a branded edition of the Freefall project by Walid Boulanouar and contributors (MIT). Read the code or report an issue on GitHub.</p>
-      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE">View on GitHub</a>
+<section class="wrap" id="features">
+  <h2>Features</h2>
+  <div class="feature-grid">
+    <div class="feature">
+      <span class="icon">&#x1F4AC;</span>
+      <h4>Voice and screen agent</h4>
+      <p>Talk to your computer. UMBA DIVE sees the screen and acts &mdash; clicks, types, scrolls &mdash; in your apps.</p>
     </div>
-  </section>
-</main>
+    <div class="feature">
+      <span class="icon">&#x1F50A;</span>
+      <h4>Any model</h4>
+      <p>One <code>vendor:model</code> string picks the planner: OpenAI, Anthropic, Gemini, OpenRouter, Ollama, LM Studio, your ChatGPT plan, or a local model.</p>
+    </div>
+    <div class="feature">
+      <span class="icon">&#x1F3AD;</span>
+      <h4>Push to talk</h4>
+      <p>Hold ⌃Space and speak. Instant commands run in about a millisecond with no model call and no key.</p>
+    </div>
+    <div class="feature">
+      <span class="icon">&#x1F6E0;&zwj;&#x200D;&#x2642;&#xFE0F;</span>
+      <h4>Background mode</h4>
+      <p>Acts inside your apps while your pointer stays put, so you keep working in other apps.</p>
+    </div>
+    <div class="feature">
+      <span class="icon">&#x1F512;</span>
+      <h4>Safety first</h4>
+      <p>Confirmation before sending, deleting, buying or paying. Esc twice stops everything. Password fields are never read or sent.</p>
+    </div>
+    <div class="feature">
+      <span class="icon">&#x1F4BB;</span>
+      <h4>MCP server</h4>
+      <p>Claude Code, Codex and Cursor can drive UMBA DIVE through the same safety gate.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="providers">
+  <h2>AI providers and integrations</h2>
+  <div class="table">
+  <table>
+    <thead><tr><th>Category</th><th>Supported</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><th>Planner models</th><td>OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio, vLLM, ChatGPT plan, local models</td><td>Any <code>vendor:model</code> string</td></tr>
+      <tr><th>Decision models</th><td>OpenAI Decisions, structured output, Jev (TypeSafe), Nemotron, local heuristics</td><td>Quick yes/no and pick-one judgments</td></tr>
+      <tr><th>Live voice (preview)</th><td>Google Gemini Live, OpenAI Realtime</td><td>Opt-in full-duplex voice and screen session</td></tr>
+      <tr><th>Speech to text</th><td>OpenAI transcription, DeepSeek ASR, local Whisper / Parakeet / Canary</td><td>Voice stays on your Mac with local STT</td></tr>
+      <tr><th>Integrations</th><td>MCP server (Claude Code, Codex, Cursor), brain server</td><td>Other agents can watch the screen and send commands</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="wrap" id="privacy">
+  <h2>Privacy and security</h2>
+  <div class="verdict">
+    <strong>You know what it sends.</strong>
+    <p>UMBA DIVE names every hosted service that gets your screen, text or audio. You accept disclosure once before any frame is sent. With a local planner, offline decision model and typed requests, nothing leaves your machine. There is no telemetry.</p>
+  </div>
+  <ul>
+    <li><strong>Screen frames</strong> go only to the model providers you choose, never to UMBA DIVE's authors.</li>
+    <li><strong>Voice</strong> is open only while you hold the talk shortcut, or while Live is on.</li>
+    <li><strong>Password fields</strong> are never read from the accessibility tree and are blacked out in every frame.</li>
+    <li><strong>API keys</strong> stay in your login Keychain and are handed only to the local brain process &mdash; never written to files or logs.</li>
+  </ul>
+  <p class="muted small">Read the full details: <a href="what-leaves-your-computer/">What leaves your computer</a> &middot; <a href="security/">Security &amp; privacy</a></p>
+</section>
+
+<section class="wrap" id="platforms">
+  <h2>Supported platforms</h2>
+  <div class="facts">
+    <li><b>macOS</b><span class="desc">macOS 14 or later, Apple silicon. Intel Macs are not supported.</span></li>
+    <li><b>Windows</b><span class="desc">Windows x64 installer (preview).</span></li>
+    <li><b>Linux</b><span class="desc">Linux x86_64 AppImage (preview, X11 and Wayland).</span></li>
+  </div>
+</section>
+
+<section class="wrap" id="release">
+  <h2>Latest release</h2>
+  <p class="dateline">UMBA DIVE v0.3.0 &middot; Released 17 Dec 2026</p>
+  <p>About 200 changes since 0.2.0, most reported or written by people testing 0.2.0. Full-duplex Live voice, push to talk that always hears you, and a much-improved Windows installer.</p>
+  <ul class="links">
+    <li><a href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">Release notes and downloads &rarr;</a></li>
+    <li><a href="changelog/">Full changelog &rarr;</a></li>
+  </ul>
+  <div class="note">The Mac app is ad-hoc signed and not notarized yet, so macOS asks you to approve the first open. The one-line installer checks the download against SHA256SUMS and skips that step.</div>
+</section>
+
+<section class="wrap" id="docs-preview">
+  <h2>Documentation preview</h2>
+  <div class="doc-list">
+    <li><a href="docs/getting-started/">Getting started</a><span class="desc">Install, first launch, connect an AI provider, first task.</span></li>
+    <li><a href="docs/installation/">Installation</a><span class="desc">macOS, Windows and Linux install guides, system requirements.</span></li>
+    <li><a href="docs/user-guide/">User guide</a><span class="desc">Main interface, conversations, agent workflows, configuration.</span></li>
+    <li><a href="docs/providers/">AI providers</a><span class="desc">Configured providers, credentials, common errors.</span></li>
+    <li><a href="docs/troubleshooting/">Troubleshooting</a><span class="desc">Installation, launch, provider and permission problems.</span></li>
+    <li><a href="security/">Security &amp; privacy</a><span class="desc">Permissions, data flows, credential handling, responsible disclosure.</span></li>
+  </div>
+</section>
+
+<section class="wrap" id="community">
+  <h2>Open-source community</h2>
+  <p>UMBA DIVE is open source under the MIT license. Explore the source, report issues, request features or contribute improvements on GitHub.</p>
+  <div class="hero-actions" style="justify-content: center;">
+    <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE">View on GitHub</a>
+    <a class="btn secondary" href="https://github.com/ivonexauce/UMBA-DIVE/issues">Report an issue</a>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Discover a more capable way to work with AI.</h2>
+    <p>UMBA DIVE puts an AI agent on your desktop, under your control, with any model you choose.</p>
+    <a class="btn" href="download/">Download UMBA DIVE</a>
+    <a class="btn secondary" href="docs/">Explore the documentation</a>
+  </div>
+</section>
 
 <footer>
-  <nav class="wrap guides" aria-label="Guides"><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a> · <a href="umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a> · <a href="umbadive-vs-opensky/">UMBA DIVE vs Opensky</a> · <a href="openai-skydive-alternative-windows/">For Windows</a> · <a href="openai-skydive-alternative-linux/">For Linux</a> · <a href="openai-skydive-alternative-france-eu/">France and the EU</a> · <a href="what-leaves-your-computer/">What leaves your computer</a></nav>
   <div class="wrap">
-    <span>UMBA DIVE is open source under the MIT license and is a branded edition of the Freefall project by Walid Boulanouar and contributors (MIT). Not affiliated with OpenAI.</span>
-    <span><a href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">Sitemap</a></span>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="./#features">Features</a></li>
+        <li><a href="./#providers">AI providers</a></li>
+        <li><a href="./#platforms">Platforms</a></li>
+        <li><a href="changelog/">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Downloads</h4>
+      <ul>
+        <li><a href="download/">Download centre</a></li>
+        <li><a href="https://github.com/ivonexauce/UMBA-DIVE/releases">GitHub Releases</a></li>
+        <li><a href="docs/installation/">Installation</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="docs/">Documentation portal</a></li>
+        <li><a href="docs/getting-started/">Getting started</a></li>
+        <li><a href="docs/troubleshooting/">Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Developer resources</h4>
+      <ul>
+        <li><a href="docs/developers/">Developer guide</a></li>
+        <li><a href="https://github.com/ivonexauce/UMBA-DIVE">Source on GitHub</a></li>
+        <li><a href="https://github.com/ivonexauce/UMBA-DIVE/issues">Issues</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about/">About UMBA Consulting Engineers</a></li>
+        <li><a href="security/">Security &amp; privacy</a></li>
+        <li><a href="support/">Support</a></li>
+        <li><a href="https://umbaconsulting.com">UMBA Consulting Engineers</a></li>
+      </ul>
+    </div>
   </div>
+  <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+  <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). UMBA DIVE does not claim original authorship of upstream Freefall code. Not affiliated with OpenAI.</div>
 </footer>
+
+<script>
+(function() {
+  var btn = document.getElementById('menu-btn');
+  var nav = document.getElementById('main-nav');
+  btn.addEventListener('click', function() {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  // Close menu when a link is clicked
+  nav.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
 </body>
 </html>
