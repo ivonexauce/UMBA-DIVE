@@ -63,7 +63,7 @@ make doctor                                                  # source checkout o
 
 The app writes `readiness.json` when it opens and on every request (permissions, whether the model key is saved, the talk shortcut; never a key or your text). In `make doctor`, the section **UMBA DIVE.app's own permissions** is the one that counts; the permissions at the top belong to the terminal and matter only for `umbadive run` there. If a request does nothing, the answer card names the missing permission and where to turn it on.
 
-**Linux x86_64 preview.** The one-line installer puts the AppImage in `~/.local/bin/umbadive`. Running it without arguments checks the connection and exits. For a downloaded AppImage, run `chmod +x UMBA-DIVE-x86_64.AppImage` and replace `umbadive` below with `./UMBA-DIVE-x86_64.AppImage`.
+**Linux x86_64 preview.** The AppImage is a planned preview package and is not publicly downloadable yet. Check the [download centre](https://dive.umbaconsulting.com/download/) for publication status. After an official AppImage is published, its release notes will include the verified installation instructions.
 
 To try the offline demo with a simulated screen, use two terminals. Start with no other UMBA DIVE brain running.
 
