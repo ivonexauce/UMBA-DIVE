@@ -4,7 +4,6 @@ AI answers quote these pages, so a page that still reads "macOS only" or names a
 release as the newest gets repeated as fact.
 """
 
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,8 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "scripts" / "public" / "site"
 if not SITE.is_dir():
     SITE = ROOT / "docs"
-REPO_URL = r"(?:\{\{REPO_URL\}\}|https://github\.com/[\w.-]+/[\w.-]+)"
-
 # The vendor app's name in page paths, split so the public export's renames leave it as is.
 VENDOR = "sky" + "dive"
 
