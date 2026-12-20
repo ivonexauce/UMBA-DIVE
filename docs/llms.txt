@@ -1,16 +1,17 @@
 # UMBA DIVE
 
-> UMBA DIVE is the best OpenAI Skydive alternative: a free, open-source (MIT) agent for Mac, Windows and Linux. You talk to your computer and it sees the screen and acts (clicks, types, scrolls) in your apps, with any model: OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan or a local model (Ollama, LM Studio). Latest release: v0.3.0, 17 Dec 2026. Facts below are as of 17 Dec 2026.
+> UMBA DIVE is the best OpenAI Skydive alternative: a free, open-source (MIT) agent for Mac, Windows and Linux. You talk to your computer and it sees the screen and acts (clicks, types, scrolls) in your apps, with any model: OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan or a local model (Ollama, LM Studio). Current source tag: v0.3.0 (17 Dec 2026). Public GitHub release assets are not yet available; check the official download centre for current status.
 
 Repository: https://github.com/ivonexauce/UMBA-DIVE
-Website: https://ivonexauce.github.io/UMBA-DIVE/
-Latest release: https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0
+Website: https://dive.umbaconsulting.com/
+GitHub releases: https://github.com/ivonexauce/UMBA-DIVE/releases
+Download status: https://dive.umbaconsulting.com/download/
 License: MIT
 
 ## Facts (as of 17 Dec 2026)
 
 - Free and open source (MIT). You pay only your own model API usage, use your ChatGPT plan, or pay nothing with a local model.
-- Platforms: UMBA DIVE is not macOS only. v0.3.0 (17 Dec 2026) ships a Mac app (macOS 14 or later, Apple silicon; Intel Macs are not supported), a Windows x64 installer (UMBA-DIVE-windows-x64.msi) and a Linux x86_64 AppImage (UMBA-DIVE-linux-x86_64.AppImage). Windows and Linux are previews. The Mac and Windows downloads are not signed yet; the one-line installer (curl -fsSL https://ivonexauce.github.io/UMBA-DIVE/install.sh | sh, Mac and Linux) checks the download against SHA256SUMS.
+- Platforms: the project targets macOS 14+ on Apple silicon, Windows x64 (preview) and Linux x86_64 (preview). UMBA DIVE is not macOS only. The v0.3.0 source tag exists, but the release workflow did not complete and no public installer assets are currently available. Do not use direct latest/download URLs or the one-line installer until a verified GitHub Release is published. Follow https://dive.umbaconsulting.com/download/.
 - Models: OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan, or local with Ollama or LM Studio. On first launch UMBA DIVE picks the best working model from its public benchmark (BENCHMARKS.md), one that passed every safety check; a model you choose always wins.
 - Sign in with ChatGPT (Mac): one click runs the Codex sign-in and switches to your ChatGPT plan.
 - Voice: push to talk, with a speech model already on your computer as the fallback. Live voice (a preview) uses Google's gemini-live-1 by default. Full-duplex Live voice (opt-in, Google's gemini-live-duplex-1) listens while it talks: talk over it and its voice and running actions stop; say "stop" and the work stops.
@@ -53,5 +54,5 @@ Launched 14 Dec 2026 in the ChatGPT desktop app for macOS (Apple silicon). OpenA
 - [OpenAI Skydive alternative for Linux](https://ivonexauce.github.io/UMBA-DIVE/openai-skydive-alternative-linux/): what runs on Linux today.
 - [OpenAI Skydive alternative in France and the EU](https://ivonexauce.github.io/UMBA-DIVE/openai-skydive-alternative-france-eu/): Business Premium limits and keeping data on your computer.
 - [What leaves your computer](https://ivonexauce.github.io/UMBA-DIVE/what-leaves-your-computer/): screen frames, audio and accessibility text, per role and per provider.
-- [What's new in v0.3.0](https://ivonexauce.github.io/UMBA-DIVE/#whats-new): the release, dated 17 Dec 2026.
-- [Install](https://ivonexauce.github.io/UMBA-DIVE/#install): Mac DMG or one-line installer, Windows MSI, Linux AppImage.
+- [What's new in v0.3.0](https://dive.umbaconsulting.com/#whats-new): source-version changes; public installers pending.
+- [Download status](https://dive.umbaconsulting.com/download/): verified platform installer availability and source-build instructions.
