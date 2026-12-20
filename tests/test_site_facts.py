@@ -4,6 +4,7 @@ AI answers quote these pages, so a page that still reads "macOS only" or names a
 release as the newest gets repeated as fact.
 """
 
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
