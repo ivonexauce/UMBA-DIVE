@@ -230,12 +230,12 @@ import Testing
 
     // MARK: Shortcut migration (Sourcery #6, #7)
 
-    /// A migration that changes the talk shortcut always persists it, even
-    /// when there is no saved companion blob. Otherwise the migration repeats
-    /// on every launch.
-    @Test func shortcutMigrationAlwaysPersists() {
+    /// A stale migration flag with no saved companion blob still persists the
+    /// fallback shortcut (Sourcery #6): without persisting, the migration
+    /// repeats on every launch.
+    @Test func staleFlagWithoutBlobPersistsFallbackShortcut() {
         let d = freshDefaults()
-        // No companion blob, default talk, macOS holds ⌃Space.
+        d.set(true, forKey: CompanionSettings.talkMovedKey)  // stale flag, no blob
         let (settings, moved) = CompanionSettings.load(
             from: d, symbolicHotKeys: nil, keyboardSources: 2)
         #expect(moved == true)

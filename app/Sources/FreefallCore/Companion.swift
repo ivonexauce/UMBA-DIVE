@@ -57,11 +57,15 @@ public struct CompanionSettings: Codable, Equatable, Sendable {
         else { return (s, false) }
         s.talk = SystemShortcuts.fallbackTalk
         if s.stop == s.talk { s.stop = nil }
-        // Always persist the migration: a missing or corrupt blob must not
-        // leave the intercept in place, or the migration repeats on every launch.
-        s.save(to: d)
+        // Persist only when there is prior state to migrate (an existing or
+        // corrupt blob, or a stale flag), so the migration doesn't repeat on
+        // later launches. On the very first launch there is nothing to migrate
+        // from: the effective default is simply fallbackTalk, and nothing is
+        // saved or marked as moved.
+        let hasPriorState = blobExists || d.bool(forKey: talkMovedKey)
+        if hasPriorState { s.save(to: d) }
         d.set(true, forKey: talkMovedKey)
-        return (s, true)
+        return (s, hasPriorState)
     }
 
     public func save(to d: UserDefaults) {
