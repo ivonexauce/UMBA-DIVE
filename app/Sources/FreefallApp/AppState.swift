@@ -740,13 +740,12 @@ final class AppState: ObservableObject {
 
     /// Safe startup migration: if the saved `model` field actually holds an
     /// API key (the key/model trap), reset it to the provider's default
-    /// model. Only Keychain presence is checked; the key value is never read
-    /// here and never exposed. Called once at the end of init.
+    /// model. The key value is never read and never exposed. Called once at
+    /// the end of init. A key-shaped model is cleared even when no key is
+    /// saved for the provider, so it can never leak into diagnostics.
     func repairKeyShapedModel() {
         guard ModelKeyShape.isKeyShaped(model) else { return }
-        let p = BrainLaunch.provider(named: provider)
-        guard let account = p.keyAccount, KeychainStore.has(account: account) else { return }
-        model = p.defaultModel
+        model = BrainLaunch.provider(named: provider).defaultModel
     }
 
     var current: TaskRecord? { tasks.first { $0.state == "active" } }
@@ -1015,7 +1014,12 @@ final class AppState: ObservableObject {
             let lost = self.status == .connected || self.reconnectAttempt > 0
             self.status = .unreachable(why)
             self.failPending(why)
-            if self.live { self.endLive(notify: false) }
+            if self.live {
+                // Tell the user why Live is off; the error text is redacted
+                // so no credential echoed by the server can leak onto the card.
+                self.liveProblem = CompanionNotice.liveProblem(why).full
+                self.endLive(notify: false)
+            }
             if lost { self.recover(after: why) }
         }
         s.events.liveState = { [weak self, weak s] l in

@@ -221,9 +221,9 @@ private func freshState(suite: String = "ai.freefall.app.first-model-tests") -> 
     #expect(!ModelKeyShape.isKeyShaped(s.model))
 }
 
-/// With no key saved for the provider, a key-shaped `model` is left alone:
-/// there is nothing to repair without risking losing the user's model.
-@MainActor @Test func aKeyShapedModelWithNoSavedKeyIsNotReset() {
+/// With no key saved for the provider, a key-shaped `model` is still reset:
+/// it must never leak into diagnostics even without a saved key.
+@MainActor @Test func aKeyShapedModelWithNoSavedKeyIsReset() {
     KeychainStore.service = "ai.freefall.key-shape-tests"
     try? KeychainStore.delete(account: "GEMINI_API_KEY")
     defer { try? KeychainStore.delete(account: "GEMINI_API_KEY") }
@@ -236,6 +236,8 @@ private func freshState(suite: String = "ai.freefall.app.first-model-tests") -> 
     store.set(keyShaped, forKey: "model")
 
     let s = AppState(store: store)
-    #expect(s.model == keyShaped)
-    #expect(ModelKeyShape.isKeyShaped(s.model))
+    #expect(s.provider == "Gemini")
+    #expect(s.model == BrainLaunch.provider(named: "Gemini").defaultModel)
+    #expect(store.string(forKey: "model") == s.model)  // persisted
+    #expect(!ModelKeyShape.isKeyShaped(s.model))
 }

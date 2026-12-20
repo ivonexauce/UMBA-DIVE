@@ -97,4 +97,20 @@ import Testing
         #expect(other.short == "Live is off")
         #expect(other.full.contains("The brain could not start."))
     }
+
+    /// Sourcery #1: a server-echoed credential in a live error must not leak
+    /// onto the persistent Live-off card.
+    @Test func liveProblemRedactsEchoedCredentials() {
+        let gemini = CompanionNotice.liveProblem(
+            "invalid key: AQ.xxxxxxxxxxxxxxxxxxxxxxxx for project my-app")
+        #expect(!gemini.full.contains("AQ."))
+        #expect(gemini.full.contains("[redacted]"))
+        #expect(gemini.short == "No Gemini key: Live is off")
+
+        let other = CompanionNotice.liveProblem(
+            "ProviderError: HTTP 401 sk-or-v1-abcdef1234567890abcdef1234567890")
+        #expect(!other.full.contains("sk-or-v1-"))
+        #expect(other.full.contains("[redacted]"))
+        #expect(other.short == "Live is off")
+    }
 }

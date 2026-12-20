@@ -229,3 +229,27 @@ def test_aq_key_is_not_left_half_visible_at_cut_off():
     text = key + " " + "y" * 380  # key starts at a word boundary
     out = redact(text)
     assert "AQ." not in out and key[:19] not in out  # key[:19] = AQ. + 16 x's, matched by the pattern
+
+
+def test_dotted_aq_key_is_fully_redacted():
+    # An AQ key with a period after the prefix must be scrubbed whole,
+    # not just up to the first period (dotted Gemini keys).
+    key = "AQ." + "x" * 20 + ".yyy"
+    out = redact(f"key is {key} now")
+    assert "AQ." not in out
+    assert ".yyy" not in out
+    assert key not in out
+    assert out == "key is [redacted] now"
+
+
+def test_aq_key_straddling_scan_limit_is_not_visible():
+    from umbadive.redact import MAX_SCAN
+
+    # An AQ key that starts within the scan limit but runs past it must not
+    # leave its short prefix visible after truncation.
+    pad = MAX_SCAN - 5  # key starts 5 chars before the limit
+    key = "AQ." + "x" * 60
+    text = "z" * pad + key
+    out = redact(text)
+    assert "AQ." not in out
+    assert key[:19] not in out

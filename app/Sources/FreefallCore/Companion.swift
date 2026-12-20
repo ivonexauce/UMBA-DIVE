@@ -41,21 +41,27 @@ public struct CompanionSettings: Codable, Equatable, Sendable {
     public static func load(from d: UserDefaults, symbolicHotKeys: [String: Any]?,
                             keyboardSources: Int) -> (settings: CompanionSettings, moved: Bool) {
         var s = load(from: d)
-        let blobExists = d.data(forKey: defaultsKey) != nil
+        let data = d.data(forKey: defaultsKey)
+        let blobExists = data != nil
+        // A blob that exists but cannot be decoded is corrupt, not an
+        // intentional saved choice: treat it as absent so the migration can
+        // reset it.
+        let blobValid = blobExists && (try? JSONDecoder().decode(CompanionSettings.self, from: data!)) != nil
         let talkIsDefault = s.talk == Shortcut.defaultTalk
         let macOSHolds = SystemShortcuts.holds(s.talk, symbolicHotKeys: symbolicHotKeys,
                                                 keyboardSources: keyboardSources)
-        // A saved ⌃Space the user re-chose (flag set, blob holds ⌃Space) is
-        // kept. Anything else — default ⌃Space, or a stale flag with no blob —
-        // is moved once to ⌃⇧Space when macOS holds ⌃Space.
-        guard talkIsDefault && macOSHolds, !(blobExists && d.bool(forKey: talkMovedKey))
+        // A saved ⌃Space the user re-chose (flag set, valid blob holds ⌃Space) is
+        // kept. Anything else — default ⌃Space, or a stale flag with no usable
+        // blob — is moved once to ⌃⇧Space when macOS holds ⌃Space.
+        guard talkIsDefault && macOSHolds, !(blobValid && d.bool(forKey: talkMovedKey))
         else { return (s, false) }
-        let stored = blobExists
         s.talk = SystemShortcuts.fallbackTalk
         if s.stop == s.talk { s.stop = nil }
-        if stored { s.save(to: d) }
+        // Always persist the migration: a missing or corrupt blob must not
+        // leave the intercept in place, or the migration repeats on every launch.
+        s.save(to: d)
         d.set(true, forKey: talkMovedKey)
-        return (s, stored)
+        return (s, true)
     }
 
     public func save(to d: UserDefaults) {

@@ -230,11 +230,10 @@ struct SettingsView: View {
                     }
                 }
                 .onChange(of: state.provider) { _, name in
-                    // Sync the picker to the selected provider's account,
-                    // unless the user picked one on purpose this session.
-                    if !keyAccountManuallyPicked {
-                        keyAccount = BrainLaunch.provider(named: name).keyAccount ?? "OPENAI_API_KEY"
-                    }
+                    // Sync the picker to the selected provider's account.
+                    // A manual pick for the previous provider does not carry over.
+                    keyAccountManuallyPicked = false
+                    keyAccount = BrainLaunch.provider(named: name).keyAccount ?? "OPENAI_API_KEY"
                     keyDraft = KeychainDraft()
                 }
                 .onChange(of: keyAccount) { _, _ in
