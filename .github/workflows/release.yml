@@ -277,10 +277,12 @@ jobs:
           else
             echo "::notice::no packaging/homebrew/umbadive.rb or no DMG: no cask in this release"
           fi
-      - name: SBOM (SPDX, from the dependency graph)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/dependency-graph/sbom" --jq .sbom > dist/umbadive-sbom.spdx.json
+      - name: Set up Python (SBOM generation)
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: SBOM (SPDX, deterministic, no GitHub API)
+        run: python3 scripts/ci/generate_sbom.py macos dist/umbadive-sbom.spdx.json
       - name: SHA256SUMS
         working-directory: dist
         run: |
@@ -291,6 +293,33 @@ jobs:
       # SHA256SUMS, and when SHA256SUMS does not match the files exactly.
       - name: Only release files in dist/
         run: python3 scripts/ci/release_files.py dist
+      # Independent per-platform verification: every mandatory installer must be
+      # present, non-empty and listed with an exact SHA-256 before anything is
+      # attested or drafted.
+      - name: Verify each platform artifact independently
+        run: |
+          for f in UMBA-DIVE.dmg UMBA-DIVE-linux-x86_64.AppImage UMBA-DIVE-windows-x64.msi; do
+            [ -f "dist/$f" ] || { echo "::error::missing mandatory installer $f"; exit 1; }
+            size="$(stat -c %s "dist/$f")"
+            [ "$size" -gt 0 ] || { echo "::error::$f is empty"; exit 1; }
+            echo "verified $f: $size bytes"
+          done
+      # Distribution readiness gate. The release is drafted only; publishing is a
+      # separate maintainer decision made after signing/notarization review. This
+      # step records the readiness decision and never uploads or publishes.
+      - name: Signing / notarization / distribution readiness gate
+        run: |
+          echo "::group::Distribution readiness"
+          echo "Installers (all three mandatory):"
+          for f in UMBA-DIVE.dmg UMBA-DIVE-linux-x86_64.AppImage UMBA-DIVE-windows-x64.msi; do
+            echo "  $f: $(stat -c %s "dist/$f") bytes"
+          done
+          echo "SBOM: dist/umbadive-sbom.spdx.json ($(stat -c %s dist/umbadive-sbom.spdx.json) bytes)"
+          echo "Checksums: dist/SHA256SUMS"
+          echo "Provenance: subject-path dist/* (attested below)"
+          echo "Status: DRAFT ONLY — not published. A maintainer reviews signing and"
+          echo "notarization status before publishing this draft release."
+          echo "::endgroup::"
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
         with:
           subject-path: dist/*

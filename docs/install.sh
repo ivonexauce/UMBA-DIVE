@@ -1,7 +1,8 @@
 #!/bin/sh
 # Install UMBA DIVE, the premium enterprise voice and screen agent, in one line:
 #
-#   curl -fsSL https://ivonexauce.github.io/UMBA-DIVE/install.sh | sh
+#   Once a verified public release is published:
+#   curl -fsSL https://dive.umbaconsulting.com/install.sh | sh
 #
 # macOS 14+: downloads UMBA-DIVE.dmg from the latest release of
 # https://github.com/ivonexauce/UMBA-DIVE, checks it against SHA256SUMS from the same release, copies

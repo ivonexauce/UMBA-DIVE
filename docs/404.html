@@ -5,24 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · UMBA DIVE</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+<button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
 <header class="top">
   <div class="wrap nav-wrap">
-    <a class="brand" href="./" aria-label="UMBA DIVE home">
-      <img class="light" src="assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
-      <img class="dark" src="assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
+    <a class="brand" href="/" aria-label="UMBA DIVE home">
+      <img class="light" src="/assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
+      <img class="dark" src="/assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
       <span class="brand-name">UMBA DIVE</span>
     </a>
-    <nav id="main-nav">
-      <a href="./#features">Features</a>
-      <a href="./download/">Downloads</a>
-      <a href="./docs/">Documentation</a>
+    <nav id="main-nav" aria-label="Main">
+      <a href="/#features">Features</a>
+      <a href="/download/">Downloads</a>
+      <a href="/docs/">Documentation</a>
       <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
     </nav>
   </div>
@@ -32,8 +32,8 @@
   <section class="hero wrap">
     <h1>Page not found</h1>
     <p class="lede">The page you're looking for doesn't exist. Head back to the home page or explore the documentation.</p>
-    <a class="btn" href="./">Go to the home page</a>
-    <a class="btn secondary" href="./docs/">Documentation</a>
+    <a class="btn" href="/">Go to the home page</a>
+    <a class="btn secondary" href="/docs/">Documentation</a>
   </section>
 </main>
 
@@ -44,21 +44,6 @@
   </div>
 </footer>
 
-<script>
-(function() {
-  var btn = document.getElementById('menu-btn');
-  var nav = document.getElementById('main-nav');
-  btn.addEventListener('click', function() {
-    var open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  });
-  nav.querySelectorAll('a').forEach(function(a) {
-    a.addEventListener('click', function() {
-      nav.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  });
-})();
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>

@@ -94,3 +94,136 @@ def test_site_and_readme_use_umbadive_brand_imagery():
         assert not any(stale in source for source in home | readme)
         assert not (SITE / "assets" / stale).exists()
         assert not (ROOT / "assets" / stale).exists()
+
+
+# ------------------------------------------------------------------ download/docs consistency
+DOWNLOAD_PENDING = "Public installers are not available yet"
+
+
+def test_download_centre_states_installers_pending():
+    text = (SITE / "download" / "index.html").read_text(encoding="utf-8")
+    assert DOWNLOAD_PENDING in text
+    # No false availability claims for the three installers.
+    for claim in ("ships a Windows installer", "ships UMBA-DIVE-windows-x64.msi",
+                  "ships UMBA-DIVE-linux-x86_64.AppImage"):
+        assert claim not in text, claim
+
+
+def test_download_link_targets_exist():
+    """Links the download centre offers resolve to pages that exist in docs/."""
+    import os.path
+
+    page_rel = Path("download") / "index.html"  # relative to SITE
+    page_dir = page_rel.parent  # 'download' relative to SITE
+    text = (SITE / page_rel).read_text(encoding="utf-8")
+    for href in re.findall(r'href="([^"]+)"', text):
+        href = href.split("#", 1)[0]  # drop fragment
+        if not href or href.startswith("http") or href.startswith("mailto:"):
+            continue
+        # Asset/style/icon references are not page targets.
+        if href.endswith((".svg", ".ico", ".png", ".css", ".js")) or "/assets/" in href:
+            continue
+        # Resolve relative to the page dir (under SITE), collapsing "..".
+        resolved = os.path.normpath(str(page_dir / href))
+        # resolved is now SITE-relative (e.g. '.', 'docs/installation', '..' -> '.').
+        if resolved.startswith(".."):
+            raise AssertionError(f"download centre link {href} escapes docs/")
+        candidate = Path(resolved)
+        if not candidate.suffix:
+            candidate = candidate / "index.html"
+        full = SITE / candidate
+        assert full.is_file(), f"download centre links to missing {href} -> {full}"
+
+
+def test_home_whats_new_mentions_pending_installer():
+    text = (SITE / "index.html").read_text(encoding="utf-8")
+    section = text.split('id="whats-new"', 1)[1].split("<h2", 1)[0]
+    assert "Installer publication is pending" in section
+    assert "releases/latest/download" not in text
+
+
+def test_no_stale_ivonexauce_github_io_urls():
+    """No page links to the retired ivonexauce.github.io/UMBA-DIVE/ site."""
+    bad = []
+    for p in pages():
+        t = p.read_text(encoding="utf-8")
+        if "ivonexauce.github.io/UMBA-DIVE/" in t:
+            bad.append(str(p.relative_to(SITE)))
+    assert bad == [], bad
+
+
+# ------------------------------------------------------------------ landmarks / nav / headings / alt
+def test_every_page_has_one_main_and_one_h1():
+    bad = []
+    for p in sorted(SITE.rglob("*.html")):
+        t = p.read_text(encoding="utf-8")
+        if t.count("<main") != 1:
+            bad.append(f"{p.relative_to(SITE)}: <main> count {t.count('<main')}")
+        if t.count("<h1") != 1:
+            bad.append(f"{p.relative_to(SITE)}: <h1> count {t.count('<h1')}")
+    assert bad == [], bad
+
+
+def test_every_page_has_menu_button_and_nav():
+    bad = []
+    for p in sorted(SITE.rglob("*.html")):
+        t = p.read_text(encoding="utf-8")
+        if 'id="menu-btn"' not in t:
+            bad.append(f"{p.relative_to(SITE)}: missing #menu-btn")
+        if 'id="main-nav"' not in t:
+            bad.append(f"{p.relative_to(SITE)}: missing #main-nav")
+        if 'aria-label="Open navigation menu"' not in t:
+            bad.append(f"{p.relative_to(SITE)}: missing accessible toggle label")
+    assert bad == [], bad
+
+
+def test_images_have_alt_text():
+    bad = []
+    for p in sorted(SITE.rglob("*.html")):
+        t = p.read_text(encoding="utf-8")
+        for m in re.finditer(r'<img\b[^>]*>', t):
+            tag = m.group(0)
+            if "alt=" not in tag:
+                bad.append(f"{p.relative_to(SITE)}: img without alt: {tag[:80]}")
+    assert bad == [], bad
+
+
+def test_no_inline_menu_scripts_external_site_js():
+    """All pages load the shared external site.js (defer) and have no inline menu script."""
+    bad = []
+    for p in sorted(SITE.rglob("*.html")):
+        t = p.read_text(encoding="utf-8")
+        if "site.js" not in t:
+            bad.append(f"{p.relative_to(SITE)}: does not load site.js")
+        # Inline menu scripts were replaced; search-related inline script removed.
+        inline = re.findall(r'<script>(.*?)</script>', t, re.S)
+        for block in inline:
+            if "menu-btn" in block or "doc-search" in block or "main-nav" in block:
+                bad.append(f"{p.relative_to(SITE)}: still has inline nav/search script")
+    assert bad == [], bad
+
+
+# ------------------------------------------------------------------ LICENSE/NOTICE accessibility
+def test_license_and_notice_copied_byte_identical():
+    for name in ("LICENSE", "NOTICE"):
+        root_p = ROOT / name
+        docs_p = SITE / name
+        assert root_p.is_file(), name
+        assert docs_p.is_file(), f"docs/{name} missing"
+        assert root_p.read_bytes() == docs_p.read_bytes(), f"docs/{name} not byte-identical"
+
+
+def test_about_links_license_notice_within_docs():
+    """about/index.html must link LICENSE/NOTICE within the docs/ webroot (../LICENSE)."""
+    t = (SITE / "about" / "index.html").read_text(encoding="utf-8")
+    assert 'href="../LICENSE"' in t, "about LICENSE link"
+    assert 'href="../NOTICE"' in t, "about NOTICE link"
+    assert "../../LICENSE" not in t and "../../NOTICE" not in t
+
+
+# ------------------------------------------------------------------ llms.txt currency
+def test_llms_txt_points_to_live_site():
+    text = (SITE / "llms.txt").read_text(encoding="utf-8")
+    assert "ivonexauce.github.io/UMBA-DIVE/" not in text
+    assert "dive.umbaconsulting.com" in text
+    assert "not macOS only" in text

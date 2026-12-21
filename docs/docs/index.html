@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-<button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+<button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../" aria-label="UMBA DIVE home">
@@ -27,9 +27,9 @@
       <img class="dark" src="../assets/umba-mark-dark.png" alt="UMBA DIVE by UMBA Consulting Engineers" width="24" height="24">
       <span class="brand-name">UMBA DIVE</span>
     </a>
-    <nav id="main-nav">
-      <a href="../../#features">Features</a>
-      <a href="../../#providers">AI providers</a>
+    <nav id="main-nav" aria-label="Main">
+      <a href="../#features">Features</a>
+      <a href="../#providers">AI providers</a>
       <a href="../download/">Downloads</a>
       <a href="./" aria-current="page">Documentation</a>
       <a href="../changelog/">Changelog</a>
@@ -37,6 +37,8 @@
     </nav>
   </div>
 </header>
+
+<main>
 
 <section class="hero" style="padding: 56px 0 32px;">
   <div class="wrap">
@@ -80,13 +82,15 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="wrap">
     <div class="foot-col">
       <h4>Product</h4>
       <ul>
-        <li><a href="../../#features">Features</a></li>
-        <li><a href="../../#providers">AI providers</a></li>
+        <li><a href="../#features">Features</a></li>
+        <li><a href="../#providers">AI providers</a></li>
         <li><a href="../changelog/">Changelog</a></li>
       </ul>
     </div>
@@ -110,32 +114,6 @@
   <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). Not affiliated with OpenAI.</div>
 </footer>
 
-<script>
-(function() {
-  // Simple client-side search over guide titles and descriptions
-  var input = document.getElementById('doc-search');
-  var items = document.querySelectorAll('.doc-list li');
-  if (!input || !items.length) return;
-  input.addEventListener('input', function() {
-    var q = input.value.toLowerCase().trim();
-    items.forEach(function(li) {
-      var text = (li.textContent || '').toLowerCase();
-      li.style.display = q ? (text.indexOf(q) >= 0 ? 'block' : 'none') : 'block';
-    });
-  });
-  var btn = document.getElementById('menu-btn');
-  var nav = document.getElementById('main-nav');
-  btn.addEventListener('click', function() {
-    var open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  });
-  nav.querySelectorAll('a').forEach(function(a) {
-    a.addEventListener('click', function() {
-      nav.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  });
-})();
-</script>
+<script src="../site.js" defer></script>
 </body>
 </html>

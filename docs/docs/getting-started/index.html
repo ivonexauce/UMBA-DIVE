@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
-<button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+<button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../../" aria-label="UMBA DIVE home">
@@ -27,7 +27,7 @@
       <img class="dark" src="../../assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
       <span class="brand-name">UMBA DIVE</span>
     </a>
-    <nav id="main-nav">
+    <nav id="main-nav" aria-label="Main">
       <a href="../../#features">Features</a>
       <a href="../../#providers">AI providers</a>
       <a href="../../download/">Downloads</a>
@@ -37,6 +37,8 @@
     </nav>
   </div>
 </header>
+
+<main>
 
 <section class="hero" style="padding: 56px 0 32px;">
   <div class="wrap">
@@ -56,11 +58,12 @@
   </nav>
 
   <h2 id="install">1. Install</h2>
-  <p>The fastest way to install UMBA DIVE on macOS is the one-line installer, which checks the download against SHA256SUMS before installing anything:</p>
-  <pre><code>curl -fsSL https://ivonexauce.github.io/UMBA-DIVE/install.sh | sh</code></pre>
-  <p>Or download <code>UMBA-DIVE.dmg</code> from <a href="../../download/">the download centre</a> and drag UMBA DIVE to Applications.</p>
-  <p class="note"><strong>First open on macOS.</strong> UMBA DIVE is not signed with an Apple Developer ID yet, so macOS blocks the first open. Open System Settings &gt; Privacy &amp; Security and click <b>Open Anyway</b> (or right-click the app and choose <b>Open</b>). Once is enough.</p>
-  <p>To build from source instead, see <a href="../installation/">Installation</a>.</p>
+  <p>The fastest way to install <strong>once a verified public release is published</strong> will be the one-line installer, which checks the download against SHA256SUMS before installing anything. No verified public installer has been published yet: the v0.3.0 source tag exists, but the automated release workflow did not complete.</p>
+  <ul>
+    <li><strong>Check availability:</strong> see <a href="../../download/">the official download centre</a>. Do not use direct <code>releases/latest/download</code> links or <code>install.sh</code> until a verified GitHub Release is published.</li>
+    <li><strong>Build from source now:</strong> follow the <a href="../installation/">Installation guide</a> to build the macOS app locally with <code>make app</code>.</li>
+  </ul>
+  <p class="note"><strong>First open of a local macOS build.</strong> Local builds are ad-hoc signed and not notarized, so macOS blocks the first open. Open System Settings &gt; Privacy &amp; Security and click <b>Open Anyway</b> (or right-click the app and choose <b>Open</b>). Once is enough. Public installers are not available yet; when published, their signing and notarization status will be stated in the release notes.</p>
 
   <h2 id="first-launch">2. First launch</h2>
   <p>Open UMBA DIVE. Onboarding walks you through three steps:</p>
@@ -84,6 +87,8 @@
   <p class="muted small">Next: <a href="../installation/">Installation</a> &middot; <a href="../user-guide/">User guide</a></p>
 </article>
 
+</main>
+
 <footer>
   <div class="wrap">
     <div class="foot-col">
@@ -106,21 +111,6 @@
   <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). Not affiliated with OpenAI.</div>
 </footer>
 
-<script>
-(function() {
-  var btn = document.getElementById('menu-btn');
-  var nav = document.getElementById('main-nav');
-  btn.addEventListener('click', function() {
-    var open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  });
-  nav.querySelectorAll('a').forEach(function(a) {
-    a.addEventListener('click', function() {
-      nav.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  });
-})();
-</script>
+<script src="../../site.js" defer></script>
 </body>
 </html>

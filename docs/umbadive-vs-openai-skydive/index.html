@@ -50,7 +50,7 @@
         { "@type": "Question", "name": "Does UMBA DIVE work in the EU?",
           "acceptedAnswer": { "@type": "Answer", "text": "UMBA DIVE has no ChatGPT plan or seat requirement. It runs on your computer and talks to the model provider you choose. At launch, Skydive in the EEA, the UK and Switzerland is only on ChatGPT Business Premium seats." } },
         { "@type": "Question", "name": "Does UMBA DIVE run on Windows?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. UMBA DIVE v0.3.0 (17 Dec 2026) ships a Windows installer and a Linux AppImage next to the Mac app; Windows and Linux are previews. On Windows and Linux nothing is captured or sent before you agree. Skydive on Windows was pending at launch." } }
+          "acceptedAnswer": { "@type": "Answer", "text": "UMBA DIVE targets a Windows installer and a Linux AppImage next to the Mac app; Windows and Linux are previews. The v0.3.0 source tag exists, but no verified public installer has been published yet. On Windows and Linux nothing is captured or sent before you agree. Skydive on Windows was pending at launch." } }
       ]
     }
   ]
@@ -58,14 +58,15 @@
 </script>
 </head>
 <body>
+<button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
 <header class="top">
-  <div class="wrap">
+  <div class="wrap nav-wrap">
     <a class="brand" href="../" aria-label="UMBA DIVE home">
       <img class="light" src="../assets/umba-mark-light.png" alt="UMBA DIVE by UMBA Consulting Engineers" width="24" height="24">
       <img class="dark" src="../assets/umba-mark-dark.png" alt="UMBA DIVE by UMBA Consulting Engineers" width="24" height="24">
       <span class="brand-name">UMBA DIVE</span>
     </a>
-    <nav aria-label="Main">
+    <nav id="main-nav" aria-label="Main">
       <a href="./" aria-current="page">Vs OpenAI Skydive</a>
       <a href="../best-openai-skydive-alternatives/">Alternatives</a>
       <a href="../what-leaves-your-computer/">Privacy</a>
@@ -77,7 +78,7 @@
 <main>
 <article class="wrap">
   <h1>UMBA DIVE vs OpenAI Skydive</h1>
-  <p><b>UMBA DIVE is a free, open-source (MIT) alternative to OpenAI Skydive that sees your screen and acts in your apps, with any model, and runs on Mac, Windows and Linux</b> (<a href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">v0.3.0</a>, 17 Dec 2026; Windows and Linux in preview).</p>
+  <p><b>UMBA DIVE is a free, open-source (MIT) alternative to OpenAI Skydive that sees your screen and acts in your apps, with any model, and runs on Mac, Windows and Linux</b> (<a href="https://github.com/ivonexauce/UMBA-DIVE/tree/v0.3.0">v0.3.0 source tag</a>, 17 Dec 2026; Windows and Linux targets in preview; public installers pending).</p>
   <p class="dateline">Updated 17 Dec 2026. Every fact on this page is as of that date.</p>
 
   <div class="verdict">
@@ -95,7 +96,7 @@
       <tr><th>License</th><td>MIT, open source</td><td>Closed source</td></tr>
       <tr><th>Models</th><td>OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan (Sign in with ChatGPT on Mac), local (Ollama, LM Studio); the best working model from its public benchmark by default</td><td>OpenAI only</td></tr>
       <tr><th>Price</th><td>Free; your own model API usage, or nothing with a local model</td><td>ChatGPT Pro ($100+ a month) or Business Premium</td></tr>
-      <tr><th>Platforms</th><td>Mac (macOS 14+, Apple silicon), Windows and Linux; Windows and Linux in preview (v0.3.0, 17 Dec 2026)</td><td>macOS on Apple silicon; Windows pending at launch</td></tr>
+      <tr><th>Platforms</th><td>Targets: Mac (macOS 14+, Apple silicon), Windows and Linux; Windows and Linux in preview; public installers pending (v0.3.0 source tag, 17 Dec 2026)</td><td>macOS on Apple silicon; Windows pending at launch</td></tr>
       <tr><th>EEA, UK, Switzerland</th><td>No ChatGPT plan or seat needed</td><td>Only Business Premium seats at launch</td></tr>
       <tr><th>Interrupt by voice</th><td>Full-duplex Live voice (opt-in): talk over it and it stops, say "stop" and the work stops</td><td>Not checked</td></tr>
       <tr><th>Acts without moving your pointer</th><td>Yes, background mode</td><td>Not checked</td></tr>
@@ -121,12 +122,12 @@
 
   <h2>Where Skydive wins</h2>
   <ul>
-    <li><b>No extra install.</b> It is inside the ChatGPT desktop app you may already have; UMBA DIVE is a separate download, not signed yet.</li>
+    <li><b>No extra install.</b> It is inside the ChatGPT desktop app you may already have; UMBA DIVE is a separate install (source build today; public installers pending) and is not signed yet.</li>
     <li><b>One account.</b> If you already pay for ChatGPT Pro or Business Premium, there is no API key to manage.</li>
   </ul>
 
   <h2>Try UMBA DIVE</h2>
-  <p>Explore the source and current platform status. The v0.3.0 source tag exists, but verified public installer packages are not yet published. Check the <a href="../download/">official download centre</a> for current availability, or <a href="https://github.com/ivonexauce/UMBA-DIVE">build from source</a>.</p>
+  <p>Explore the source and current platform status. The v0.3.0 <a href="https://github.com/ivonexauce/UMBA-DIVE/tree/v0.3.0">source tag</a> exists, but verified public installer packages are not yet published. Check the <a href="../download/">official download centre</a> for current availability, or follow the <a href="../docs/installation/">installation guide</a> to build from source.</p>
 
 </article>
 </main>
@@ -138,5 +139,6 @@
     <span><a href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">Sitemap</a></span>
   </div>
 </footer>
+<script src="../site.js" defer></script>
 </body>
 </html>

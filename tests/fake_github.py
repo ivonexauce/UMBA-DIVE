@@ -149,14 +149,35 @@ class FakeGitHub:
                 prefix = f"/{REPO}/releases/download/"
                 if path.startswith(prefix):
                     tag, _, name = path[len(prefix) :].partition("/")
+                    # Only plain tag/file names are served: no directory
+                    # traversal, no subpaths. This keeps the user-controlled
+                    # tag and name from escaping the feed root (path injection).
+                    if (
+                        not tag
+                        or not name
+                        or "/" in tag
+                        or "/" in name
+                        or "\\" in tag
+                        or "\\" in name
+                        or tag == ".."
+                        or name == ".."
+                        or tag.startswith("..")
+                        or name.startswith("..")
+                        or tag.endswith("..")
+                        or name.endswith("..")
+                    ):
+                        self._send(b"not found", "text/plain", 404)
+                        return
                     if name in outer.redirects:
                         self.send_response(302)
                         self.send_header("Location", outer.redirects[name])
                         self.send_header("Content-Length", "0")
                         self.end_headers()
                         return
-                    f = outer.root / tag / name
-                    if "/" not in name and ".." not in tag and f.is_file():
+                    # Resolve and confirm the target stays inside the feed root
+                    # before reading it.
+                    f = (outer.root / tag / name).resolve()
+                    if "/" not in name and f.is_file() and f.is_relative_to(outer.root.resolve()):
                         return self._send(f.read_bytes(), "application/octet-stream")
                 self._send(b"not found", "text/plain", 404)
 
