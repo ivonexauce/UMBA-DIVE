@@ -6,6 +6,7 @@ release as the newest gets repeated as fact.
 
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 # The site source; the public repo has no scripts/, it serves the same pages from docs/
@@ -225,47 +226,115 @@ def test_about_links_license_notice_within_docs():
 
 
 # ------------------------------------------------------------------ llms.txt currency
-_URL_RE = re.compile(r'https?://[^\s<>"\']+')
+SITE_HOST = "dive.umbaconsulting.com"
+REPO_HOST = "github.com"
+_ALLOWED_URL_RE = re.compile(r"https?://[^\s<>\"'`]+", re.IGNORECASE)
+_TRAILING_PUNCTUATION = ".,;:!?)]}"
 
 
 def _urls_in(text: str) -> list[str]:
-    return _URL_RE.findall(text)
+    """All http(s) URLs in text, with sentence punctuation trimmed."""
+    return [raw.rstrip(_TRAILING_PUNCTUATION) for raw in _ALLOWED_URL_RE.findall(text)]
 
 
-def _hostnames_in(text: str) -> set[str]:
-    from urllib.parse import urlparse
+def _url_problem(url: str) -> str | None:
+    """Return why `url` is not an allowed documentation URL, or None when valid.
 
-    hostnames: set[str] = set()
-    for url in _urls_in(text):
-        parsed = urlparse(url)
-        if parsed.hostname:
-            hostnames.add(parsed.hostname)
-    return hostnames
+    Uses structured parsing (not substring checks): exact scheme, exact
+    hostname allowlist, no credentials, no explicit port, absolute URL.
+    """
+    try:
+        parsed = urlsplit(url)
+        port = parsed.port
+    except ValueError as exc:
+        return f"malformed URL ({exc})"
+    if parsed.scheme != "https":
+        return f"scheme {parsed.scheme!r} is not allowed"
+    if parsed.username is not None or parsed.password is not None or "@" in parsed.netloc:
+        return "credentials are not allowed"
+    if port is not None:
+        return f"port {port!r} is not allowed"
+    host = parsed.hostname
+    if host is None:
+        return "missing hostname"
+    if not (host == SITE_HOST or host == REPO_HOST):
+        return f"hostname {host!r} is not allowed"
+    return None
 
 
-def _url_paths_and_queries(text: str) -> list[str]:
-    from urllib.parse import urlparse
-
-    parts: list[str] = []
-    for url in _urls_in(text):
-        parsed = urlparse(url)
-        if parsed.hostname != "dive.umbaconsulting.com":
-            # The trusted hostname must not hide in the path/query of another domain.
-            if parsed.path:
-                parts.append(parsed.path)
-            if parsed.query:
-                parts.append(parsed.query)
-    return parts
+def test_url_policy_accepts_exact_hosts_and_rejects_deceptive_or_malformed_urls():
+    allowed = [
+        "https://dive.umbaconsulting.com/",
+        "https://dive.umbaconsulting.com/download/",
+        "https://github.com/ivonexauce/UMBA-DIVE/releases",
+    ]
+    for url in allowed:
+        assert _url_problem(url) is None, url
+    rejected = [
+        # Trusted hostname as a prefix/suffix of another domain.
+        "https://dive.umbaconsulting.com.evil.example/x",
+        "https://evil-dive.umbaconsulting.com/x",
+        # Trusted hostname only in path/query of a foreign URL.
+        "https://evil.example/https://dive.umbaconsulting.com/",
+        "https://evil.example/?next=https://dive.umbaconsulting.com/",
+        # Credentials/port/scheme violations.
+        "https://dive.umbaconsulting.com@evil.example/x",
+        "https://user:pass@dive.umbaconsulting.com/x",
+        "http://dive.umbaconsulting.com/x",
+        "ftp://dive.umbaconsulting.com/x",
+        "https://dive.umbaconsulting.com:8443/x",
+        "https://dive.umbaconsulting.com:bad/x",
+        # Malformed or relative URLs.
+        "https://[::1",
+        "https://",
+        "//dive.umbaconsulting.com/x",
+        "/download/",
+        "dive.umbaconsulting.com/x",
+        "",
+    ]
+    for url in rejected:
+        assert _url_problem(url) is not None, url
 
 
 def test_llms_txt_points_to_live_site():
     text = (SITE / "llms.txt").read_text(encoding="utf-8")
     assert "ivonexauce.github.io/UMBA-DIVE/" not in text
-    # The trusted domain must appear as a real hostname, not merely as a
-    # substring of a path or query string on a different domain.
-    hostnames = _hostnames_in(text)
-    assert "dive.umbaconsulting.com" in hostnames, hostnames
-    # No other domain may carry the trusted hostname in its path or query.
-    for part in _url_paths_and_queries(text):
-        assert "dive.umbaconsulting.com" not in part, part
+    urls = _urls_in(text)
+    assert urls
+    problems = [(url, _url_problem(url)) for url in urls if _url_problem(url) is not None]
+    assert problems == [], problems
+    # The trusted domains must appear as actual parsed hostnames, not merely
+    # as substrings of paths or queries on another domain.
+    assert any(urlsplit(url).hostname == SITE_HOST for url in urls)
+    assert any(urlsplit(url).hostname == REPO_HOST for url in urls)
+    for url in urls:
+        parsed = urlsplit(url)
+        if parsed.hostname == SITE_HOST:
+            assert parsed.path.startswith("/"), url
     assert "not macOS only" in text
+
+
+# ------------------------------------------------------------------ docs wording regressions
+def test_docs_do_not_claim_unpublished_installers_or_exact_live_site_match():
+    home = (SITE / "index.html").read_text(encoding="utf-8")
+    how = home.split('id="how-it-works"', 1)[1].split("</section>", 1)[0]
+    assert "Download UMBA DIVE for macOS, Windows or Linux" not in how
+    assert "Build UMBA DIVE from source for macOS, Windows or Linux" in how
+    assert "Public installers are pending publication." in how
+
+    changelog = (SITE / "changelog" / "index.html").read_text(encoding="utf-8")
+    assert "Installer ships a Python signed" not in changelog
+    assert "the installer is not published yet" in changelog.lower()
+
+    windows = (SITE / f"openai-{VENDOR}-alternative-windows" / "index.html").read_text(encoding="utf-8")
+    assert "The installer ships a Python signed" not in windows
+    assert "the installer is not published yet" in windows.lower()
+
+    release_notes = (SITE / "release-notes" / "v0.3.0.md").read_text(encoding="utf-8")
+    assert "The installer ships a Python signed" not in release_notes
+    assert "the installer is not published yet" in release_notes.lower()
+
+    hostinger = (SITE / "HOSTINGER_DEPLOYMENT.md").read_text(encoding="utf-8")
+    assert "matches the merged `rebrand/umba-dive` assets exactly" not in hostinger
+    assert "may lag" in hostinger
+    assert "do not assume an exact match" in hostinger

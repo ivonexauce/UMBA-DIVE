@@ -14,7 +14,7 @@ Default branch: **main** (stale mirror — never changed, never a deployment sou
 
 ## Deployment source
 
-Deploy the **`docs/` directory** of **`rebrand/umba-dive`** as the website document root. The live host matches the merged `rebrand/umba-dive` assets exactly (prior live audit: 33×200 of 35 URLs; 4 images differ only in EXIF/dpi metadata, pixels identical). The public site serves the same `docs/` files that live in this repository branch.
+Deploy the **`docs/` directory** of **`rebrand/umba-dive`** as the website document root. The live host may lag the merged `rebrand/umba-dive` assets, so do not assume an exact match: prior live audits can describe an older deployment. The public site is intended to serve the same `docs/` files that live in this repository branch, but verify the deployed pages against the branch after each deployment.
 
 ```
 GitHub: ivonexauce/UMBA-DIVE  (branch rebrand/umba-dive)

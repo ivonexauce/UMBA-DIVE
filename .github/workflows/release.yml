@@ -1,6 +1,6 @@
 # On a v* tag: build the downloads whose build scripts are in the tree, then
-# a DRAFT release with them, SHA256SUMS, an SBOM and build provenance
-# attestations. Never publishes: a maintainer reads the draft and publishes it.
+# a DRAFT release with them, one SPDX 2.3 SBOM per platform, SHA256SUMS and
+# build provenance attestations. Never publishes: a maintainer reads the draft and publishes it.
 #   UMBA-DIVE.dmg              scripts/build_dmg.sh, checked by scripts/check_dmg.sh
 #   UMBA-DIVE-x86_64.AppImage  clients/linux/packaging/build-appimage.sh
 #   UMBA-DIVE-windows-x64.msi        clients/windows/packaging/build-msi.ps1 (bundles the
@@ -281,8 +281,14 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.12"
-      - name: SBOM (SPDX, deterministic, no GitHub API)
-        run: python3 scripts/ci/generate_sbom.py macos dist/umbadive-sbom.spdx.json
+      - name: SBOMs (SPDX 2.3, per platform, deterministic, no GitHub API)
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          python3 scripts/ci/generate_sbom.py macos dist/umbadive-sbom-macos.spdx.json --version "$version"
+          python3 scripts/ci/generate_sbom.py linux dist/umbadive-sbom-linux.spdx.json --version "$version"
+          python3 scripts/ci/generate_sbom.py windows dist/umbadive-sbom-windows.spdx.json --version "$version"
       - name: SHA256SUMS
         working-directory: dist
         run: |
@@ -314,7 +320,9 @@ jobs:
           for f in UMBA-DIVE.dmg UMBA-DIVE-linux-x86_64.AppImage UMBA-DIVE-windows-x64.msi; do
             echo "  $f: $(stat -c %s "dist/$f") bytes"
           done
-          echo "SBOM: dist/umbadive-sbom.spdx.json ($(stat -c %s dist/umbadive-sbom.spdx.json) bytes)"
+          for f in umbadive-sbom-macos.spdx.json umbadive-sbom-linux.spdx.json umbadive-sbom-windows.spdx.json; do
+            echo "SBOM: dist/$f ($(stat -c %s "dist/$f") bytes)"
+          done
           echo "Checksums: dist/SHA256SUMS"
           echo "Provenance: subject-path dist/* (attested below)"
           echo "Status: DRAFT ONLY — not published. A maintainer reviews signing and"

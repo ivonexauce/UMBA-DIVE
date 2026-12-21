@@ -16,7 +16,6 @@ import argparse
 import base64
 import hashlib
 import json
-import re
 import sys
 import threading
 import time
@@ -33,22 +32,42 @@ NAMES = {
     "linux-x86_64": "UMBA-DIVE-linux-x86_64.AppImage",
 }
 
-# Strict allowlist for URL-derived tag and file name values. Only ASCII letters,
-# digits, dots, hyphens and underscores are permitted; no path separators, no
-# dot segments, no absolute paths. This prevents path injection before any
-# filesystem path is constructed.
-_SAFE_SEGMENT = re.compile(r"^[A-Za-z0-9._-]+$")
-_DOT_SEGMENTS = {".", ".."}
 
+def fixture_files(root: Path) -> dict[tuple[str, str], Path]:
+    """Exact (tag, name) -> resolved file map built by scanning `root`.
 
-def _is_safe_tag(tag: str) -> bool:
-    """Validate a URL-derived release tag before it touches the filesystem."""
-    return bool(tag) and tag not in _DOT_SEGMENTS and _SAFE_SEGMENT.match(tag) is not None
-
-
-def _is_safe_name(name: str) -> bool:
-    """Validate a URL-derived file name before it touches the filesystem."""
-    return bool(name) and name not in _DOT_SEGMENTS and _SAFE_SEGMENT.match(name) is not None
+    URL path segments are only ever used as dictionary keys against this map;
+    no filesystem path is constructed from request data. Symlinks that resolve
+    outside `root` are ignored. The map is rebuilt for each request because
+    tests add releases (and rewrite files) after the server starts.
+    """
+    files: dict[tuple[str, str], Path] = {}
+    try:
+        base = root.resolve()
+        tag_dirs = sorted(base.iterdir())
+    except OSError:
+        return files
+    for tag_dir in tag_dirs:
+        if not tag_dir.is_dir():
+            continue
+        try:
+            resolved_dir = tag_dir.resolve()
+        except OSError:
+            continue
+        if resolved_dir == base or not resolved_dir.is_relative_to(base):
+            continue
+        try:
+            entries = sorted(tag_dir.iterdir())
+        except OSError:
+            continue
+        for entry in entries:
+            try:
+                resolved = entry.resolve()
+            except OSError:
+                continue
+            if resolved.is_file() and resolved.is_relative_to(base):
+                files[(tag_dir.name, entry.name)] = resolved
+    return files
 
 
 # ------------------------------------------------------------------ signing
@@ -166,26 +185,26 @@ class FakeGitHub:
                     return self._send(f.read_bytes() if f.exists() else b"[]", "application/json")
                 prefix = f"/{REPO}/releases/download/"
                 if path.startswith(prefix):
-                    tag, _, name = path[len(prefix) :].partition("/")
-                    # Only plain tag/file names are served: no directory
-                    # traversal, no subpaths. URL-derived tag and name are
-                    # treated as untrusted and validated against a strict
-                    # allowlist BEFORE any filesystem path is constructed,
-                    # so they can never escape the feed root (path injection).
-                    if not _is_safe_tag(tag) or not _is_safe_name(name):
+                    rest = path[len(prefix) :]
+                    tag, sep, name = rest.partition("/")
+                    if not sep or not tag or not name:
                         self._send(b"not found", "text/plain", 404)
                         return
-                    if name in outer.redirects:
+                    # Redirects are configured server-side by file name only;
+                    # require a single plain URL path segment before matching.
+                    if name in outer.redirects and "/" not in name and "\\" not in name and name not in (".", ".."):
                         self.send_response(302)
                         self.send_header("Location", outer.redirects[name])
                         self.send_header("Content-Length", "0")
                         self.end_headers()
                         return
-                    # Resolve and confirm the target stays inside the feed root
-                    # before reading it.
-                    f = (outer.root / tag / name).resolve()
-                    if f.is_file() and f.is_relative_to(outer.root.resolve()):
-                        return self._send(f.read_bytes(), "application/octet-stream")
+                    # URL-derived tag/name are looked up as exact keys in a map
+                    # built solely from filesystem scanning. Nothing in the
+                    # request is joined onto a filesystem path, so traversal
+                    # input simply finds no entry.
+                    target = fixture_files(outer.root).get((tag, name))
+                    if target is not None:
+                        return self._send(target.read_bytes(), "application/octet-stream")
                 self._send(b"not found", "text/plain", 404)
 
             def _send(self, body: bytes, ctype: str, code: int = 200):
