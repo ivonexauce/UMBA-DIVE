@@ -236,8 +236,6 @@ def _tokenize_marker(marker: str) -> list[tuple[str, str]]:
         elif kind == "in_op":
             kind = "in_op"
             value = "not in" if value.startswith("not") else "in"
-        elif kind == "bool":
-            value = value
         tokens.append((kind, value))
         pos = match.end()
         while pos < len(marker) and marker[pos].isspace():
