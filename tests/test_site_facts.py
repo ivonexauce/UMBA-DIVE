@@ -77,9 +77,7 @@ def test_llms_txt_says_umbadive_is_not_macos_only():
 
 
 def image_sources(text):
-    return set(re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', text)) | set(
-        re.findall(r"!\[[^\]]*\]\(([^)\s]+)", text)
-    )
+    return set(re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', text)) | set(re.findall(r"!\[[^\]]*\]\(([^)\s]+)", text))
 
 
 def test_site_and_readme_use_umbadive_brand_imagery():
