@@ -15,6 +15,10 @@
 
 <p align="center"><a href="https://dive.umbaconsulting.com">Official website</a> · <a href="https://dive.umbaconsulting.com/download/">Download</a> · <a href="https://dive.umbaconsulting.com/docs/">Documentation</a></p>
 
+<p align="center">
+  <img src="assets/umbadive-demo.gif" alt="UMBA DIVE in motion: you say what you want, and the companion flies to the right spot on screen and does it." width="420">
+</p>
+
 UMBA DIVE is a voice and screen agent for Mac, Windows and Linux (Windows and Linux in preview) that works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine. It streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.
 
 ## Install
@@ -104,11 +108,7 @@ flowchart LR
 ## Features
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/umbadive-readme-hero-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/umbadive-readme-hero-light.png">
-    <img src="assets/umbadive-readme-hero-light.png" alt="Talk, it clicks. A spoken request, &quot;Find Jev in Directory&quot;, and the UMBA DIVE companion moving to the search field of a contacts app on a Mac.">
-  </picture>
+  <img src="assets/umbadive-hero.png" alt="Talk, it clicks. A spoken request, &quot;Find Jev in Directory&quot;, and the UMBA DIVE companion moving to the search field of a contacts app on a Mac." width="1200">
 </p>
 
 - **Native macOS app.** A menu-bar app with push to talk (hold the talk shortcut, ⌃Space by default), an on-screen companion that shows where it is about to act, and four input modes: Dry-run, Background (works inside another app while your pointer stays put), Drive, and Guide (explains, points and draws, never acts). See [The macOS app](#the-macos-app).
@@ -407,7 +407,7 @@ Measured from the end of speech to feedback, the first action and the first answ
 ## UMBA DIVE compared
 
 <p align="center">
-  <img src="assets/umbadive-feature-compare.png" alt="UMBA DIVE compared with the two products in the table below on open source, models, platforms and price. UMBA DIVE: MIT, any model, macOS, free apart from your model usage.">
+  <img src="assets/umbadive-feature-compare.png" alt="UMBA DIVE compared with the two products in the table below on open source, models, platforms and price. UMBA DIVE: MIT, any model, macOS, Windows and Linux (Windows and Linux in preview), free apart from your model usage.">
 </p>
 
 | | UMBA DIVE | OpenAI Skydive | HeyClicky |
