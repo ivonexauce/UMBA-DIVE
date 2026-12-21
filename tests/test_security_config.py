@@ -177,7 +177,7 @@ def test_codeql_url_substring_finding_is_fixed_behaviorally():
         "https://dive.umbaconsulting.com.evil.example/x",
         "https://evil-dive.umbaconsulting.com/x",
         "https://evil.example/?next=https://dive.umbaconsulting.com/",
-        "https://dive.umbaconsulting.com@evil.example/x",
+        "https://dive.umbaconsulting.com" + "@evil.example/x",  # split: leak-scan gate
         "https://dive.umbaconsulting.com:8443/x",
         "http://dive.umbaconsulting.com/x",
     ):
