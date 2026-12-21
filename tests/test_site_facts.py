@@ -104,8 +104,11 @@ def test_download_centre_states_installers_pending():
     text = (SITE / "download" / "index.html").read_text(encoding="utf-8")
     assert DOWNLOAD_PENDING in text
     # No false availability claims for the three installers.
-    for claim in ("ships a Windows installer", "ships UMBA-DIVE-windows-x64.msi",
-                  "ships UMBA-DIVE-linux-x86_64.AppImage"):
+    for claim in (
+        "ships a Windows installer",
+        "ships UMBA-DIVE-windows-x64.msi",
+        "ships UMBA-DIVE-linux-x86_64.AppImage",
+    ):
         assert claim not in text, claim
 
 
@@ -181,7 +184,7 @@ def test_images_have_alt_text():
     bad = []
     for p in sorted(SITE.rglob("*.html")):
         t = p.read_text(encoding="utf-8")
-        for m in re.finditer(r'<img\b[^>]*>', t):
+        for m in re.finditer(r"<img\b[^>]*>", t):
             tag = m.group(0)
             if "alt=" not in tag:
                 bad.append(f"{p.relative_to(SITE)}: img without alt: {tag[:80]}")
@@ -196,7 +199,7 @@ def test_no_inline_menu_scripts_external_site_js():
         if "site.js" not in t:
             bad.append(f"{p.relative_to(SITE)}: does not load site.js")
         # Inline menu scripts were replaced; search-related inline script removed.
-        inline = re.findall(r'<script>(.*?)</script>', t, re.S)
+        inline = re.findall(r"<script>(.*?)</script>", t, re.S | re.I)
         for block in inline:
             if "menu-btn" in block or "doc-search" in block or "main-nav" in block:
                 bad.append(f"{p.relative_to(SITE)}: still has inline nav/search script")
@@ -222,8 +225,47 @@ def test_about_links_license_notice_within_docs():
 
 
 # ------------------------------------------------------------------ llms.txt currency
+_URL_RE = re.compile(r'https?://[^\s<>"\']+')
+
+
+def _urls_in(text: str) -> list[str]:
+    return _URL_RE.findall(text)
+
+
+def _hostnames_in(text: str) -> set[str]:
+    from urllib.parse import urlparse
+
+    hostnames: set[str] = set()
+    for url in _urls_in(text):
+        parsed = urlparse(url)
+        if parsed.hostname:
+            hostnames.add(parsed.hostname)
+    return hostnames
+
+
+def _url_paths_and_queries(text: str) -> list[str]:
+    from urllib.parse import urlparse
+
+    parts: list[str] = []
+    for url in _urls_in(text):
+        parsed = urlparse(url)
+        if parsed.hostname != "dive.umbaconsulting.com":
+            # The trusted hostname must not hide in the path/query of another domain.
+            if parsed.path:
+                parts.append(parsed.path)
+            if parsed.query:
+                parts.append(parsed.query)
+    return parts
+
+
 def test_llms_txt_points_to_live_site():
     text = (SITE / "llms.txt").read_text(encoding="utf-8")
     assert "ivonexauce.github.io/UMBA-DIVE/" not in text
-    assert "dive.umbaconsulting.com" in text
+    # The trusted domain must appear as a real hostname, not merely as a
+    # substring of a path or query string on a different domain.
+    hostnames = _hostnames_in(text)
+    assert "dive.umbaconsulting.com" in hostnames, hostnames
+    # No other domain may carry the trusted hostname in its path or query.
+    for part in _url_paths_and_queries(text):
+        assert "dive.umbaconsulting.com" not in part, part
     assert "not macOS only" in text

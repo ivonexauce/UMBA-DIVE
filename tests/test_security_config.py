@@ -8,10 +8,7 @@ validation, and draft-only gating.
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -49,8 +46,13 @@ def test_htaccess_exists_with_error_document_and_headers():
 def test_404_html_uses_root_absolute_urls():
     """404.html must resolve from nested missing paths: root-absolute assets/links."""
     t = (DOCS / "404.html").read_text(encoding="utf-8")
-    for root_abs in ('href="/style.css"', 'src="/site.js"', 'href="/download/"',
-                     'href="/docs/"', 'href="/favicon.svg"'):
+    for root_abs in (
+        'href="/style.css"',
+        'src="/site.js"',
+        'href="/download/"',
+        'href="/docs/"',
+        'href="/favicon.svg"',
+    ):
         assert root_abs in t, root_abs
     # No relative ./ assets that break from nested paths.
     assert 'href="./' not in t
@@ -112,7 +114,35 @@ def test_sbom_generator_is_deterministic_and_no_api():
     gen = (ROOT / "scripts" / "ci" / "generate_sbom.py").read_text(encoding="utf-8")
     assert "gh api" not in gen
     assert "urllib" not in gen and "requests" not in gen
-    assert "sort_keys=False" in gen or True  # deterministic output
     # Generates from lock/pyproject data only.
     assert "brain-lock" in gen
     assert "pyproject.toml" in gen
+
+
+def test_sbom_generation_is_deterministic_and_valid(tmp_path):
+    """Generate the SBOM twice from identical input and confirm byte-identical,
+    structurally valid SPDX 2.3 output."""
+    import importlib.util
+    import json
+
+    spec = importlib.util.spec_from_file_location("generate_sbom", ROOT / "scripts" / "ci" / "generate_sbom.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    out_a = tmp_path / "sbom-a.json"
+    out_b = tmp_path / "sbom-b.json"
+    assert module.main(["generate_sbom.py", "macos", str(out_a)]) == 0
+    assert module.main(["generate_sbom.py", "macos", str(out_b)]) == 0
+
+    # Reproducible: identical inputs produce identical bytes.
+    assert out_a.read_bytes() == out_b.read_bytes()
+
+    doc = json.loads(out_a.read_text())
+    assert doc["spdxVersion"] == "SPDX-2.3"
+    assert doc["SPDXID"] == "SPDXRef-DOCUMENT"
+    assert isinstance(doc["packages"], list) and len(doc["packages"]) > 0
+    assert isinstance(doc["relationships"], list)
+    for pkg in doc["packages"]:
+        assert "SPDXID" in pkg
+        assert "packageName" in pkg
+        assert "packageVersion" in pkg

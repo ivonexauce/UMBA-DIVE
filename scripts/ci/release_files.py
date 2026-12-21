@@ -87,9 +87,7 @@ def problems(dist: Path) -> list[str]:
             size = (dist / name).stat().st_size
             floor = MIN_SIZE[name]
             if size < floor:
-                out.append(
-                    f"installer {name} is {size} bytes, below the {floor}-byte minimum"
-                )
+                out.append(f"installer {name} is {size} bytes, below the {floor}-byte minimum")
 
     if "SHA256SUMS" not in names:
         return out + ["SHA256SUMS is missing"]

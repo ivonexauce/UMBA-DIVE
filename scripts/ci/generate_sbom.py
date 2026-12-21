@@ -68,7 +68,11 @@ def read_pyproject_optional() -> dict[str, str]:
         line = raw.strip()
         if line.startswith("["):
             # Enter a target section only for project.dependencies / optional-dependencies.
-            in_target = line == "[project]" or line == "[project.optional-dependencies]" or line.startswith("[project.optional-dependencies.")
+            in_target = (
+                line == "[project]"
+                or line == "[project.optional-dependencies]"
+                or line.startswith("[project.optional-dependencies.")
+            )
             continue
         if not in_target:
             continue

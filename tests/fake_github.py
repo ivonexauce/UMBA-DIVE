@@ -16,6 +16,7 @@ import argparse
 import base64
 import hashlib
 import json
+import re
 import sys
 import threading
 import time
@@ -31,6 +32,23 @@ NAMES = {
     "windows-x64": "UMBA-DIVE-windows-x64.msi",
     "linux-x86_64": "UMBA-DIVE-linux-x86_64.AppImage",
 }
+
+# Strict allowlist for URL-derived tag and file name values. Only ASCII letters,
+# digits, dots, hyphens and underscores are permitted; no path separators, no
+# dot segments, no absolute paths. This prevents path injection before any
+# filesystem path is constructed.
+_SAFE_SEGMENT = re.compile(r"^[A-Za-z0-9._-]+$")
+_DOT_SEGMENTS = {".", ".."}
+
+
+def _is_safe_tag(tag: str) -> bool:
+    """Validate a URL-derived release tag before it touches the filesystem."""
+    return bool(tag) and tag not in _DOT_SEGMENTS and _SAFE_SEGMENT.match(tag) is not None
+
+
+def _is_safe_name(name: str) -> bool:
+    """Validate a URL-derived file name before it touches the filesystem."""
+    return bool(name) and name not in _DOT_SEGMENTS and _SAFE_SEGMENT.match(name) is not None
 
 
 # ------------------------------------------------------------------ signing
@@ -150,22 +168,11 @@ class FakeGitHub:
                 if path.startswith(prefix):
                     tag, _, name = path[len(prefix) :].partition("/")
                     # Only plain tag/file names are served: no directory
-                    # traversal, no subpaths. This keeps the user-controlled
-                    # tag and name from escaping the feed root (path injection).
-                    if (
-                        not tag
-                        or not name
-                        or "/" in tag
-                        or "/" in name
-                        or "\\" in tag
-                        or "\\" in name
-                        or tag == ".."
-                        or name == ".."
-                        or tag.startswith("..")
-                        or name.startswith("..")
-                        or tag.endswith("..")
-                        or name.endswith("..")
-                    ):
+                    # traversal, no subpaths. URL-derived tag and name are
+                    # treated as untrusted and validated against a strict
+                    # allowlist BEFORE any filesystem path is constructed,
+                    # so they can never escape the feed root (path injection).
+                    if not _is_safe_tag(tag) or not _is_safe_name(name):
                         self._send(b"not found", "text/plain", 404)
                         return
                     if name in outer.redirects:
@@ -177,7 +184,7 @@ class FakeGitHub:
                     # Resolve and confirm the target stays inside the feed root
                     # before reading it.
                     f = (outer.root / tag / name).resolve()
-                    if "/" not in name and f.is_file() and f.is_relative_to(outer.root.resolve()):
+                    if f.is_file() and f.is_relative_to(outer.root.resolve()):
                         return self._send(f.read_bytes(), "application/octet-stream")
                 self._send(b"not found", "text/plain", 404)
 
