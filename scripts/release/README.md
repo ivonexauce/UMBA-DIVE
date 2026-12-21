@@ -21,7 +21,8 @@ notarize without credentials, force-push, or delete refs.
 - `FREEFALL_SIGN_ID` and a complete `FREEFALL_NOTARY_PROFILE` or API-key setup
   make `package.sh` produce a Developer ID signed, notarized build. Without
   them it produces the honest ad-hoc build documented in
-  `../RELEASE.md`.
+  `../../RELEASE.md` (the runbook at the repository root, which `verify.sh`
+  copies into `dist/`).
 
 ## What `verify.sh` proves
 
