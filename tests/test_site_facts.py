@@ -74,3 +74,21 @@ def test_llms_txt_says_umbadive_is_not_macos_only():
     text = (SITE / "llms.txt").read_text(encoding="utf-8")
     assert "Mac, Windows and Linux" in text.split("\n\n", 2)[1]
     assert "not macOS only" in text
+
+
+def test_site_and_readme_use_umbadive_brand_imagery():
+    home = (SITE / "index.html").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "assets/umbadive-hero.png" in home
+    assert "assets/umbadive-demo.gif" in home
+    assert "assets/umbadive-hero.png" in readme
+    assert "assets/umbadive-demo.gif" in readme
+    assert (SITE / "assets" / "umbadive-hero.png").is_file()
+    assert (SITE / "assets" / "umbadive-demo.gif").is_file()
+    assert (ROOT / "assets" / "umbadive-hero.png").is_file()
+    assert (ROOT / "assets" / "umbadive-demo.gif").is_file()
+    for stale in ("umbadive-readme-hero-light.png", "umbadive-readme-hero-dark.png"):
+        assert stale not in home
+        assert stale not in readme
+        assert not (SITE / "assets" / stale).exists()
+        assert not (ROOT / "assets" / stale).exists()

@@ -84,7 +84,7 @@ test('download buttons point to genuine assets', async ({ page }) => {
   await page.goto(BASE + '/download/', { waitUntil: 'domcontentloaded' });
 
   // Verify download centre header
-  await expect(page.locator('h1')).toContainText('Download UMBA DIVE');
+  await expect(page.locator('h1')).toContainText('Get UMBA DIVE');
 
   // All buttons should resolve to real URLs or transparent states
   const buttons = page.locator('.btn');
