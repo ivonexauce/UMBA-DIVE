@@ -1,0 +1,4 @@
+# Content-hashed website assets must stay byte-identical on every OS so the
+# SHA-256 versions embedded in docs/*.html match what is deployed.
+docs/style.css text eol=lf
+docs/site.js text eol=lf
