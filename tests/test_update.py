@@ -418,7 +418,12 @@ def test_cli_check_and_download_json(gh, feed_dir, key, tmp_path, monkeypatch, c
     cap = capsys.readouterr()
     out = json.loads(cap.out)
     assert out["status"] == "downloaded" and Path(out["path"]).read_bytes() == DMG
-    assert json.loads(cap.err.strip().splitlines()[-1]) == {"progress": len(DMG), "total": len(DMG)}
+    # Progress lines are JSON objects on stderr; ignore informational "note:" lines.
+    progress_lines = [json.loads(line) for line in cap.err.strip().splitlines() if line.strip().startswith("{")]
+    assert progress_lines, "no progress lines were emitted"
+    final = progress_lines[-1]
+    assert final["progress"] == len(DMG)
+    assert final["total"] == len(DMG)
 
 
 def test_cli_error_is_json_with_exit_1(gh, feed_dir, key, monkeypatch, capsys):
