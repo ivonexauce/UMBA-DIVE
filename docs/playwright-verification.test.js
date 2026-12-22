@@ -115,6 +115,9 @@ test('logo variants render', async ({ page }) => {
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
   const logo = page.locator('.brand img');
   await expect(logo.first()).toBeVisible();
+  // One brand mark per header/footer block: no duplicated light/dark copies.
+  await expect(page.locator('header .brand img')).toHaveCount(1);
+  await expect(page.locator('footer .brand img')).toHaveCount(1);
 });
 
 test('no horizontal overflow on all required viewports', async ({ page }) => {
@@ -213,6 +216,9 @@ test('pages have semantic nav and accessible toggle labels', async ({ page }) =>
     const btn = page.locator('#menu-btn');
     await expect(btn).toHaveAttribute('aria-label');
     await expect(btn).toHaveAttribute('aria-expanded');
+    // One logo per header/footer block, no duplicated light/dark mark.
+    await expect(page.locator('header .brand img')).toHaveCount(1, `${pth}: single header logo`);
+    await expect(page.locator('footer .brand img')).toHaveCount(1, `${pth}: single footer logo`);
   }
 });
 
@@ -256,11 +262,18 @@ test('internal links resolve (no stale github.io URLs, no doc-root escapes)', as
   }
 });
 
-test('download centre states installers are pending (no false availability claims)', async ({ page }) => {
+test('download centre offers the macOS DMG and marks Windows/Linux installers pending', async ({ page }) => {
   await page.goto(BASE + '/download/', { waitUntil: 'domcontentloaded' });
   const body = await page.locator('body').innerText();
-  expect(body).toContain('Public installers are not available yet');
+  expect(body).toContain('available now');
+  expect(body).toContain('UMBA-DIVE.dmg');
+  expect(body).toContain('ad-hoc signed');
+  expect(body).toContain('not notarized');
+  expect(body).toContain('Windows and Linux installers are pending publication');
   expect(body).not.toContain('ships a Windows installer');
   expect(body).not.toContain('ships UMBA-DIVE-windows-x64.msi');
   expect(body).not.toContain('ships UMBA-DIVE-linux-x86_64.AppImage');
+  const dmg = page.locator('a[href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg"]');
+  await expect(dmg.first()).toBeVisible();
+  expect(await page.locator('a[href*="UMBA-DIVE-windows"], a[href*="UMBA-DIVE-linux"], a[href*="releases/latest/download"]').count()).toBe(0);
 });

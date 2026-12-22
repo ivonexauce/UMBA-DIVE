@@ -16,32 +16,35 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="theme-color" content="#040b14">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
-<button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../../" aria-label="UMBA DIVE home">
-      <img class="light" src="../../assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
-      <img class="dark" src="../../assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
+      <img src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
       <span class="brand-name">UMBA DIVE</span>
     </a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
     <nav id="main-nav" aria-label="Main">
       <a href="../../#features">Features</a>
       <a href="../../#providers">AI providers</a>
       <a href="../../download/">Downloads</a>
-      <a href="../">Documentation</a>
+      <a href="../../docs/">Documentation</a>
       <a href="../../changelog/">Changelog</a>
       <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+      <a class="btn nav-cta" href="../../download/">Download</a>
     </nav>
   </div>
 </header>
 
 <main>
 
-<section class="hero" style="padding: 56px 0 32px;">
+<section class="hero hero-subpage">
   <div class="wrap">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> DOCUMENTATION · MODELS</span>
     <h1>AI providers</h1>
     <p class="lead">Configure providers, credentials and connections for UMBA DIVE.</p>
   </div>
@@ -95,25 +98,65 @@
 </main>
 
 <footer>
-  <div class="wrap">
-    <div class="foot-col">
-      <h4>Documentation</h4>
-      <ul>
-        <li><a href="../">Documentation portal</a></li>
-        <li><a href="../user-guide/">User guide</a></li>
-        <li><a href="../troubleshooting/">Troubleshooting</a></li>
-      </ul>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../" aria-label="UMBA DIVE home">
+        <img src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <span class="brand-name">UMBA DIVE</span>
+      </a>
+      <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
+      <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
     </div>
     <div class="foot-col">
       <h4>Product</h4>
       <ul>
         <li><a href="../../#features">Features</a></li>
+        <li><a href="../../#providers">AI providers</a></li>
         <li><a href="../../download/">Download centre</a></li>
+        <li><a href="../../changelog/">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="../../docs/">Documentation portal</a></li>
+        <li><a href="../../docs/getting-started/">Getting started</a></li>
+        <li><a href="../../docs/installation/">Installation</a></li>
+        <li><a href="../../docs/user-guide/">User guide</a></li>
+        <li><a href="../../docs/troubleshooting/">Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Compare &amp; guides</h4>
+      <ul>
+        <li><a href="../../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
+        <li><a href="../../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
+        <li><a href="../../umbadive-vs-opensky/">UMBA DIVE vs Opensky</a></li>
+        <li><a href="../../what-leaves-your-computer/">What leaves your computer</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Platforms</h4>
+      <ul>
+        <li><a href="../../openai-skydive-alternative-windows/">For Windows</a></li>
+        <li><a href="../../openai-skydive-alternative-linux/">For Linux</a></li>
+        <li><a href="../../openai-skydive-alternative-france-eu/">France and the EU</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="../../about/">About UMBA Consulting Engineers</a></li>
+        <li><a href="../../security/">Security &amp; privacy</a></li>
+        <li><a href="../../support/">Support</a></li>
+        <li><a href="https://umbaconsulting.com">umbaconsulting.com</a></li>
       </ul>
     </div>
   </div>
-  <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
-  <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). Not affiliated with OpenAI.</div>
+  <div class="wrap footer-legal">
+    <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+    <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). UMBA DIVE does not claim original authorship of upstream Freefall code. Not affiliated with OpenAI.</div>
+  </div>
 </footer>
 
 <script src="../../site.js" defer></script>
