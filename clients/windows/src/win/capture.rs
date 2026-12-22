@@ -255,6 +255,19 @@ pub struct WinCapture {
     target: Option<TargetBinding>,
 }
 
+impl Drop for WinCapture {
+    /// Stop every capture session before the device that feeds it goes away.
+    /// Fields drop in declaration order, so without this `d3d` would be
+    /// released first and each `Stream` would close its session and frame
+    /// pool afterwards, against a device that no longer exists: a native
+    /// access violation (0xc0000005) after a successful frame, as the
+    /// windows-latest e2e test showed. Clearing the map here runs each
+    /// `Stream::drop` while `d3d` is still alive.
+    fn drop(&mut self) {
+        self.streams.clear();
+    }
+}
+
 impl WinCapture {
     pub fn new(target: Option<TargetBinding>) -> Result<WinCapture, String> {
         let mut session = 0u32;
