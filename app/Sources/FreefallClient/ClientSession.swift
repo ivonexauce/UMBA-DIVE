@@ -409,6 +409,11 @@ public final class ClientSession {
     }
 
     func startCapture() {
+        // A fresh capture attempt: a failure can be reported again, so a retry
+        // after a permission or target-app transition is not silently deduped
+        // against a failure from an earlier attempt. Within one attempt the
+        // same message is still reported only once (see captureStartFailed).
+        lastCaptureFailure = nil
         let c = newCapturer()
         c.onLog = { [weak self] m in DispatchQueue.main.async { self?.events.log(m) } }
         c.onHold = { [weak self] why, since in

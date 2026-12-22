@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide — UMBA DIVE documentation</title>
+<meta name="description" content="UMBA DIVE user guide: main interface, conversations, agent workflows, modes, configuration.">
+<link rel="canonical" href="https://dive.umbaconsulting.com/docs/user-guide/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UMBA DIVE">
+<meta property="og:title" content="User guide — UMBA DIVE documentation">
+<meta property="og:description" content="Main interface, conversations, agent workflows, modes and configuration.">
+<meta property="og:url" content="https://dive.umbaconsulting.com/docs/user-guide/">
+<meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="theme-color" content="#040b14">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dive.umbaconsulting.com/og.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="../../" aria-label="UMBA DIVE home">
+      <img src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
+      <span class="brand-name">UMBA DIVE</span>
+    </a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+    <nav id="main-nav" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#providers">AI providers</a>
+      <a href="../../download/">Downloads</a>
+      <a href="../../docs/" aria-current="page">Documentation</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+      <a class="btn nav-cta" href="../../download/">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero hero-subpage">
+  <div class="wrap">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> DOCUMENTATION · USER GUIDE</span>
+    <h1>User guide</h1>
+    <p class="lead">Main interface, conversations, agent workflows, input modes and configuration.</p>
+  </div>
+</section>
+
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <div>
+      <p class="side-label">Documentation</p>
+      <nav class="side-nav" aria-label="Documentation guides">
+        <a href="../">All guides</a>
+        <a href="../getting-started/">Getting started</a>
+        <a href="../installation/">Installation</a>
+        <a href="../user-guide/" aria-current="page">User guide</a>
+        <a href="../providers/">AI providers</a>
+        <a href="../troubleshooting/">Troubleshooting</a>
+        <a href="../developers/">Developer guide</a>
+      </nav>
+    </div>
+    <div>
+      <p class="side-label">On this page</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#main-interface">Main interface</a>
+        <a href="#input-modes">Input modes</a>
+        <a href="#conversations">Conversations</a>
+        <a href="#instant-commands">Instant commands</a>
+        <a href="#configuration">Configuration</a>
+      </nav>
+    </div>
+    <div class="side-cta">
+      <strong>Get UMBA DIVE v0.3.0</strong>
+      <span>macOS DMG available now. Windows and Linux installers are pending publication.</span>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Download for macOS</a>
+    </div>
+  </aside>
+  <article class="docs-article">
+  <h2 id="main-interface">Main interface</h2>
+  <p>UMBA DIVE for Mac is a menu-bar app. Hold the talk shortcut (⌃Space by default) and speak, or click the menu bar icon and type. The companion shows where UMBA DIVE is about to act.</p>
+  <figure class="doc-figure">
+    <img src="../../assets/umbadive-app-states-dark.webp" alt="UMBA DIVE companion states: Idle, Listening, Thinking, Working, Paused, Error and Done." width="2308" height="424" loading="lazy" decoding="async">
+    <figcaption>The companion always shows its state, from Idle and Listening through Working to Done or Error.</figcaption>
+  </figure>
+
+  <h2 id="input-modes">Input modes</h2>
+  <div class="table">
+  <table>
+    <thead><tr><th>Mode</th><th>What it does</th><th>Your pointer</th></tr></thead>
+    <tbody>
+      <tr><th>Dry-run</th><td>Plans the input and shows the companion at the target. Posts nothing.</td><td>Untouched</td></tr>
+      <tr><th>Background (default)</th><td>Acts in the app it is working on through Accessibility. Another app can stay in front.</td><td>Never moves</td></tr>
+      <tr><th>Drive</th><td>Uses the real mouse and keyboard, like a person. Needs "Allow Drive mode" in Settings.</td><td>Moves; you take over</td></tr>
+      <tr><th>Guide</th><td>Answers "how do I?" out loud, flies the companion to the right spot, circles or highlights. Never clicks or types.</td><td>Never moves</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Pick one in the popover. In Drive and Dry-run, moving the mouse or typing stops the agent. Esc twice stops everything in every mode.</p>
+  <figure class="doc-figure">
+    <img src="../../assets/umbadive-feature-modes.webp" alt="UMBA DIVE input modes explained: Dry-run, Background and Drive." width="1600" height="900" loading="lazy" decoding="async">
+    <figcaption>Dry-run, Background and Drive: choose the level of control you want in the popover.</figcaption>
+  </figure>
+
+  <h2 id="conversations">Conversations</h2>
+  <p>UMBA DIVE keeps a history of tasks. Each action logs observation, transport, inference, dispatch, app response and feedback time to local JSONL under <code>runs/</code>. Use <code>umbadive replay</code> to print the timing table.</p>
+
+  <h2 id="instant-commands">Instant commands</h2>
+  <p>Some requests skip the model entirely and run through the same safety gate:</p>
+  <ul>
+    <li><strong>Scroll:</strong> "scroll up", "scroll down", "scroll down a bit"</li>
+    <li><strong>Tabs:</strong> "next tab", "previous tab"</li>
+    <li><strong>Zoom:</strong> "zoom in", "zoom out"</li>
+    <li><strong>Press keys:</strong> "press cmd+t", "press return"</li>
+    <li><strong>Click:</strong> "click", "double click", "right click"</li>
+    <li><strong>Type:</strong> "type hello", "type \"see you at 5, ok\""</li>
+    <li><strong>Open:</strong> "open Safari", "open the Downloads folder", "open example.com"</li>
+    <li><strong>Repeat:</strong> "again", "a little more"</li>
+  </ul>
+
+  <h2 id="configuration">Configuration</h2>
+  <p>Configuration lives in <code>~/.config/umbadive/config.toml</code>. Keys are read from environment variables at call time. See <code>.env.example</code> in the repository.</p>
+
+  <p class="muted small">Next: <a href="../providers/">AI providers</a> &middot; <a href="../troubleshooting/">Troubleshooting</a></p>
+</article>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../" aria-label="UMBA DIVE home">
+        <img loading="lazy" decoding="async" src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <span class="brand-name">UMBA DIVE</span>
+      </a>
+      <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
+      <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
+    </div>
+    <div class="foot-col">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../#features">Features</a></li>
+        <li><a href="../../#providers">AI providers</a></li>
+        <li><a href="../../download/">Download centre</a></li>
+        <li><a href="../../changelog/">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/">Documentation portal</a></li>
+        <li><a href="../../docs/getting-started/">Getting started</a></li>
+        <li><a href="../../docs/installation/">Installation</a></li>
+        <li><a href="../../docs/user-guide/">User guide</a></li>
+        <li><a href="../../docs/troubleshooting/">Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Compare &amp; guides</h2>
+      <ul>
+        <li><a href="../../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
+        <li><a href="../../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
+        <li><a href="../../umbadive-vs-opensky/">UMBA DIVE vs Opensky</a></li>
+        <li><a href="../../what-leaves-your-computer/">What leaves your computer</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Platforms</h2>
+      <ul>
+        <li><a href="../../openai-skydive-alternative-windows/">For Windows</a></li>
+        <li><a href="../../openai-skydive-alternative-linux/">For Linux</a></li>
+        <li><a href="../../openai-skydive-alternative-france-eu/">France and the EU</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="../../about/">About UMBA Consulting Engineers</a></li>
+        <li><a href="../../security/">Security &amp; privacy</a></li>
+        <li><a href="../../support/">Support</a></li>
+        <li><a href="https://umbaconsulting.com">umbaconsulting.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+    <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). UMBA DIVE does not claim original authorship of upstream Freefall code. Not affiliated with OpenAI.</div>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

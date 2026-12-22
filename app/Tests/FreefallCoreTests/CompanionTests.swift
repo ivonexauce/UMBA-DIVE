@@ -227,4 +227,45 @@ import Testing
         #expect(MemoryStore.statedPreference(in: "Always reply in French") == "Always reply in French")
         #expect(MemoryStore.statedPreference(in: "open Safari") == nil)
     }
+
+    // MARK: Shortcut migration (Sourcery #6, #7)
+
+    /// A stale migration flag with no saved companion blob still persists the
+    /// fallback shortcut (Sourcery #6): without persisting, the migration
+    /// repeats on every launch.
+    @Test func staleFlagWithoutBlobPersistsFallbackShortcut() {
+        let d = freshDefaults()
+        d.set(true, forKey: CompanionSettings.talkMovedKey)  // stale flag, no blob
+        let (settings, moved) = CompanionSettings.load(
+            from: d, symbolicHotKeys: nil, keyboardSources: 2)
+        #expect(moved == true)
+        #expect(settings.talk == Shortcut(keyCode: 49, modifiers: [.control, .shift]))  // fallbackTalk
+        #expect(d.data(forKey: CompanionSettings.defaultsKey) != nil)  // persisted
+        #expect(d.bool(forKey: CompanionSettings.talkMovedKey))
+    }
+
+    /// A corrupt companion blob does not block the migration: it is treated
+    /// as absent so the intercepted shortcut is reset.
+    @Test func corruptBlobDoesNotBlockMigration() {
+        let d = freshDefaults()
+        d.set(Data("not json at all".utf8), forKey: CompanionSettings.defaultsKey)
+        d.set(true, forKey: CompanionSettings.talkMovedKey)  // stale flag from before corruption
+        let (settings, moved) = CompanionSettings.load(
+            from: d, symbolicHotKeys: nil, keyboardSources: 2)
+        #expect(moved == true)
+        #expect(settings.talk == Shortcut(keyCode: 49, modifiers: [.control, .shift]))
+    }
+
+    /// A valid saved ⌃Space that the user re-chose is kept, not re-migrated.
+    @Test func userRechosenControlSpaceIsKept() {
+        let d = freshDefaults()
+        var s = CompanionSettings()
+        s.talk = Shortcut.defaultTalk  // user re-chose ⌃Space
+        s.save(to: d)
+        d.set(true, forKey: CompanionSettings.talkMovedKey)  // flag says it was already moved
+        let (settings, moved) = CompanionSettings.load(
+            from: d, symbolicHotKeys: nil, keyboardSources: 2)
+        #expect(moved == false)
+        #expect(settings.talk == Shortcut.defaultTalk)
+    }
 }

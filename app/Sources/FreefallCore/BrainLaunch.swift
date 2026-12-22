@@ -209,6 +209,7 @@ public enum BrainLaunch {
         (#"(\b(?:signature|accountkey|sharedaccesskey|sharedaccesssignature)"?\s*=\s*"?)[^\s"',;&}]{6,}"#,
          "$1[redacted]", true),
         (#"\bsk-[A-Za-z0-9_\-]{8,}"#, "[redacted]", false),
+        (#"\bAQ\.[A-Za-z0-9_\-]{16,}"#, "[redacted]", false),
         (#"\bgsk_[A-Za-z0-9]{16,}"#, "[redacted]", false),
         (#"\bxai-[A-Za-z0-9]{16,}"#, "[redacted]", false),
         (#"\bxox[abposr]-[A-Za-z0-9\-]{8,}"#, "[redacted]", false),

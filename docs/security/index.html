@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security &amp; privacy — UMBA DIVE</title>
+<meta name="description" content="UMBA DIVE security and privacy: permissions, data flows, credential handling, responsible disclosure.">
+<link rel="canonical" href="https://dive.umbaconsulting.com/security/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UMBA DIVE">
+<meta property="og:title" content="Security &amp; privacy — UMBA DIVE">
+<meta property="og:description" content="Permissions, data flows, credential handling and responsible disclosure for UMBA DIVE.">
+<meta property="og:url" content="https://dive.umbaconsulting.com/security/">
+<meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#040b14">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dive.umbaconsulting.com/og.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="../" aria-label="UMBA DIVE home">
+      <img src="../assets/umba-mark-light.png" alt="" width="34" height="34">
+      <span class="brand-name">UMBA DIVE</span>
+    </a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+    <nav id="main-nav" aria-label="Main">
+      <a href="../#features">Features</a>
+      <a href="../#providers">AI providers</a>
+      <a href="../download/">Downloads</a>
+      <a href="../docs/">Documentation</a>
+      <a href="../changelog/">Changelog</a>
+      <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+      <a class="btn nav-cta" href="../download/">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero hero-subpage">
+  <div class="wrap">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> TRUST &amp; SAFETY</span>
+    <h1>Security &amp; privacy</h1>
+    <p class="lead">Permissions, data flows, credential handling and responsible disclosure.</p>
+  </div>
+</section>
+
+<div class="wrap page-layout">
+  <article class="page-main">
+    <div class="verdict">
+      <strong>You know what it sends.</strong>
+      <p>UMBA DIVE names every hosted service that gets your screen, text or audio. You accept disclosure once before any frame is sent. With a local planner, offline decision model and typed requests, nothing leaves your machine. There is no telemetry.</p>
+    </div>
+
+    <figure class="doc-figure">
+      <img src="../assets/umbadive-app-confirm-light.webp" alt="UMBA DIVE asking for confirmation before pressing Search in Directory." width="1200" height="722" loading="lazy" decoding="async">
+      <figcaption>Sensitive actions pause for confirmation before anything is sent, deleted, bought or paid for.</figcaption>
+    </figure>
+
+    <h2 id="permissions">Application permissions</h2>
+    <div class="table">
+    <table>
+      <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><th>Screen Recording</th><td>Frames for the model</td></tr>
+        <tr><th>Accessibility</th><td>Pressing buttons, focusing fields, inserting text</td></tr>
+        <tr><th>Microphone</th><td>Push to talk; open only while the talk shortcut is held</td></tr>
+        <tr><th>Input Monitoring</th><td>Only if macOS refuses the listen-only input tap without it</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2 id="data-flows">What leaves your computer</h2>
+    <div class="split-list">
+      <div class="info-panel">
+        <h3>Sent only to providers you pick</h3>
+        <ul>
+          <li><strong>Screen frames</strong> go only to the model providers you choose &mdash; never to UMBA DIVE's authors.</li>
+          <li><strong>Voice</strong> is open only while you hold the talk shortcut, or while Live is on.</li>
+          <li><strong>Accessibility text</strong> is read only from the target app; password fields are never listed.</li>
+          <li><strong>API keys</strong> stay in your login Keychain and are handed only to the local brain process &mdash; never written to files or logs.</li>
+        </ul>
+      </div>
+      <div class="info-panel">
+        <h3>What never leaves</h3>
+        <ul>
+          <li><strong>Telemetry.</strong> There is none. Timing logs are written locally under <code>runs/</code>.</li>
+          <li><strong>API keys,</strong> except to the provider they belong to.</li>
+          <li><strong>Password field values.</strong> They are never read from the accessibility tree.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 id="signing">Release signing and security limitations</h2>
+    <ul>
+      <li>The published v0.3.0 macOS DMG is <strong>ad-hoc signed with the hardened runtime and not notarized by Apple</strong>. macOS asks you to approve the first open once; follow the <a href="../download/#first-open">first-open steps</a> and do not disable Gatekeeper.</li>
+      <li>Windows and Linux installers are not published yet. When they are published, download only from the official <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">GitHub Releases</a> page and verify checksums against its <code>SHA256SUMS</code>.</li>
+      <li>Local source builds are ad-hoc or locally signed and are not notarized. Verify the DMG against the published SHA-256 before opening it: see <a href="../download/#integrity">download integrity</a>.</li>
+      <li>Live mode is a preview.</li>
+    </ul>
+
+    <h2 id="disclosure">Responsible disclosure</h2>
+    <p>Report vulnerabilities privately. Open a private security advisory on the repository. Do not open a public issue for vulnerabilities. We aim to reply within 7 days.</p>
+    <p class="muted small">Read the technical details: <a href="../what-leaves-your-computer/">What leaves your computer</a></p>
+  </article>
+
+  <aside class="page-rail" aria-label="Page summary">
+    <div class="rail-card rail-toc">
+      <h3>On this page</h3>
+      <ul class="rail-list">
+        <li><a href="#permissions">Application permissions</a></li>
+        <li><a href="#data-flows">What leaves your computer</a></li>
+        <li><a href="#signing">Release signing</a></li>
+        <li><a href="#disclosure">Responsible disclosure</a></li>
+      </ul>
+    </div>
+    <div class="rail-card">
+      <h3>At a glance</h3>
+      <ul class="rail-facts">
+        <li><span>Telemetry</span><b>None</b></li>
+        <li><span>License</span><b>MIT</b></li>
+        <li><span>Secrets</span><b>Login Keychain</b></li>
+        <li><span>Release</span><b>v0.3.0</b></li>
+      </ul>
+    </div>
+    <div class="rail-cta">
+      <h3>Download v0.3.0</h3>
+      <p>macOS DMG is available now. Verify the SHA-256 before opening.</p>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Download for macOS</a>
+      <a class="rail-link" href="../download/">Checksums &amp; first-open steps &rarr;</a>
+    </div>
+  </aside>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../" aria-label="UMBA DIVE home">
+        <img loading="lazy" decoding="async" src="../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <span class="brand-name">UMBA DIVE</span>
+      </a>
+      <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
+      <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
+    </div>
+    <div class="foot-col">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../#features">Features</a></li>
+        <li><a href="../#providers">AI providers</a></li>
+        <li><a href="../download/">Download centre</a></li>
+        <li><a href="../changelog/">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../docs/">Documentation portal</a></li>
+        <li><a href="../docs/getting-started/">Getting started</a></li>
+        <li><a href="../docs/installation/">Installation</a></li>
+        <li><a href="../docs/user-guide/">User guide</a></li>
+        <li><a href="../docs/troubleshooting/">Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Compare &amp; guides</h2>
+      <ul>
+        <li><a href="../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
+        <li><a href="../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
+        <li><a href="../umbadive-vs-opensky/">UMBA DIVE vs Opensky</a></li>
+        <li><a href="../what-leaves-your-computer/">What leaves your computer</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Platforms</h2>
+      <ul>
+        <li><a href="../openai-skydive-alternative-windows/">For Windows</a></li>
+        <li><a href="../openai-skydive-alternative-linux/">For Linux</a></li>
+        <li><a href="../openai-skydive-alternative-france-eu/">France and the EU</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="../about/">About UMBA Consulting Engineers</a></li>
+        <li><a href="../security/">Security &amp; privacy</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a href="https://umbaconsulting.com">umbaconsulting.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+    <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). UMBA DIVE does not claim original authorship of upstream Freefall code. Not affiliated with OpenAI.</div>
+  </div>
+</footer>
+
+<script src="../site.js" defer></script>
+</body>
+</html>

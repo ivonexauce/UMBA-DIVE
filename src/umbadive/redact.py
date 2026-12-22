@@ -99,8 +99,14 @@ _PATTERNS: list[tuple[re.Pattern[str], str]] = [
     ),
     # OpenAI, OpenRouter, Anthropic, DashScope style: sk-..., sk-or-v1-..., sk-ant-...
     (re.compile(r"\bsk-[A-Za-z0-9_\-]{8,}"), MARK),
+    # Google Gemini "AQ."-prefixed keys (a dotted key such as AQ.xxx.yyy keeps
+    # its period characters, so they are part of the key run).
+    (re.compile(r"\bAQ\.[A-Za-z0-9_\-.]{16,}"), MARK),
     # Slack tokens: xoxb- (bot), xoxp- (user), xoxa-, xoxo-, xoxs-, xoxr-
     (re.compile(r"\bxox[abposr]-[A-Za-z0-9\-]{8,}"), MARK),
+    # Groq and xAI keys
+    (re.compile(r"\bgsk_[A-Za-z0-9]{16,}"), MARK),
+    (re.compile(r"\bxai-[A-Za-z0-9]{16,}"), MARK),
     # Vercel AI Gateway keys
     (re.compile(r"\bvck_[A-Za-z0-9_\-]{16,}"), MARK),
     # Google API keys
@@ -171,6 +177,10 @@ def redact(text: str, extra: tuple[str, ...] | list[str] = ()) -> str:
         text = _TOKEN.sub(_scrub_url_credentials, text)
     for pattern, repl in _PATTERNS:
         text = pattern.sub(repl, text)
+    # A key-shaped prefix cut off by the scan limit must not stay visible:
+    # an AQ. prefix followed by key characters at the end of the scanned text
+    # is redacted even though the full key never fit within MAX_SCAN.
+    text = re.sub(r"AQ\.[A-Za-z0-9_\-]{1,15}$", MARK, text)
     return text
 
 

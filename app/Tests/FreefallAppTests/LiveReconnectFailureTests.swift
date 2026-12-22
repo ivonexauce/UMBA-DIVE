@@ -41,3 +41,29 @@ import Testing
     state.connect()
     #expect(state.status == .unreachable("The brain could not start.") && !state.live)
 }
+
+/// Live reports "no Gemini API key": the failure reason persists in
+/// `liveProblem` (naming GEMINI_API_KEY and Settings > Models) while
+/// `liveDetail` is cleared by endLive, so the failed-reconnect contract holds.
+@MainActor
+@Test func liveMissingKeyPersistsTheProblemButClearsLiveDetail() async throws {
+    let state = onboardingState()
+    state.autoStartBrain = true
+    state.brainURL = "ws://127.0.0.1:8765/v1/session"
+    state.live = true
+    state.consent = Disclosure.Consent(accepted: Set(state.recipients(includeLive: true)))
+    let s = ClientSession(config: SessionConfig())
+    state.session = s
+    state.wire(s)
+
+    let keyError = "no Gemini API key (set GEMINI_API_KEY)"
+    let data = Data("{\"on\":false,\"error\":\"\(keyError)\"}".utf8)
+    let l = try JSONDecoder().decode(LiveState.self, from: data)
+    s.events.liveState(l)
+
+    #expect(!state.live)
+    #expect(state.liveDetail == nil)
+    #expect(try #require(state.liveProblem).contains("GEMINI_API_KEY"))
+    #expect(state.liveProblem?.contains("Settings > Models") == true)
+    #expect(!state.liveProblem!.contains("AQ."))  // no key value leaks
+}

@@ -1,0 +1,19 @@
+UMBA DIVE
+Copyright (c) 2026 UMBA Consulting Engineers
+
+This repository is a rebranded and independently maintained edition of the
+open-source Freefall project:
+
+    Upstream: https://github.com/walidboulanouar/freefall
+    Upstream license: MIT License
+    Original copyright: Copyright (c) 2026 Freefall contributors
+
+The original MIT license text and copyright notice are preserved verbatim in
+LICENSE. UMBA DIVE does not claim original authorship of upstream Freefall
+code; the UMBA DIVE name, visual identity and rebrand modifications are
+maintained by UMBA Consulting Engineers (https://umbaconsulting.com).
+
+Modifications include rebranding of user-facing names, packaging, assets,
+documentation and configuration paths to UMBA DIVE while preserving legacy
+technical identifiers (such as FREEFALL_* environment variables, freefall_*
+MCP tool names and the freefall/0.2 protocol string) for compatibility.

@@ -154,6 +154,45 @@ public struct CompanionNotice: Equatable, Sendable {
             full: "To use Live, start the brain with a cloud --stt, or set stt in ~/.config/umbadive/config.toml. "
                 + "If you just changed Settings > Voice, try again in a moment.")
     }
+
+    /// Live could not start or stay on. The short line fits the overlay; the
+    /// card holds the whole reason and what to do next. A missing key names
+    /// the setting to fix, without exposing the key itself.
+    public static func liveProblem(_ error: String) -> CompanionNotice {
+        let safe = redactedError(error)
+        let lower = safe.lowercased()
+        if lower.contains("no gemini api key") || (lower.contains("gemini") && lower.contains("api key")) {
+            return CompanionNotice(
+                short: "No Gemini key: Live is off",
+                full: safe.trimmingCharacters(in: .whitespacesAndNewlines)
+                    + " Add GEMINI_API_KEY in Settings > Models.")
+        }
+        return CompanionNotice(
+            short: "Live is off",
+            full: withNextStep(safe.isEmpty ? "Live is off" : safe, code: "live")
+        )
+    }
+
+    /// Scrub known key shapes from an error before it is stored or shown,
+    /// so a provider-echoed credential never leaks into `liveProblem`.
+    private static func redactedError(_ error: String) -> String {
+        var out = error
+        let patterns = [
+            #"\bsk-[A-Za-z0-9_\-]{8,}"#,
+            #"\bAQ\.[A-Za-z0-9_\-.]{16,}"#,
+            #"\bgsk_[A-Za-z0-9]{16,}"#,
+            #"\bxai-[A-Za-z0-9]{16,}"#,
+            #"\bAIza[0-9A-Za-z_\-]{30,}"#,
+            #"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}"#,
+        ]
+        for pattern in patterns {
+            if let regex = try? NSRegularExpression(pattern: pattern) {
+                let range = NSRange(out.startIndex..<out.endIndex, in: out)
+                out = regex.stringByReplacingMatches(in: out, range: range, withTemplate: "[redacted]")
+            }
+        }
+        return out
+    }
 }
 
 /// When to try the brain again after the connection drops: a few quick tries

@@ -1,0 +1,18 @@
+# Hostinger / Apache static-site configuration for https://dive.umbaconsulting.com
+# Deploy this directory (docs/) as the website document root. The live host must
+# still be verified after a reviewed deployment; see docs/HOSTINGER_DEPLOYMENT.md.
+#
+# Serve the site-wide custom 404 page for unknown paths. All URLs inside
+# 404.html are root-absolute so they resolve from nested missing paths too.
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  # HTTPS is already active on the live host (HTTP -> HTTPS redirect). HSTS is
+  # safe to send from the HTTPS virtual host; max-age is one year.
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+</IfModule>

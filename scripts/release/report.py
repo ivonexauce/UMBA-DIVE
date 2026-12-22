@@ -103,8 +103,11 @@ def parse_swift(log: Path) -> dict[str, object]:
             "passed": int(match.group(1)),
             "suites": int(match.group(2)) if match.group(2) else None,
             "failed": 0 if match.group(3) == "passed" else None,
-            "duration": (re.search(r"after ([\d.]+) seconds", text).group(1)
-                         if re.search(r"after ([\d.]+) seconds", text) else "?"),
+            "duration": (
+                re.search(r"after ([\d.]+) seconds", text).group(1)
+                if re.search(r"after ([\d.]+) seconds", text)
+                else "?"
+            ),
             "line": match.group(0),
         }
     match = re.search(r"Executed (\d+) tests?, with (\d+) failures?", text)
@@ -142,12 +145,15 @@ def parse_dmg_check(log: Path) -> dict[str, object]:
     return {
         "status": "PASS" if "PASS (" in text else ("not run" if not text else "FAIL"),
         "line": next((line.strip() for line in text.splitlines() if line.startswith("PASS (")), ""),
-        "provider": next((line.split(":", 1)[1].strip() for line in text.splitlines()
-                          if line.strip().startswith("provider:")), ""),
-        "brain": next((line.split(":", 1)[1].strip() for line in text.splitlines()
-                       if line.strip().startswith("brain:")), ""),
-        "dry_run": next((line.split(":", 1)[1].strip() for line in text.splitlines()
-                         if line.strip().startswith("dry run:")), ""),
+        "provider": next(
+            (line.split(":", 1)[1].strip() for line in text.splitlines() if line.strip().startswith("provider:")), ""
+        ),
+        "brain": next(
+            (line.split(":", 1)[1].strip() for line in text.splitlines() if line.strip().startswith("brain:")), ""
+        ),
+        "dry_run": next(
+            (line.split(":", 1)[1].strip() for line in text.splitlines() if line.strip().startswith("dry run:")), ""
+        ),
     }
 
 
@@ -215,10 +221,7 @@ def main() -> int:
     # Empty output means clean; git_value() would turn that into "unknown".
     status = text_of(run(["git", "status", "--porcelain"], cwd=root))
     dirty = "yes" if status else "no"
-    macos = (
-        f"{text_of(run(['sw_vers', '-productVersion']))} "
-        f"(build {text_of(run(['sw_vers', '-buildVersion']))})"
-    )
+    macos = f"{text_of(run(['sw_vers', '-productVersion']))} (build {text_of(run(['sw_vers', '-buildVersion']))})"
     swift_version = first_line(text_of(run(["swift", "--version"])))
     python_version = text_of(run([str(root / ".venv/bin/python"), "--version"]))
     cargo_version = first_line(text_of(run(["cargo", "--version"])))
@@ -286,8 +289,7 @@ No test here proves behavior on every Mac, provider, or third-party app. See
         signing_note = "This build is Developer ID signed and notarized."
     else:
         signing_note = (
-            "This build is Developer ID signed but **not notarized**. See\n"
-            "`RELEASE.md` for the notarization steps."
+            "This build is Developer ID signed but **not notarized**. See\n`RELEASE.md` for the notarization steps."
         )
     release_report = f"""# UMBA DIVE release report
 

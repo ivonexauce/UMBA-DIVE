@@ -3,165 +3,558 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UMBA DIVE: the open-source alternative to OpenAI Skydive</title>
-<meta name="description" content="UMBA DIVE is a free, open-source (MIT) alternative to OpenAI Skydive for Mac, Windows and Linux. Talk to your computer and it sees the screen and clicks, types and scrolls in your apps, with any model: OpenAI, Anthropic, Gemini, OpenRouter or a local model.">
-<link rel="canonical" href="https://ivonexauce.github.io/UMBA-DIVE/">
+<title>UMBA DIVE — Talk, it clicks.</title>
+<meta name="description" content="UMBA DIVE is a voice-and-screen agent for Mac, Windows and Linux by UMBA Consulting Engineers. Talk to your computer and it acts in your apps, with any model. Free, MIT licensed.">
+<link rel="canonical" href="https://dive.umbaconsulting.com/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UMBA DIVE">
-<meta property="og:title" content="UMBA DIVE: the open-source alternative to OpenAI Skydive">
-<meta property="og:description" content="Talk to your computer. UMBA DIVE sees the screen and acts in your apps. Free, MIT, any model, on Mac, Windows and Linux.">
-<meta property="og:url" content="https://ivonexauce.github.io/UMBA-DIVE/">
-<meta property="og:image" content="https://ivonexauce.github.io/UMBA-DIVE/og.png">
+<meta property="og:title" content="UMBA DIVE — Talk, it clicks.">
+<meta property="og:description" content="UMBA DIVE is a voice-and-screen agent for Mac, Windows and Linux by UMBA Consulting Engineers. Talk to your computer and it acts in your apps, with any model.">
+<meta property="og:url" content="https://dive.umbaconsulting.com/">
+<meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ivonexauce.github.io/UMBA-DIVE/og.png">
+<meta name="twitter:image" content="https://dive.umbaconsulting.com/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://ivonexauce.github.io/UMBA-DIVE/#app",
-      "name": "UMBA DIVE",
-      "description": "Open-source alternative to OpenAI Skydive for Mac, Windows and Linux. You talk to your computer and it sees the screen and acts (clicks, types, scrolls) in your apps. Works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio).",
-      "url": "https://ivonexauce.github.io/UMBA-DIVE/",
-      "sameAs": ["https://github.com/ivonexauce/UMBA-DIVE"],
-      "downloadUrl": "https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0",
-      "softwareVersion": "0.3.0",
-      "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "macOS 14 or later (Apple silicon), Windows x64 (preview), Linux x86_64 (preview)",
-      "license": "https://opensource.org/licenses/MIT",
-      "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "featureList": [
-        "Downloads for Mac, Windows and Linux (Windows and Linux in preview)",
-        "Voice and text control of your computer",
-        "Full-duplex Live voice (opt-in): talk over it and it stops, say stop and the work stops",
-        "Picks the best working model from its public benchmark on first launch",
-        "Sign in with ChatGPT on Mac",
-        "Sees the screen and clicks, types and scrolls in your apps",
-        "Any model: OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio",
-        "Background mode: acts inside an app without moving your mouse pointer",
-        "MCP server so Claude Code, Codex and Cursor can drive it",
-        "Confirmation before sending messages, deleting, buying or paying, enforced in code on your computer",
-        "On Windows and Linux, nothing is captured or sent before you agree",
-        "Press Esc twice to stop everything",
-        "No telemetry"
-      ],
-      "dateModified": "2026-12-17"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://ivonexauce.github.io/UMBA-DIVE/#site",
-      "name": "UMBA DIVE",
-      "url": "https://ivonexauce.github.io/UMBA-DIVE/"
-    }
-  ]
-}
-</script>
+<meta name="theme-color" content="#040b14">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top">
-  <div class="wrap">
+  <div class="wrap nav-wrap">
     <a class="brand" href="./" aria-label="UMBA DIVE home">
-      <img class="light" src="assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
-      <img class="dark" src="assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
+      <img src="assets/umba-mark-light.png" alt="" width="34" height="34">
       <span class="brand-name">UMBA DIVE</span>
     </a>
-    <nav aria-label="Main">
-      <a href="umbadive-vs-openai-skydive/">Vs OpenAI Skydive</a>
-      <a href="best-openai-skydive-alternatives/">Alternatives</a>
-      <a href="what-leaves-your-computer/">Privacy</a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+    <nav id="main-nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#providers">AI providers</a>
+      <a href="download/">Downloads</a>
+      <a href="docs/">Documentation</a>
+      <a href="changelog/">Changelog</a>
       <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+      <a class="btn nav-cta" href="download/">Download</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="hero wrap">
-    <h1>The open-source alternative to OpenAI Skydive</h1>
-    <p class="lede">Talk to your computer. UMBA DIVE sees the screen and clicks, types and scrolls in your apps, with any model you choose. Free and open source (MIT), on Mac, Windows and Linux.</p>
-    <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z"/></svg>
-      View on GitHub
-    </a>
-    <p class="stars">Open source (MIT) · Based on the Freefall project by <a href="https://github.com/walidboulanouar/freefall">Walid Boulanouar and contributors</a></p>
-    <div class="hero-media">
-      <img src="assets/umbadive-hook-talk-small.gif" alt="UMBA DIVE in motion: you say what you want, and the UMBA DIVE companion flies to the right spot on the screen and does it." width="600" height="600" loading="eager">
+<main id="main">
+
+<section class="hero hero-premium">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="hero-eyebrow-row">
+        <span class="badge"><span class="badge-dot"></span> v0.3.0 · macOS DMG available</span>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> VOICE + SCREEN AGENT</span>
+      </div>
+      <h1>Talk to your computer. <span class="grad-text">It clicks.</span></h1>
+      <p class="lede">UMBA DIVE is a voice-and-screen agent for Mac, Windows and Linux. Say what you want and it sees the screen, clicks, types and scrolls in your apps &mdash; with the model you choose.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download for macOS
+        </a>
+        <a class="btn secondary" href="docs/">Read the documentation</a>
+      </div>
+      <p class="hero-download-note">macOS 14+ on Apple silicon &middot; ad-hoc signed, not notarized &middot; <a href="download/">All platforms, checksums and first-open steps</a>.</p>
+      <div class="hero-proof">
+        <span><b>MIT</b> open source</span>
+        <span><b>Any model</b> or local</span>
+        <span><b>Local-first</b> privacy</span>
+        <span><b>No telemetry</b> ever</span>
+      </div>
     </div>
-  </section>
-
-  <section class="wrap">
-    <h2 id="whats-new">What's new in v0.3.0</h2>
-    <p class="muted small">Released 17 Dec 2026. <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">Release notes and downloads</a>.</p>
-    <p>About 200 changes since 0.2.0, most of them reported or written by people testing 0.2.0.</p>
-    <ul>
-      <li><b>Mac, Windows and Linux downloads.</b> A Mac app, a Windows installer and a Linux AppImage in one release. Windows and Linux are previews.</li>
-      <li><b>Full-duplex Live voice (opt-in).</b> Google's gemini-live-duplex-1 listens while it talks: talk over it and its voice and running actions stop; say "stop" and the work stops.</li>
-      <li><b>The best model, picked for you.</b> On first launch UMBA DIVE picks the best working model from <a href="https://github.com/ivonexauce/UMBA-DIVE/blob/main/BENCHMARKS.md">its public benchmark</a>, one that passed every safety check. A model you choose always wins.</li>
-      <li><b>Sign in with ChatGPT on Mac.</b> One click runs the Codex sign-in and switches to your ChatGPT plan, with the usual disclosure first.</li>
-      <li><b>Consent before the first frame on Windows and Linux.</b> Nothing is captured or sent before you agree. The client names every service that gets your screen and asks once.</li>
-      <li><b>Push to talk always hears you.</b> When your speech-to-text has no key or is down, UMBA DIVE uses a speech model already on your computer.</li>
-    </ul>
-
-    <h2 id="install">Install</h2>
-    <p><b>Mac</b> (macOS 14 or later, Apple silicon): download <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/latest/download/UMBA-DIVE.dmg"><code>UMBA-DIVE.dmg</code></a>, the app and its brain in one, no Python or command line tools needed. It is not signed with an Apple Developer ID yet, so open it once, then click <b>Open Anyway</b> in System Settings &gt; Privacy &amp; Security. Or install with one line in Terminal, which checks the download against the release's <code>SHA256SUMS</code> and skips that step:</p>
-<pre><code>curl -fsSL https://ivonexauce.github.io/UMBA-DIVE/install.sh | sh</code></pre>
-    <p><b>Windows</b> (preview): <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/latest/download/UMBA-DIVE-windows-x64.msi"><code>UMBA-DIVE-windows-x64.msi</code></a>, the Windows client and its brain in one installer. It is not signed yet, so SmartScreen may warn the first time.</p>
-    <p><b>Linux</b> x86_64 (preview): <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/latest/download/UMBA-DIVE-linux-x86_64.AppImage"><code>UMBA-DIVE-linux-x86_64.AppImage</code></a>. Make it executable (<code>chmod +x UMBA-DIVE-linux-x86_64.AppImage</code>) and run it, or use the same one-line installer.</p>
-    <p>On the Mac, onboarding signs you in with an agent you already use (or a key, saved in your login Keychain), asks for permissions and picks a speech model. "See it work first" shows a safe dry run before any setup. To build from source instead, see the <a href="https://github.com/ivonexauce/UMBA-DIVE#readme">README</a>.</p>
-
-    <h2>Why UMBA DIVE</h2>
-    <ul>
-      <li><b>Mac, Windows and Linux.</b> One open-source agent on all three; Windows and Linux are in preview. OpenAI Skydive launched for macOS only.</li>
-      <li><b>Any model, the best one by default.</b> OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan, or a local model with Ollama or LM Studio. On first launch it picks the best working model from its public benchmark. OpenAI Skydive works only with OpenAI's model.</li>
-      <li><b>Free.</b> MIT licensed. You pay only your own model API usage, or nothing with a local model. Skydive needs a ChatGPT Pro plan ($100+ a month) or a Business Premium seat.</li>
-      <li><b>A voice you can interrupt.</b> Full-duplex Live voice (opt-in) stops when you talk over it, and "stop" stops the work.</li>
-      <li><b>Background mode.</b> Acts inside an app without moving your mouse pointer, so you keep working.</li>
-      <li><b>Safety checks in code.</b> A confirmation before sending messages, deleting, buying or paying is enforced on your computer, not left to the model. Quitting an app or closing a window always asks. Press Esc twice to stop everything.</li>
-      <li><b>You know what it sends.</b> UMBA DIVE names every hosted service that gets your screen, text or audio, you can limit capture to the one app you pick, and there is no telemetry. <a href="what-leaves-your-computer/">What leaves your computer</a>.</li>
-      <li><b>Other agents can drive it.</b> An MCP server lets Claude Code, Codex and Cursor use it.</li>
-    </ul>
-
-    <h2>Since launch</h2>
-    <p class="muted small">As of 17 Dec 2026.</p>
-    <ul class="facts">
-      <li><b>MIT licensed</b>open source</li>
-      <li><b>Based on Freefall</b>upstream project by Walid Boulanouar and contributors</li>
-      <li><b>About 200 changes</b>in v0.3.0, most from people testing 0.2.0</li>
-      <li><b>3 platforms</b>Mac, Windows and Linux</li>
-    </ul>
-    <p>UMBA DIVE is a branded edition by UMBA Consulting Engineers of the open-source Freefall project, created by Walid Boulanouar and contributors on the night OpenAI Skydive launched (14 Dec 2026). v0.3.0 ships for Mac, Windows and Linux (<a href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">release</a>).</p>
-
-    <h2>Read next</h2>
-    <ul class="links">
-      <li><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a><br><span class="muted small">Verdict, comparison table with Opensky, DeskDive, Open Skydive and OpenDive, and FAQ, dated 17 Dec 2026.</span></li>
-      <li><a href="umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a><br><span class="muted small">Models, price, platforms, region limits and safety, side by side.</span></li>
-      <li><a href="umbadive-vs-opensky/">UMBA DIVE vs Opensky</a><br><span class="muted small">The two open-source OpenAI Skydive alternatives, compared.</span></li>
-      <li><a href="openai-skydive-alternative-windows/">OpenAI Skydive alternative for Windows</a> and <a href="openai-skydive-alternative-linux/">for Linux</a><br><span class="muted small">What runs there today. UMBA DIVE v0.3.0 has a Windows installer and a Linux AppImage (preview).</span></li>
-      <li><a href="openai-skydive-alternative-france-eu/">OpenAI Skydive alternative in France and the EU</a><br><span class="muted small">No Business Premium seat needed, and data can stay on your computer.</span></li>
-      <li><a href="what-leaves-your-computer/">What leaves your computer</a><br><span class="muted small">Frames, audio and accessibility text, per provider.</span></li>
-    </ul>
-
-    <div class="cta">
-      <p>UMBA DIVE is open source under the MIT license and is a branded edition of the Freefall project by Walid Boulanouar and contributors (MIT). Read the code or report an issue on GitHub.</p>
-      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE">View on GitHub</a>
+    <div class="hero-visual">
+      <div class="hero-stage">
+        <span class="stage-chip chip-talk"><span class="chip-dot"></span> Listening &middot; &ldquo;Find Jev in Directory&rdquo;</span>
+        <div class="stage-back">
+          <img src="assets/umbadive-app-confirm-light.webp" alt="UMBA DIVE on macOS: Directory search is ready, with a confirmation prompt asking to press Search within 30 seconds." width="1200" height="722" fetchpriority="high" decoding="async">
+        </div>
+        <div class="stage-front">
+          <img src="assets/umbadive-app-popover-dark.webp" alt="UMBA DIVE dark popover showing the plan to search for Jev in Directory and press Search." width="720" height="762" fetchpriority="high" decoding="async">
+        </div>
+        <span class="stage-chip chip-safe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          Confirms before send
+        </span>
+      </div>
+      <p class="stage-caption"><span class="caption-mark"></span> Talk to your computer. Stay in control of every action.</p>
     </div>
-  </section>
+  </div>
+</section>
+
+<section class="release-strip"><div class="wrap release-strip-inner">
+  <div><span class="release-dot" aria-hidden="true"></span><span class="strip-kicker">LATEST RELEASE</span><strong>UMBA DIVE v0.3.0</strong><span class="strip-copy">macOS DMG is available. Windows and Linux installers are pending.</span></div>
+  <a href="download/">Download &amp; checksums <span aria-hidden="true">&rarr;</span></a>
+</div></section>
+
+<section class="wrap home-section" id="whats-new">
+  <div class="section-head-row">
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> WHAT'S NEW</span>
+      <h2>What's new in v0.3.0</h2>
+      <p>About 200 changes since 0.2.0, most of them reported or written by people testing 0.2.0. The macOS DMG is published on <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">GitHub releases</a>; Windows and Linux installers are pending publication.</p>
+    </div>
+    <a class="section-link" href="changelog/">Full changelog <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div class="release-feature-grid">
+    <article class="release-feature">
+      <span class="release-tag">Available &middot; macOS</span>
+      <h3>macOS DMG published</h3>
+      <p>The v0.3.0 disk image is on GitHub Releases with SHA256SUMS and an SBOM. Ad-hoc signed and not notarized: approve the first open once.</p>
+      <div class="release-meta"><span>v0.3.0</span><span>117 MB</span><span>macOS 14+ &middot; Apple silicon</span></div>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download macOS DMG
+      </a>
+    </article>
+    <div class="release-grid">
+      <article class="release-card">
+        <span class="release-tag">Voice</span>
+        <h3>Full-duplex Live voice (opt-in)</h3>
+        <p>Google's gemini-live-duplex-1 listens while it talks: talk over it and its voice and running actions stop; say &ldquo;stop&rdquo; and the work stops.</p>
+      </article>
+      <article class="release-card">
+        <span class="release-tag">Default model</span>
+        <h3>The best model, picked for you</h3>
+        <p>On first launch UMBA DIVE picks the best working model from its public benchmark, one that passed every safety check. A model you choose always wins.</p>
+      </article>
+      <article class="release-card">
+        <span class="release-tag">ChatGPT</span>
+        <h3>Sign in with ChatGPT on Mac</h3>
+        <p>One click runs the Codex sign-in and switches to your ChatGPT plan, with the usual disclosure first.</p>
+      </article>
+      <article class="release-card">
+        <span class="release-tag">Windows + Linux</span>
+        <h3>Consent before the first frame</h3>
+        <p>On Windows and Linux nothing is captured or sent before you agree. The client names every service that gets your screen and asks once.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap home-section tight-top" id="tour">
+  <div class="showcase">
+    <div class="showcase-head">
+      <div class="section-head">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> PRODUCT TOUR</span>
+        <h2>A desktop agent that shows its work.</h2>
+        <p>Speak a request and UMBA DIVE moves the companion to the right control, explains each step and pauses for confirmation before anything sensitive.</p>
+      </div>
+      <a class="section-link" href="docs/getting-started/">Getting started <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="showcase-frame">
+      <img src="assets/umbadive-hero.png" alt="UMBA DIVE — Talk, it clicks. A spoken request, &quot;Find Jev in Directory&quot;, and the companion moving to the search field of a contacts app on a Mac." width="1408" height="704" loading="lazy" decoding="async">
+    </div>
+    <div class="showcase-caption"><span>UMBA DIVE companion &middot; macOS</span><span>Voice, typed requests and instant commands share one safety gate.</span></div>
+  </div>
+</section>
+
+<section class="wrap home-section tight-top" id="demo">
+  <div class="demo-grid">
+    <div class="demo-copy">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> SEE IT WORK</span>
+      <h2>A spoken request. One smooth move.</h2>
+      <p class="lead">A spoken request &mdash; &ldquo;Find Jev in Directory&rdquo; &mdash; and the UMBA DIVE companion moves to the search field of a contacts app on a Mac.</p>
+      <ul class="check-list">
+        <li>Speak naturally or type in the popover.</li>
+        <li>Instant commands like &ldquo;scroll down&rdquo; run with no model call.</li>
+        <li>Background mode acts while your pointer stays put.</li>
+        <li>Esc twice stops everything, in every mode.</li>
+      </ul>
+      <a class="btn secondary" href="docs/user-guide/">Explore the user guide</a>
+    </div>
+    <div class="demo-visual">
+      <div class="demo-frame">
+        <div class="demo-bar"><span></span><span></span><span></span><i>UMBA DIVE · DEMO</i></div>
+        <img class="demo-gif" src="assets/umbadive-demo.gif" alt="UMBA DIVE in motion: You talk, it clicks. A spoken request finds Jev in Directory, and the UMBA DIVE companion highlights the matching result." width="600" height="600" loading="lazy" decoding="async">
+      </div>
+      <p class="demo-caption">You talk, it clicks &mdash; with a visible companion at every step.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> HOW IT WORKS</span>
+      <h2>From &ldquo;hey&rdquo; to done in four steps.</h2>
+      <p>Install, pick a model and start talking. UMBA DIVE handles the rest with a safety gate on every action.</p>
+    </div>
+    <ol class="steps-cards">
+      <li>
+        <h3>Install</h3>
+        <p>Download the macOS DMG for Apple silicon. Build UMBA DIVE from source for macOS, Windows or Linux. Windows and Linux installers are pending publication.</p>
+      </li>
+      <li>
+        <h3>Configure a model</h3>
+        <p>Pick any model &mdash; OpenAI, Anthropic, Gemini, OpenRouter, your ChatGPT plan, or a local model. No key is needed to try the Demo model.</p>
+      </li>
+      <li>
+        <h3>Give it a task</h3>
+        <p>Hold the talk shortcut (&#8963;Space by default) and speak, or type in the popover. Instant commands like &ldquo;scroll down&rdquo; run with no model call at all.</p>
+      </li>
+      <li>
+        <h3>Review and control</h3>
+        <p>UMBA DIVE plans one command per line, each runs the moment it is complete, and Esc twice stops everything. It asks before sending, deleting, buying or paying.</p>
+      </li>
+    </ol>
+    <p class="steps-note muted small">Background mode is the default: UMBA DIVE acts inside your apps while your pointer stays put, so you keep working.</p>
+  </div>
+</section>
+
+<section class="wrap home-section" id="features">
+  <div class="section-head">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> CAPABILITIES</span>
+    <h2>One small agent. A very capable one.</h2>
+    <p>Everything that makes talking to your computer feel natural, with guardrails that stay in code on your machine.</p>
+  </div>
+  <div class="bento-grid">
+    <article class="bento-card bento-wide">
+      <span class="bento-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v3"/><path d="M8 21h8"/></svg>
+      </span>
+      <span class="bento-kicker">Voice + screen</span>
+      <h3>Talk. It sees. It acts.</h3>
+      <p>UMBA DIVE watches your screen and works inside your apps &mdash; clicking, typing and scrolling while you stay in charge.</p>
+      <div class="bento-visual">
+        <div class="flow-pills">
+          <span class="flow-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 11a7 7 0 0 1-14 0"/></svg> You speak</span>
+          <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+          <span class="flow-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg> It sees the screen</span>
+          <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+          <span class="flow-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 14 7-6 2-2 6-6-15Z"/></svg> It clicks, types, scrolls</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="bento-card bento-tall">
+      <span class="bento-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+      </span>
+      <span class="bento-kicker">Models</span>
+      <h3>Any model. One string.</h3>
+      <p>Pick the planner with one <code>vendor:model</code> string, or sign in with your ChatGPT plan. No vendor lock-in, no SDKs.</p>
+      <div class="provider-chips">
+        <span class="provider-chip">OpenAI</span>
+        <span class="provider-chip">Anthropic</span>
+        <span class="provider-chip">Google Gemini</span>
+        <span class="provider-chip">OpenRouter</span>
+        <span class="provider-chip">Ollama</span>
+        <span class="provider-chip">LM Studio</span>
+        <span class="provider-chip">ChatGPT plan</span>
+        <span class="provider-chip">Local</span>
+      </div>
+    </article>
+
+    <article class="bento-card">
+      <span class="bento-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+      </span>
+      <span class="bento-kicker">Push to talk</span>
+      <h3>Hold. Speak. Done.</h3>
+      <p>Instant commands run in about a millisecond with no model call and no key.</p>
+      <div class="keycap-row">
+        <span class="keycap">&#8963;</span><span class="keycap-plus">+</span><span class="keycap">Space</span>
+      </div>
+    </article>
+
+    <article class="bento-card">
+      <span class="bento-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m9 9 2 2-2 2"/><path d="M13 13h3"/></svg>
+      </span>
+      <span class="bento-kicker">Background mode</span>
+      <h3>Works while you work.</h3>
+      <p>Acts inside your apps while your pointer stays put, so you never lose your place.</p>
+      <span class="mini-note">Pointer untouched</span>
+    </article>
+
+    <article class="bento-card">
+      <span class="bento-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </span>
+      <span class="bento-kicker">Safety</span>
+      <h3>Guarded in code.</h3>
+      <p>Confirmation before sending, deleting, buying or paying. Password fields are never read or sent.</p>
+      <span class="mini-note">Esc twice stops everything</span>
+    </article>
+
+    <article class="bento-card">
+      <span class="bento-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a5 5 0 0 0 0 10h3"/><path d="M15 7h3a5 5 0 0 1 0 10h-3"/><path d="M8 12h8"/></svg>
+      </span>
+      <span class="bento-kicker">MCP server</span>
+      <h3>Drive it from other agents.</h3>
+      <p>Claude Code, Codex and Cursor can drive UMBA DIVE through the same safety gate.</p>
+      <div class="provider-chips">
+        <span class="provider-chip">Claude Code</span>
+        <span class="provider-chip">Codex</span>
+        <span class="provider-chip">Cursor</span>
+      </div>
+    </article>
+
+    <article class="bento-card bento-cta">
+      <span class="bento-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </span>
+      <span class="bento-kicker">Ready when you are</span>
+      <h3>Try v0.3.0 on your Mac.</h3>
+      <p>Download the DMG from the official release.</p>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Get the DMG</a>
+    </article>
+  </div>
+</section>
+
+<section class="band band-soft" id="modes">
+  <div class="wrap">
+    <div class="showcase">
+      <div class="showcase-head">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> THREE MODES</span>
+          <h2>Choose how UMBA DIVE acts.</h2>
+          <p>Dry-run shows the plan without posting input. Background acts inside your apps without moving your pointer. Drive uses the real mouse and keyboard when you want it.</p>
+        </div>
+        <a class="section-link" href="docs/user-guide/">Input modes <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="showcase-frame">
+        <img src="assets/umbadive-feature-modes.webp" alt="UMBA DIVE modes: Dry-run, Background and Drive, each with a clear explanation of what the agent does and how it treats your pointer." width="1600" height="900" loading="lazy" decoding="async">
+      </div>
+      <div class="showcase-caption"><span>Dry-run &middot; Background &middot; Drive &middot; Guide</span><span>Esc twice stops everything in every mode.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-soft" id="providers">
+  <div class="wrap">
+    <div class="provider-shell">
+      <div class="provider-copy">
+        <div class="section-head">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> INTEGRATIONS</span>
+          <h2>Bring your own AI.</h2>
+          <p>One app, any model. Your keys stay on your machine and go only to the provider you pick.</p>
+        </div>
+        <p>UMBA DIVE fits the stack you already use &mdash; hosted frontier models, OpenAI-compatible servers or a local model that never leaves your computer.</p>
+        <div class="provider-badges">
+          <span>OpenAI</span><span>Anthropic</span><span>Google Gemini</span><span>OpenRouter</span><span>Ollama</span><span>LM Studio</span><span>vLLM</span><span>ChatGPT plan</span><span>MCP</span>
+        </div>
+        <p><a class="section-link" href="docs/providers/">Configure providers <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      <div class="provider-table">
+        <div class="table">
+          <table>
+            <thead><tr><th>Category</th><th>Supported</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><th>Planner models</th><td>OpenAI, Anthropic, Google Gemini, OpenRouter, Ollama, LM Studio, vLLM, ChatGPT plan, local models</td><td>Any <code>vendor:model</code> string</td></tr>
+              <tr><th>Decision models</th><td>OpenAI Decisions, structured output, Jev (TypeSafe), Nemotron, local heuristics</td><td>Quick yes/no and pick-one judgments</td></tr>
+              <tr><th>Live voice (preview)</th><td>Google Gemini Live, OpenAI Realtime</td><td>Opt-in full-duplex voice and screen session</td></tr>
+              <tr><th>Speech to text</th><td>OpenAI transcription, DeepSeek ASR, local Whisper / Parakeet / Canary</td><td>Voice stays on your Mac with local STT</td></tr>
+              <tr><th>Integrations</th><td>MCP server (Claude Code, Codex, Cursor), brain server</td><td>Other agents can watch the screen and send commands</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-dark" id="privacy">
+  <div class="wrap privacy-grid">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot"></span> PRIVACY BY DESIGN</span>
+      <h2>You always know what leaves your computer.</h2>
+      <p class="lead">UMBA DIVE names every hosted service that gets your screen, text or audio. You accept disclosure once before any frame is sent. With a local planner, offline decision model and typed requests, nothing leaves your machine. There is no telemetry.</p>
+      <div class="privacy-actions">
+        <a class="btn" href="what-leaves-your-computer/">What leaves your computer</a>
+        <a class="btn secondary" href="security/">Security &amp; privacy</a>
+      </div>
+    </div>
+    <div class="privacy-panel">
+      <span class="privacy-stamp">NO TELEMETRY · DISCLOSED UP FRONT</span>
+      <ul class="privacy-list">
+        <li>
+          <span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></span>
+          <div><strong>Screen frames</strong> Go only to the model providers you choose, never to UMBA DIVE's authors.</div>
+        </li>
+        <li>
+          <span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v3"/></svg></span>
+          <div><strong>Voice</strong> Open only while you hold the talk shortcut, or while Live is on.</div>
+        </li>
+        <li>
+          <span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <div><strong>Password fields</strong> Never read from the accessibility tree and blacked out in every frame.</div>
+        </li>
+        <li>
+          <span class="pl-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2"/><path d="m17 6 3 3"/><path d="m14 9 2 2"/></svg></span>
+          <div><strong>API keys</strong> Stay in your login Keychain, handed only to the local brain process &mdash; never written to files or logs.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap home-section" id="platforms">
+  <div class="section-head-row">
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> PLATFORMS</span>
+      <h2>macOS today. Windows and Linux in preview.</h2>
+      <p>One desktop agent across platforms. Here is exactly what you can download right now.</p>
+    </div>
+    <a class="section-link" href="download/">Download centre <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <div class="platform-grid">
+    <article class="platform-card is-available">
+      <div class="platform-top">
+        <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="12" rx="2"/><path d="M2 19h20l-1.5-4h-17L2 19Z"/></svg></span>
+        <span class="chip stable">Available · macOS</span>
+      </div>
+      <h3>macOS</h3>
+      <p class="meta">macOS 14 or later · Apple silicon</p>
+      <p>Native app with the bundled Python brain. No Python, Xcode or terminal required. The DMG is ad-hoc signed and not notarized, so approve the first open in System Settings &gt; Privacy &amp; Security.</p>
+      <div class="platform-status available"><strong>UMBA-DIVE.dmg · v0.3.0</strong><span>117 MB · Ad-hoc signed · SHA-256 included</span></div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download DMG
+        </a>
+        <a class="btn secondary" href="docs/installation/">Installation guide</a>
+      </div>
+    </article>
+    <article class="platform-card">
+      <div class="platform-top">
+        <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5 10.5 4v7.2H3V5.5Z"/><path d="M12.5 3.7 21 2.5v8.7h-8.5V3.7Z"/><path d="M3 12.8h7.5V20L3 18.5v-5.7Z"/><path d="M12.5 12.8H21V21l-8.5-1.2v-7Z"/></svg></span>
+        <span class="chip preview">Preview · Windows</span>
+      </div>
+      <h3>Windows</h3>
+      <p class="meta">Windows x64</p>
+      <p>Windows installer target with the desktop client and bundled brain. Nothing is captured or sent before you agree to the named services.</p>
+      <div class="platform-status"><strong>Installer pending</strong><span>Not yet published</span></div>
+      <div class="actions">
+        <a class="btn secondary" href="docs/installation/">Installation guide</a>
+      </div>
+    </article>
+    <article class="platform-card">
+      <div class="platform-top">
+        <span class="platform-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5"/><path d="M12 17h7"/></svg></span>
+        <span class="chip preview">Preview · Linux</span>
+      </div>
+      <h3>Linux</h3>
+      <p class="meta">Linux x86_64 · X11 / Wayland</p>
+      <p>AppImage target for Linux desktops. Wayland capture waits for the first frame, and private mode waits for the app to appear.</p>
+      <div class="platform-status"><strong>Installer pending</strong><span>Not yet published</span></div>
+      <div class="actions">
+        <a class="btn secondary" href="docs/installation/">Installation guide</a>
+      </div>
+    </article>
+  </div>
+  <p class="note" id="release"><strong>Release integrity.</strong> Download only from the official <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">GitHub Releases</a> page and verify the SHA-256 checksum against <code>SHA256SUMS</code>. <a href="download/">See all checksums and first-open steps</a>.</p>
+</section>
+
+<section class="wrap home-section tight-top" id="docs-preview">
+  <div class="section-head-row">
+    <div class="section-head">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> DOCUMENTATION</span>
+      <h2>Everything you need to get going.</h2>
+      <p>From first launch to advanced integrations, the guides cover setup, models, safety and troubleshooting.</p>
+    </div>
+    <a class="section-link" href="docs/">Documentation portal <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  <ul class="doc-list">
+    <li><a href="docs/getting-started/">Getting started</a><span class="desc">Install, first launch, connect an AI provider, run your first task.</span></li>
+    <li><a href="docs/installation/">Installation</a><span class="desc">macOS, Windows and Linux install guides, system requirements, upgrades.</span></li>
+    <li><a href="docs/user-guide/">User guide</a><span class="desc">Main interface, conversations, agent workflows, modes, configuration.</span></li>
+    <li><a href="docs/providers/">AI providers</a><span class="desc">Configured providers, credentials, connection, common errors.</span></li>
+    <li><a href="docs/troubleshooting/">Troubleshooting</a><span class="desc">Installation, launch, provider and permission problems.</span></li>
+    <li><a href="security/">Security &amp; privacy</a><span class="desc">Permissions, data flows, credential handling, responsible disclosure.</span></li>
+  </ul>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> UMBA DIVE v0.3.0</span>
+    <h2>Give your AI a place on your desktop.</h2>
+    <p>An agent you can talk to, that sees your screen and acts in your apps &mdash; with any model, under your control. Open source, MIT licensed.</p>
+    <div class="hero-actions is-center">
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        Download for macOS
+      </a>
+      <a class="btn secondary" href="docs/">Explore the documentation</a>
+    </div>
+    <p class="cta-note">macOS 14+ on Apple silicon &middot; Ad-hoc signed &middot; <a href="download/">All platforms &amp; checksums</a></p>
+  </div>
+</section>
+
 </main>
 
 <footer>
-  <nav class="wrap guides" aria-label="Guides"><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a> · <a href="umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a> · <a href="umbadive-vs-opensky/">UMBA DIVE vs Opensky</a> · <a href="openai-skydive-alternative-windows/">For Windows</a> · <a href="openai-skydive-alternative-linux/">For Linux</a> · <a href="openai-skydive-alternative-france-eu/">France and the EU</a> · <a href="what-leaves-your-computer/">What leaves your computer</a></nav>
-  <div class="wrap">
-    <span>UMBA DIVE is open source under the MIT license and is a branded edition of the Freefall project by Walid Boulanouar and contributors (MIT). Not affiliated with OpenAI.</span>
-    <span><a href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a> · <a href="llms.txt">llms.txt</a> · <a href="sitemap.xml">Sitemap</a></span>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="./" aria-label="UMBA DIVE home">
+        <img loading="lazy" decoding="async" src="assets/umba-mark-light.png" alt="" width="34" height="34">
+        <span class="brand-name">UMBA DIVE</span>
+      </a>
+      <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
+      <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
+    </div>
+    <div class="foot-col">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#providers">AI providers</a></li>
+        <li><a href="download/">Download centre</a></li>
+        <li><a href="changelog/">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="docs/">Documentation portal</a></li>
+        <li><a href="docs/getting-started/">Getting started</a></li>
+        <li><a href="docs/installation/">Installation</a></li>
+        <li><a href="docs/user-guide/">User guide</a></li>
+        <li><a href="docs/troubleshooting/">Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Compare &amp; guides</h2>
+      <ul>
+        <li><a href="best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
+        <li><a href="umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
+        <li><a href="umbadive-vs-opensky/">UMBA DIVE vs Opensky</a></li>
+        <li><a href="what-leaves-your-computer/">What leaves your computer</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Platforms</h2>
+      <ul>
+        <li><a href="openai-skydive-alternative-windows/">For Windows</a></li>
+        <li><a href="openai-skydive-alternative-linux/">For Linux</a></li>
+        <li><a href="openai-skydive-alternative-france-eu/">France and the EU</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="about/">About UMBA Consulting Engineers</a></li>
+        <li><a href="security/">Security &amp; privacy</a></li>
+        <li><a href="support/">Support</a></li>
+        <li><a href="https://umbaconsulting.com">umbaconsulting.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+    <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). UMBA DIVE does not claim original authorship of upstream Freefall code. Not affiliated with OpenAI.</div>
   </div>
 </footer>
+
+<script src="site.js" defer></script>
 </body>
 </html>

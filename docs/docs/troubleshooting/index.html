@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting — UMBA DIVE documentation</title>
+<meta name="description" content="Troubleshoot UMBA DIVE: installation errors, launch problems, AI provider errors, connection and permission problems.">
+<link rel="canonical" href="https://dive.umbaconsulting.com/docs/troubleshooting/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UMBA DIVE">
+<meta property="og:title" content="Troubleshooting — UMBA DIVE documentation">
+<meta property="og:description" content="Troubleshoot UMBA DIVE installation, launch, provider and permission problems.">
+<meta property="og:url" content="https://dive.umbaconsulting.com/docs/troubleshooting/">
+<meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="theme-color" content="#040b14">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dive.umbaconsulting.com/og.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap nav-wrap">
+    <a class="brand" href="../../" aria-label="UMBA DIVE home">
+      <img src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
+      <span class="brand-name">UMBA DIVE</span>
+    </a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+    <nav id="main-nav" aria-label="Main">
+      <a href="../../#features">Features</a>
+      <a href="../../#providers">AI providers</a>
+      <a href="../../download/">Downloads</a>
+      <a href="../../docs/" aria-current="page">Documentation</a>
+      <a href="../../changelog/">Changelog</a>
+      <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+      <a class="btn nav-cta" href="../../download/">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero hero-subpage">
+  <div class="wrap">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> DOCUMENTATION · SUPPORT</span>
+    <h1>Troubleshooting</h1>
+    <p class="lead">Common problems and how to fix them.</p>
+  </div>
+</section>
+
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <div>
+      <p class="side-label">Documentation</p>
+      <nav class="side-nav" aria-label="Documentation guides">
+        <a href="../">All guides</a>
+        <a href="../getting-started/">Getting started</a>
+        <a href="../installation/">Installation</a>
+        <a href="../user-guide/">User guide</a>
+        <a href="../providers/">AI providers</a>
+        <a href="../troubleshooting/" aria-current="page">Troubleshooting</a>
+        <a href="../developers/">Developer guide</a>
+      </nav>
+    </div>
+    <div>
+      <p class="side-label">On this page</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#first-things-to-try">First things to try</a>
+        <a href="#installation">Installation</a>
+        <a href="#launch-and-permissions">Launch and permissions</a>
+        <a href="#ai-provider-errors">AI provider errors</a>
+        <a href="#still-stuck">Still stuck?</a>
+      </nav>
+    </div>
+    <div class="side-cta">
+      <strong>Get UMBA DIVE v0.3.0</strong>
+      <span>macOS DMG available now. Windows and Linux installers are pending publication.</span>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Download for macOS</a>
+    </div>
+  </aside>
+  <article class="docs-article">
+  <h2 id="first-things-to-try">First things to try</h2>
+  <ul class="steps">
+    <li>Run <code>umbadive doctor</code> &mdash; it shows what is missing and how to fix it, in plain words.</li>
+    <li>Check <code>~/Library/Application Support/UMBA DIVE/readiness.json</code> for an empty problems list.</li>
+    <li>Grant Screen Recording, Accessibility and Microphone to UMBA DIVE (or your terminal for the CLI), then quit and reopen.</li>
+  </ul>
+
+  <h2 id="installation">Installation</h2>
+  <dl>
+    <dt><strong>macOS says it cannot check the app.</strong></dt>
+    <dd>UMBA DIVE is ad-hoc signed and not notarized. Open System Settings &gt; Privacy &amp; Security and click <b>Open Anyway</b>.</dd>
+    <dt><strong>Gatekeeper blocks the DMG.</strong></dt>
+    <dd>The v0.3.0 DMG is ad-hoc signed and not notarized. Open System Settings &gt; Privacy &amp; Security and click <b>Open Anyway</b> once. Verify the download checksum manually with <code>shasum -a 256 -c SHA256SUMS --ignore-missing</code>.</dd>
+    <dt><strong>Intel Mac.</strong></dt>
+    <dd>Intel Macs are not supported. UMBA DIVE says so plainly instead of failing.</dd>
+  </dl>
+
+  <h2 id="launch-and-permissions">Launch and permissions</h2>
+  <dl>
+    <dt><strong>The app cannot find its brain.</strong></dt>
+    <dd>Run <code>make app</code> in the UMBA DIVE folder (it records where the brain lives), then click Retry.</dd>
+    <dt><strong>Permissions quietly stop working after a rebuild.</strong></dt>
+    <dd>Each ad-hoc build has a new signature, and macOS ties permissions to it. Use <code>make app-stable</code> to sign with a stable identity so permissions survive rebuilds.</dd>
+    <dt><strong>Screen Recording says missing.</strong></dt>
+    <dd>Grant it in System Settings &gt; Privacy &amp; Security, then quit and reopen UMBA DIVE &mdash; macOS applies the permission only to a new launch.</dd>
+  </dl>
+
+  <h2 id="ai-provider-errors">AI provider errors</h2>
+  <dl>
+    <dt><strong>"No key for &lt;provider&gt;".</strong></dt>
+    <dd>Save the key in Settings &gt; Models, or set it as an environment variable. Use <code>--key-env</code> for another variable name.</dd>
+    <dt><strong>Provider error echoes a key back.</strong></dt>
+    <dd>Keys are scrubbed before being shown or logged. If you still see a key, open an issue.</dd>
+    <dt><strong>Model unreachable.</strong></dt>
+    <dd>Check your network and the provider's status. <code>umbadive doctor --ping</code> sends a short request to each supported provider.</dd>
+  </dl>
+
+  <h2 id="still-stuck">Still stuck?</h2>
+  <p>Run <code>make doctor</code> (source checkout) or <code>umbadive doctor</code> (installed app) and share the output when you open an issue.</p>
+  <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/issues">Open an issue on GitHub</a>
+</article>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../" aria-label="UMBA DIVE home">
+        <img loading="lazy" decoding="async" src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <span class="brand-name">UMBA DIVE</span>
+      </a>
+      <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
+      <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
+    </div>
+    <div class="foot-col">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../#features">Features</a></li>
+        <li><a href="../../#providers">AI providers</a></li>
+        <li><a href="../../download/">Download centre</a></li>
+        <li><a href="../../changelog/">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/">Documentation portal</a></li>
+        <li><a href="../../docs/getting-started/">Getting started</a></li>
+        <li><a href="../../docs/installation/">Installation</a></li>
+        <li><a href="../../docs/user-guide/">User guide</a></li>
+        <li><a href="../../docs/troubleshooting/">Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Compare &amp; guides</h2>
+      <ul>
+        <li><a href="../../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
+        <li><a href="../../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
+        <li><a href="../../umbadive-vs-opensky/">UMBA DIVE vs Opensky</a></li>
+        <li><a href="../../what-leaves-your-computer/">What leaves your computer</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Platforms</h2>
+      <ul>
+        <li><a href="../../openai-skydive-alternative-windows/">For Windows</a></li>
+        <li><a href="../../openai-skydive-alternative-linux/">For Linux</a></li>
+        <li><a href="../../openai-skydive-alternative-france-eu/">France and the EU</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="../../about/">About UMBA Consulting Engineers</a></li>
+        <li><a href="../../security/">Security &amp; privacy</a></li>
+        <li><a href="../../support/">Support</a></li>
+        <li><a href="https://umbaconsulting.com">umbaconsulting.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+    <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). UMBA DIVE does not claim original authorship of upstream Freefall code. Not affiliated with OpenAI.</div>
+  </div>
+</footer>
+
+<script src="../../site.js" defer></script>
+</body>
+</html>

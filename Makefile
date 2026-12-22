@@ -38,9 +38,11 @@ app-stable: app
 app-adhoc:
 	FREEFALL_SIGNING=adhoc scripts/install.sh
 
-# Removes only what app/scripts/local-identity.sh made. macOS then asks for
-# the permissions again after the next build.
+# Removes only what app/scripts/local-identity.sh made (plus the pre-rebrand
+# Freefall keychain when present). macOS then asks for the permissions again
+# after the next build.
 forget-signing:
+	-security delete-keychain "$(HOME)/Library/Keychains/umbadive-signing.keychain-db"
 	-security delete-keychain "$(HOME)/Library/Keychains/freefall-signing.keychain-db"
 	rm -f "$(HOME)/Library/Application Support/UMBA DIVE/signing-keychain.pass"
 	@echo "Removed the local signing identity. The next make app creates a new one, or use make app-adhoc."
@@ -271,12 +273,22 @@ ci-secrets: tools-gitleaks
 # Known vulnerabilities: every exact Python pin (pyproject.toml, all platforms
 # and extras), the DMG's hashed brain lock, the CI tools' lock; then RustSec
 # advisories, licenses and sources (crates.io only) with cargo-deny.
+#
+# Temporary advisory waiver, same pattern as clients/deny.toml: each entry
+# names one advisory and why; any other advisory still fails the gate.
+# CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9: Pillow ImageMath INT32_MIN / -1 crash,
+# published 2026-12-22 against every release through 13.0.0, with no fixed
+# version available yet. UMBA DIVE never imports or calls ImageMath; Pillow is
+# only used to encode/decode captured frames. Remove this ignore as soon as a
+# patched Pillow release is pinned (13.0.1 or later).
+PIP_AUDIT_IGNORES := --ignore-vuln CVE-2026-137940
+
 ci-deps: tools-python tools-cargo-deny
 	$(TPY)/python scripts/ci/gate.py pins --out .scratch/ci/pins.txt
-	$(TPY)/pip-audit --strict --progress-spinner off --no-deps --disable-pip -r .scratch/ci/pins.txt
+	$(TPY)/pip-audit --strict --progress-spinner off --no-deps --disable-pip $(PIP_AUDIT_IGNORES) -r .scratch/ci/pins.txt
 	@if [ -f scripts/brain-lock.txt ]; then \
-		$(TPY)/pip-audit --strict --progress-spinner off --require-hashes --disable-pip -r scripts/brain-lock.txt; fi
-	$(TPY)/pip-audit --strict --progress-spinner off --require-hashes --disable-pip -r scripts/ci/requirements-tools.txt
+		$(TPY)/pip-audit --strict --progress-spinner off --require-hashes --disable-pip $(PIP_AUDIT_IGNORES) -r scripts/brain-lock.txt; fi
+	$(TPY)/pip-audit --strict --progress-spinner off --require-hashes --disable-pip $(PIP_AUDIT_IGNORES) -r scripts/ci/requirements-tools.txt
 	PATH="$(TOOLCHAIN_BIN):$$PATH" $(TOOLS_BIN)/cargo-deny --manifest-path $(CLIENTS) --locked check
 
 # Workflows: actionlint, zizmor, and our policy (no pull_request_target,

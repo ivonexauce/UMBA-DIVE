@@ -120,6 +120,17 @@ final class MemoryDefaults: UserDefaults {
         }
     }
 
+    /// A stale `talkMovedOffControlSpace` flag with no saved `companion` blob
+    /// is not an explicit choice: default ⌃Space still moves to ⌃⇧Space once.
+    @Test func aStaleMovedFlagWithoutABlobStillMovesDefaultTalk() {
+        withSuite { d in
+            d.set(true, forKey: CompanionSettings.talkMovedKey)  // stale flag, no blob
+            let loaded = CompanionSettings.load(from: d, symbolicHotKeys: nil, keyboardSources: 2)
+            #expect(loaded.settings.talk == SystemShortcuts.fallbackTalk)
+            #expect(loaded.settings.talk.display == "⌃⇧Space")
+        }
+    }
+
     @Test func keyAnswersAreRememberedBrieflyAndClearedOnSave() {
         var calls = 0
         var clock = Date(timeIntervalSince1970: 1000)

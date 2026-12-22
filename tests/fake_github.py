@@ -33,6 +33,43 @@ NAMES = {
 }
 
 
+def fixture_files(root: Path) -> dict[tuple[str, str], Path]:
+    """Exact (tag, name) -> resolved file map built by scanning `root`.
+
+    URL path segments are only ever used as dictionary keys against this map;
+    no filesystem path is constructed from request data. Symlinks that resolve
+    outside `root` are ignored. The map is rebuilt for each request because
+    tests add releases (and rewrite files) after the server starts.
+    """
+    files: dict[tuple[str, str], Path] = {}
+    try:
+        base = root.resolve()
+        tag_dirs = sorted(base.iterdir())
+    except OSError:
+        return files
+    for tag_dir in tag_dirs:
+        if not tag_dir.is_dir():
+            continue
+        try:
+            resolved_dir = tag_dir.resolve()
+        except OSError:
+            continue
+        if resolved_dir == base or not resolved_dir.is_relative_to(base):
+            continue
+        try:
+            entries = sorted(tag_dir.iterdir())
+        except OSError:
+            continue
+        for entry in entries:
+            try:
+                resolved = entry.resolve()
+            except OSError:
+                continue
+            if resolved.is_file() and resolved.is_relative_to(base):
+                files[(tag_dir.name, entry.name)] = resolved
+    return files
+
+
 # ------------------------------------------------------------------ signing
 def keygen() -> tuple[bytes, bytes]:
     """(private raw 32 bytes, public raw 32 bytes)."""
@@ -148,16 +185,26 @@ class FakeGitHub:
                     return self._send(f.read_bytes() if f.exists() else b"[]", "application/json")
                 prefix = f"/{REPO}/releases/download/"
                 if path.startswith(prefix):
-                    tag, _, name = path[len(prefix) :].partition("/")
-                    if name in outer.redirects:
+                    rest = path[len(prefix) :]
+                    tag, sep, name = rest.partition("/")
+                    if not sep or not tag or not name:
+                        self._send(b"not found", "text/plain", 404)
+                        return
+                    # Redirects are configured server-side by file name only;
+                    # require a single plain URL path segment before matching.
+                    if name in outer.redirects and "/" not in name and "\\" not in name and name not in (".", ".."):
                         self.send_response(302)
                         self.send_header("Location", outer.redirects[name])
                         self.send_header("Content-Length", "0")
                         self.end_headers()
                         return
-                    f = outer.root / tag / name
-                    if "/" not in name and ".." not in tag and f.is_file():
-                        return self._send(f.read_bytes(), "application/octet-stream")
+                    # URL-derived tag/name are looked up as exact keys in a map
+                    # built solely from filesystem scanning. Nothing in the
+                    # request is joined onto a filesystem path, so traversal
+                    # input simply finds no entry.
+                    target = fixture_files(outer.root).get((tag, name))
+                    if target is not None:
+                        return self._send(target.read_bytes(), "application/octet-stream")
                 self._send(b"not found", "text/plain", 404)
 
             def _send(self, body: bytes, ctype: str, code: int = 200):

@@ -29,7 +29,11 @@ def test_the_client_crates_and_their_lock_entries_carry_it():
     cargo = tomllib.loads((ROOT / "clients" / "Cargo.toml").read_text(encoding="utf-8"))
     assert cargo["workspace"]["package"]["version"] == VERSION
     lock = tomllib.loads((ROOT / "clients" / "Cargo.lock").read_text(encoding="utf-8"))
-    ours = {p["name"]: p["version"] for p in lock["package"] if p["name"].startswith(("freefall-", "umbadive-")) and "source" not in p}
+    ours = {
+        p["name"]: p["version"]
+        for p in lock["package"]
+        if p["name"].startswith(("freefall-", "umbadive-")) and "source" not in p
+    }
     assert ours, "no workspace crates in Cargo.lock"
     assert {name: VERSION for name in ours} == ours
 

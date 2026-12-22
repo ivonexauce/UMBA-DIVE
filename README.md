@@ -3,6 +3,7 @@
 </h1>
 
 <p align="center">
+  <a href="https://dive.umbaconsulting.com"><img src="https://img.shields.io/badge/official%20website-dive.umbaconsulting.com-black?style=for-the-badge" alt="Official website"></a>
   <a href="https://github.com/ivonexauce/UMBA-DIVE/actions/workflows/ci.yml"><img src="https://github.com/ivonexauce/UMBA-DIVE/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-black?logo=apple" alt="macOS 14 or later">
@@ -10,58 +11,42 @@
   <img src="https://img.shields.io/badge/Linux-preview-555555" alt="Linux preview">
 </p>
 
-<p align="center"><b>UMBA DIVE — premium enterprise voice-and-screen agent by UMBA Consulting Engineers. Talk, it clicks.</b></p>
+<p align="center"><b>UMBA DIVE — voice-and-screen agent by UMBA Consulting Engineers. Talk, it clicks.</b></p>
+
+<p align="center"><a href="https://dive.umbaconsulting.com">Official website</a> · <a href="https://dive.umbaconsulting.com/download/">Download</a> · <a href="https://dive.umbaconsulting.com/docs/">Documentation</a></p>
 
 <p align="center">
-  <img src="assets/umbadive-hook-talk-small.gif" alt="UMBA DIVE in motion: you say what you want, and the companion flies to the right spot on screen and does it." width="420">
+  <img src="assets/umbadive-demo.gif" alt="UMBA DIVE in motion: you say what you want, and the companion flies to the right spot on screen and does it." width="420">
 </p>
 
 UMBA DIVE is a voice and screen agent for Mac, Windows and Linux (Windows and Linux in preview) that works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter or a model running on your own machine. It streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.
 
 ## Install
 
-Version 0.3.0 (17 Dec 2026) ships for Mac, Windows and Linux. Mac: macOS 14 or later on Apple silicon; Intel Macs are not supported ([see below](#intel-mac)). Windows and Linux are in preview: a Windows MSI (not signed yet) and a Linux AppImage are on the [releases page](https://github.com/ivonexauce/UMBA-DIVE/releases/latest).
+The current version is **v0.3.0** (17 Dec 2026). **The macOS DMG is available now** from the official GitHub Release:
 
-<p>
-  <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/latest/download/UMBA-DIVE.dmg"><img src="https://img.shields.io/badge/Download-UMBA%20DIVE%20for%20macOS-black?style=for-the-badge&logo=apple" alt="Download UMBA DIVE for macOS (DMG)"></a>
-</p>
+- **[Download `UMBA-DIVE.dmg` (117 MB)](https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg)** — macOS 14 or later on Apple silicon. The app and its bundled brain need no Python, Xcode or terminal.
+- [Download `SHA256SUMS`](https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/SHA256SUMS) — expected SHA-256 for the v0.3.0 DMG: `9d7f9be1eddc1036ce5d1c57ecdc28b671dc93817365822277afc6f71caa04aa`.
+- [v0.3.0 release page](https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0) — release notes, `SHA256SUMS` and the SPDX SBOM.
+- [Official download centre](https://dive.umbaconsulting.com/download/) — checksums, first-open steps and platform status.
 
-<p align="center">
-  <sub>Special thanks to</sub><br>
-  <a href="https://looot.ai/?utm_source=umbadive&utm_medium=readme&utm_campaign=sponsor&utm_content=readme-top">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/looot-banner-dark.png">
-      <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/looot-banner-light.png">
-      <img src="assets/sponsors/looot-banner-light.png" width="640" alt="looot: Give your agent a wallet. 4,500+ APIs to spend it on. Start with $2 free.">
-    </picture>
-  </a><br>
-  <a href="https://github.com/loootai/looot">Star looot on GitHub</a>
-</p>
+**First open on a Mac:** the DMG is **ad-hoc signed with the hardened runtime and not notarized by Apple**, so macOS blocks the first launch on a downloaded copy. Open **System Settings > Privacy & Security** and click **Open Anyway** (or right-click the app in Finder and choose **Open**). This is needed once per downloaded copy; do not disable Gatekeeper. The v0.3.0 release is marked as a pre-release for that reason.
 
-One line in Terminal (checks the SHA-256 before it installs anything, no sudo):
+Verify the DMG before opening it:
 
 ```bash
-curl -fsSL https://ivonexauce.github.io/UMBA-DIVE/install.sh | sh
+shasum -a 256 -c SHA256SUMS --ignore-missing
 ```
 
-Homebrew is not published yet. Use the one-line installer or the DMG above.
+The **Windows MSI** and **Linux AppImage** are preview targets and their installers are **pending publication**; the Windows installer is not published yet. Do not use direct `releases/latest/download` links or the one-line installer; download only the exact v0.3.0 assets from the release page.
 
-From source (needs the Command Line Tools, `xcode-select --install`, no Xcode, and Python 3.11+ or [uv](https://docs.astral.sh/uv/)):
+**Build from source (macOS):** needs the Command Line Tools (`xcode-select --install`, no Xcode) and Python 3.11+ or [uv](https://docs.astral.sh/uv/):
 
 ```bash
 git clone https://github.com/ivonexauce/UMBA-DIVE && cd UMBA-DIVE
-make app                      # Python brain in .venv + UMBA DIVE.app, one command
+make app
 open "app/build/UMBA DIVE.app"
 ```
-
-**First open of the DMG.** UMBA DIVE is not signed with an Apple Developer ID yet, so macOS blocks the first open:
-
-1. Drag UMBA DIVE to Applications and open it once. macOS says it cannot check it.
-2. Open System Settings > Privacy & Security and click **Open Anyway** (on macOS 14 you can instead right-click the app and choose **Open**).
-
-Once is enough. The one-line installer skips this step: it checks the download against the release's `SHA256SUMS` first and only then clears the quarantine flag on UMBA DIVE.app.
-
-The app starts its own brain. Before you pick anything, **See it work first** on the first page runs "scroll down" as a dry run: no model, no key, no permission; nothing is captured and nothing leaves your Mac. Onboarding then asks for three permissions, lets you pick a model and paste its key (saved in your login Keychain), tells you plainly what it will send and to whom (see [What leaves your computer](#what-leaves-your-computer)), then runs a **dry run**: UMBA DIVE plans steps on your real screen and shows where it would act, and clicks nothing. No key yet? Pick **Demo**, a scripted model that needs no key and no network.
 
 ### Install with an AI agent
 
@@ -70,8 +55,6 @@ You can ask an AI coding agent to install UMBA DIVE. The agent can download and 
 Steps for the agent:
 
 ```bash
-curl -fsSL https://ivonexauce.github.io/UMBA-DIVE/install.sh | sh      # checks the SHA-256, installs UMBA DIVE.app, opens it
-# or, from source:
 git clone https://github.com/ivonexauce/UMBA-DIVE && cd UMBA-DIVE && make app && open "app/build/UMBA DIVE.app"
 ```
 
@@ -91,7 +74,7 @@ make doctor                                                  # source checkout o
 
 The app writes `readiness.json` when it opens and on every request (permissions, whether the model key is saved, the talk shortcut; never a key or your text). In `make doctor`, the section **UMBA DIVE.app's own permissions** is the one that counts; the permissions at the top belong to the terminal and matter only for `umbadive run` there. If a request does nothing, the answer card names the missing permission and where to turn it on.
 
-**Linux x86_64 preview.** The one-line installer puts the AppImage in `~/.local/bin/umbadive`. Running it without arguments checks the connection and exits. For a downloaded AppImage, run `chmod +x UMBA-DIVE-x86_64.AppImage` and replace `umbadive` below with `./UMBA-DIVE-x86_64.AppImage`.
+**Windows x64 and Linux x86_64 preview.** The Windows MSI and Linux AppImage are preview targets and are pending publication; those installers are not published yet. Check the [download centre](https://dive.umbaconsulting.com/download/) for publication status. On both platforms, nothing is captured or sent before you agree to the named services. Both still need more testing on real machines, so expect rough edges and please report what you find.
 
 To try the offline demo with a simulated screen, use two terminals. Start with no other UMBA DIVE brain running.
 
@@ -136,11 +119,7 @@ flowchart LR
 ## Features
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/umbadive-readme-hero-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/umbadive-readme-hero-light.png">
-    <img src="assets/umbadive-readme-hero-light.png" alt="Talk, it clicks. A spoken request, &quot;Find Jev in Directory&quot;, and the UMBA DIVE companion moving to the search field of a contacts app on a Mac.">
-  </picture>
+  <img src="assets/umbadive-hero.png" alt="Talk, it clicks. A spoken request, &quot;Find Jev in Directory&quot;, and the UMBA DIVE companion moving to the search field of a contacts app on a Mac." width="1200">
 </p>
 
 - **Native macOS app.** A menu-bar app with push to talk (hold the talk shortcut, ⌃Space by default), an on-screen companion that shows where it is about to act, and four input modes: Dry-run, Background (works inside another app while your pointer stays put), Drive, and Guide (explains, points and draws, never acts). See [The macOS app](#the-macos-app).
@@ -439,7 +418,7 @@ Measured from the end of speech to feedback, the first action and the first answ
 ## UMBA DIVE compared
 
 <p align="center">
-  <img src="assets/umbadive-feature-compare.png" alt="UMBA DIVE compared with the two products in the table below on open source, models, platforms and price. UMBA DIVE: MIT, any model, macOS, free apart from your model usage.">
+  <img src="assets/umbadive-feature-compare.png" alt="UMBA DIVE compared with the two products in the table below on open source, models, platforms and price. UMBA DIVE: MIT, any model, macOS, Windows and Linux (Windows and Linux in preview), free apart from your model usage.">
 </p>
 
 | | UMBA DIVE | OpenAI Skydive | HeyClicky |
@@ -549,13 +528,14 @@ Replace the example URL with your gateway URL; for a gateway on another host, us
 
 **The app says it cannot find its brain.** Run `make app` in the UMBA DIVE folder (it records where the brain lives), then click Retry. `make doctor` explains anything else that is missing.
 
-**Windows or Linux?** Yes, in preview. Next to the Mac app, v0.3.0 ships a Windows installer (an MSI, not signed yet) and a Linux AppImage (X11 and Wayland), on the [releases page](https://github.com/ivonexauce/UMBA-DIVE/releases/latest). On both, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
+**Windows or Linux?** Yes, in preview. v0.3.0 targets a Windows x64 installer (an MSI, not signed yet) and a Linux x86_64 AppImage (X11 and Wayland); both installers are **pending publication** and not available for download yet. The [macOS DMG](https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg) is available now. Check the [download centre](https://dive.umbaconsulting.com/download/) for availability, or [build from source](https://dive.umbaconsulting.com/docs/installation/). On both Windows and Linux, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
 
 <a id="intel-mac"></a>**Intel Mac?** Not supported, and not tested; UMBA DIVE says so plainly instead of failing. `UMBA-DIVE.dmg` is built for Apple silicon only. A source install (`make app`) stops at the `cryptography` package: since version 49 it ships no ready-made wheel for Intel Macs, so pip builds it, which needs a Rust toolchain and OpenSSL 3 (macOS only has LibreSSL). UMBA DIVE does not pin an older `cryptography` because those versions have known security advisories. To try anyway, at your own risk: install Rust with [rustup](https://rustup.rs) and OpenSSL 3 (for example Homebrew's `openssl@3` formula), then run `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and `make app` (the [cryptography install docs](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos) have the details). Other parts may still not work on an Intel Mac.
 
 ## Roadmap
 
-- Signed and notarized app downloads, so you do not need to build the app yourself.
+- Developer ID signed and notarized macOS downloads, so macOS opens UMBA DIVE without Gatekeeper approval.
+- Windows MSI and Linux AppImage public downloads (preview installers pending publication).
 - MCP server: more tools and remote brains.
 - More providers and decision backends.
 - Published latency benchmarks across models.

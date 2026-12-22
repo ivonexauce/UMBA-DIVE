@@ -84,4 +84,33 @@ import Testing
         #expect((1...5).compactMap { p.delay(before: $0) } == [0.5, 1, 2, 4, 8])
         #expect(p.delay(before: 6) == nil && p.delay(before: 0) == nil && p.tries == 5)
     }
+
+    /// #1237: liveRefused short lines fit and name the cause.
+    @Test func liveProblemNamesTheGeminiKeyAndSettings() {
+        let n = CompanionNotice.liveProblem("no Gemini API key (set GEMINI_API_KEY)")
+        #expect(n.short == "No Gemini key: Live is off")
+        #expect(n.short.count <= CompanionNotice.limit)
+        #expect(n.full.contains("GEMINI_API_KEY") && n.full.contains("Settings > Models"))
+        #expect(!n.full.contains("sk-") && !n.full.contains("AQ."))  // no key value leaks
+
+        let other = CompanionNotice.liveProblem("The brain could not start.")
+        #expect(other.short == "Live is off")
+        #expect(other.full.contains("The brain could not start."))
+    }
+
+    /// Sourcery #1: a server-echoed credential in a live error must not leak
+    /// onto the persistent Live-off card.
+    @Test func liveProblemRedactsEchoedCredentials() {
+        let gemini = CompanionNotice.liveProblem(
+            "no Gemini API key: AQ.xxxxxxxxxxxxxxxxxxxxxxxx invalid")
+        #expect(!gemini.full.contains("AQ."))
+        #expect(gemini.full.contains("[redacted]"))
+        #expect(gemini.short == "No Gemini key: Live is off")
+
+        let other = CompanionNotice.liveProblem(
+            "ProviderError: HTTP 401 sk-or-v1-abcdef1234567890abcdef1234567890")
+        #expect(!other.full.contains("sk-or-v1-"))
+        #expect(other.full.contains("[redacted]"))
+        #expect(other.short == "Live is off")
+    }
 }

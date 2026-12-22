@@ -336,7 +336,13 @@ final class AppState: ObservableObject {
     @Published var draft = ""
     @Published var listening = false
     @Published var live = false
+    /// The last line under the Live toggle: "Starting", "… · N fps", or nil.
+    /// Cleared by endLive; the failed-reconnect test expects it nil.
     @Published var liveDetail: String?
+    /// The full reason Live is off after a failure (missing key, bad URL, the
+    /// brain not starting). Persisted until the user dismisses it; endLive
+    /// does not clear it.
+    @Published var liveProblem: String?
     /// The model that transcribes on this Mac (LocalSpeechModel id); "" = in the cloud.
     @Published var speechModel: String {
         didSet {
@@ -533,6 +539,10 @@ final class AppState: ObservableObject {
         Theme.Buddy.speed = cursorSpeed  // didSet does not run in init
         overlay.drawing.setVisibleToModel(drawingsVisible)
         if !drawingOn { overlay.drawing.store.setPaused(true) }
+        // Safe startup migration: a saved `model` that actually holds an API
+        // key (the key/model trap) is reset to the provider's default model.
+        // Only Keychain presence is checked, never the key value.
+        repairKeyShapedModel()
     }
 
     /// macOS's own shortcut table and enabled keyboards (read-only preferences).
@@ -726,6 +736,16 @@ final class AppState: ObservableObject {
         let p = BrainLaunch.provider(named: provider)
         guard let account = p.keyAccount, !KeychainStore.has(account: account) else { return nil }
         return "\(p.name) needs a key. Paste it in Settings > Models."
+    }
+
+    /// Safe startup migration: if the saved `model` field actually holds an
+    /// API key (the key/model trap), reset it to the provider's default
+    /// model. The key value is never read and never exposed. Called once at
+    /// the end of init. A key-shaped model is cleared even when no key is
+    /// saved for the provider, so it can never leak into diagnostics.
+    func repairKeyShapedModel() {
+        guard ModelKeyShape.isKeyShaped(model) else { return }
+        model = BrainLaunch.provider(named: provider).defaultModel
     }
 
     var current: TaskRecord? { tasks.first { $0.state == "active" } }
@@ -994,13 +1014,25 @@ final class AppState: ObservableObject {
             let lost = self.status == .connected || self.reconnectAttempt > 0
             self.status = .unreachable(why)
             self.failPending(why)
-            if self.live { self.endLive(notify: false) }
+            if self.live {
+                // Tell the user why Live is off; the error text is redacted
+                // so no credential echoed by the server can leak onto the card.
+                self.liveProblem = CompanionNotice.liveProblem(why).full
+                self.endLive(notify: false)
+            }
             if lost { self.recover(after: why) }
         }
         s.events.liveState = { [weak self, weak s] l in
             guard let self, let s, self.session === s else { return }
             self.liveDetail = l.error ?? l.provider.map { "\($0.split(separator: ":").last ?? "") · \(Int((l.fps ?? 1).rounded())) fps" }
-            if !l.on && self.live { self.endLive(notify: false) }
+            if !l.on && self.live {
+                // Record the failure reason before endLive clears liveDetail:
+                // endLive must not erase why Live is off.
+                if let error = l.error {
+                    self.liveProblem = CompanionNotice.liveProblem(error).full
+                }
+                self.endLive(notify: false)
+            }
         }
         s.events.say = { [weak self] text in
             self?.demoSaid = text
@@ -1325,6 +1357,7 @@ final class AppState: ObservableObject {
             return
         }
         live = true
+        liveProblem = nil
         liveDetail = "Starting"
         if let session, status == .connected { session.startLive(provider: LiveProviders.forApp(liveProvider)) } else if status != .connecting { connect() }
         overlay.model.set(state: .listening)

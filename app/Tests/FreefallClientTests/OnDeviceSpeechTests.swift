@@ -72,6 +72,13 @@ final class FakeRecognizer: OnDeviceRecognizer {
         #expect(SpeechFallback.locale(voiceLanguage: "") == Locale.current)
     }
 
+    /// The once-per-session notice points at Settings > Voice so the user can
+    /// fix their speech setting instead of being stuck.
+    @Test func theFallbackNoticeNamesSettingsVoice() {
+        #expect(SpeechFallback.notice.contains("Settings > Voice"))
+        #expect(SpeechFallback.notice.contains("on-device speech"))
+    }
+
     // MARK: - Through the session
 
     func session(_ r: FakeRecognizer?) -> (ClientSession, () -> [Envelope], () -> [ErrorEvent]) {

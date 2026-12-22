@@ -83,7 +83,7 @@ def report(status: dict | None, app: Path | None, now: float | None = None) -> t
         if app is None:
             return ["UMBA DIVE.app: not found in /Applications or ~/Applications (CLI only)."], []
         return [f"UMBA DIVE.app at {app}: no check recorded yet."], [
-            "Open UMBA DIVE once (open -a \"UMBA DIVE\") so it records its own permissions, then run umbadive doctor again. "
+            'Open UMBA DIVE once (open -a "UMBA DIVE") so it records its own permissions, then run umbadive doctor again. '
             "The permissions listed at the top belong to this terminal, not to UMBA DIVE."
         ]
     where = status.get("app_path") or (str(app) if app else "UMBA DIVE.app")
