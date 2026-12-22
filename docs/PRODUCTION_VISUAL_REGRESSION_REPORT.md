@@ -155,6 +155,7 @@ This makes HTML revalidate so pages pick up future version bumps immediately. Ex
 ### 3. Tests and deployment runbook
 
 - Added `tests/test_site_facts.py::test_static_asset_urls_are_cache_busted_to_current_content` — fails if any page's `?v=` does not match the current CSS/JS content hash.
+- Added `.gitattributes` (`docs/style.css text eol=lf`, `docs/site.js text eol=lf`) and `test_static_assets_keep_lf_line_endings` so Windows checkouts keep LF bytes and compute the same SHA-256 versions as macOS/Linux.
 - Updated `tests/test_site_facts.py::test_download_link_targets_exist` to strip cache-bust query strings before resolving local targets.
 - Updated `tests/test_security_config.py` 404 root-absolute assertions to accept `?v=` and added an assertion for the HTML `Cache-Control` header.
 - Updated `docs/HOSTINGER_DEPLOYMENT.md` with the cache-busting procedure, CDN purge steps, post-deploy verification commands and troubleshooting.
@@ -173,7 +174,7 @@ This makes HTML revalidate so pages pick up future version bumps immediately. Ex
 
 | Command | Result |
 |---|---|
-| `python3 -m pytest tests/test_site_facts.py tests/test_security_config.py -o addopts='' -q` | **30 passed in 0.76s** |
+| `python3 -m pytest tests/test_site_facts.py tests/test_security_config.py -o addopts='' -q` | **31 passed in 0.76s** |
 | `npx playwright test --config docs/playwright.config.js --reporter=line` | **24 passed (1.1m)** |
 
 ### Live fresh-browser verification (before owner deployment of the fix)
@@ -213,6 +214,7 @@ Then open a private window (or hard-refresh once with `Cmd+Shift+R`) and check t
 
 ## 7. Files changed for this fix
 
+- `.gitattributes`: pins `docs/style.css` and `docs/site.js` to LF so raw-byte hashes match on Windows, macOS and Linux.
 - `docs/*.html` (all 21 pages): versioned `style.css` and `site.js` URLs.
 - `docs/.htaccess`: HTML revalidation header.
 - `docs/HOSTINGER_DEPLOYMENT.md`: cache-busting, CDN purge and troubleshooting runbook.

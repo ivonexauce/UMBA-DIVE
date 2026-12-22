@@ -105,7 +105,7 @@ for p in Path("docs").rglob("*.html"):
 PY
 ```
 
-`tests/test_site_facts.py::test_static_asset_urls_are_cache_busted_to_current_content` fails if a page points at an outdated version, so run pytest before deploying.
+`tests/test_site_facts.py::test_static_asset_urls_are_cache_busted_to_current_content` fails if a page points at an outdated version, so run pytest before deploying. `.gitattributes` pins `docs/style.css` and `docs/site.js` to LF line endings so their raw-byte hashes are identical on Windows, macOS and Linux.
 
 ### After uploading to Hostinger
 

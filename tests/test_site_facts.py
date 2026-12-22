@@ -238,6 +238,13 @@ def test_static_asset_urls_are_cache_busted_to_current_content():
     assert bad == [], bad
 
 
+def test_static_assets_keep_lf_line_endings():
+    """Git attributes keep CSS/JS LF so raw-byte hashes match on Windows too."""
+    for name in ("style.css", "site.js"):
+        data = (SITE / name).read_bytes()
+        assert b"\r" not in data, f"{name} checked out with CRLF; check .gitattributes"
+
+
 # ------------------------------------------------------------------ LICENSE/NOTICE accessibility
 def test_license_and_notice_copied_byte_identical():
     for name in ("LICENSE", "NOTICE"):
