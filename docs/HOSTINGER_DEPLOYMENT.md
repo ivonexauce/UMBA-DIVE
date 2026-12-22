@@ -16,7 +16,7 @@ Default branch: **main** (stale mirror — never changed, never a deployment sou
 
 Deploy the **`docs/` directory** of **`rebrand/umba-dive`** as the website document root. The live host may lag the merged `rebrand/umba-dive` assets, so do not assume an exact match: prior live audits can describe an older deployment. The public site is intended to serve the same `docs/` files that live in this repository branch, but verify the deployed pages against the branch after each deployment.
 
-**2026-12-22 note:** production was uploaded from the reviewed `feat/website-engineering-redesign` branch (PR #12, commit `43c6db2`) before that PR was merged. The live HTML/CSS/JS matched that commit exactly, but it was not on the canonical branch. Merge PR #12 before the next deployment so `rebrand/umba-dive` remains the traceable production source. The cache-busting fix for the resulting stale-stylesheet incident is documented in `docs/PRODUCTION_VISUAL_REGRESSION_REPORT.md` and must be deployed before the old `style.css` cache expires.
+**2026-12-22 note:** PR #12 was squash-merged into `rebrand/umba-dive` as `f37dfc5` at `2026-12-22T13:11:42Z`, and production was uploaded at `13:18:22 GMT`; the live HTML/CSS/JS matched that tree exactly. The cache-busting fix for the resulting stale-stylesheet incident is PR #13 (`fix/stale-css-cache-busting`) and is documented in `docs/PRODUCTION_VISUAL_REGRESSION_REPORT.md`. It must be merged, deployed and the CDN purged before the old `style.css` cache expires.
 
 ```
 GitHub: ivonexauce/UMBA-DIVE  (branch rebrand/umba-dive)

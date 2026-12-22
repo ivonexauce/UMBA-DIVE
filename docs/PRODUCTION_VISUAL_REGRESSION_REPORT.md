@@ -1,10 +1,10 @@
 # Production Deployment Visual Regression Investigation — UMBA DIVE
 
-**Live website:** https://dive.umbaconsulting.com/  
-**Repository:** `ivonexauce/UMBA-DIVE`  
-**Investigation date:** 2026-12-22  
-**Branch:** `feat/website-engineering-redesign` (PR #12, open against `rebrand/umba-dive`)  
-**Status:** Root cause identified, fix implemented and verified locally; **not deployed** — owner deployment required.
+- **Live website:** https://dive.umbaconsulting.com/
+- **Repository:** `ivonexauce/UMBA-DIVE`
+- **Investigation date:** 2026-12-22
+- **Branch:** `fix/stale-css-cache-busting` (PR #13, open against `rebrand/umba-dive`)
+- **Status:** Root cause identified, fix implemented and verified locally; **not merged or deployed** — owner review, merge and deployment required.
 
 ## 1. Exact root cause
 
@@ -28,17 +28,18 @@ This is why the site looked correct in the coding browser (fresh cache) and in a
 
 | Item | Verified value |
 |---|---|
-| Current branch | `feat/website-engineering-redesign` |
+| Investigation branch | `feat/website-engineering-redesign` @ `43c6db2e985b032834981448bc238c54bb4761ad` (PR #12, merged) |
 | Tested / approved commit | `43c6db2e985b032834981448bc238c54bb4761ad` |
-| Production content | **Byte-identical to `43c6db2`** for all 21 HTML pages, `style.css` and `site.js` |
+| Production content | **Byte-identical to `43c6db2`** for all 21 HTML pages, `style.css` and `site.js`; tree-identical to `rebrand/umba-dive` @ `f37dfc5` |
 | Deployment timestamp | `Tue, 22 Dec 2026 13:18:22 GMT` (from live `Last-Modified`) |
-| Canonical branch | `rebrand/umba-dive` @ `9729b07ce8b90ae90a61f3048e6df22731ccfb81` (PR #12 **not merged**) |
+| Canonical branch | `rebrand/umba-dive` @ `f37dfc55e197983588aba3891c37db41ca840aab` — PR #12 squash-merged at `2026-12-22T13:11:42Z`, tree identical to `43c6db2` |
+| Fix branch | `fix/stale-css-cache-busting` — PR #13, **open, not merged or deployed** |
 | `main` | `97bdffc764100834fa61bcadc671f95a2fdd89cc` (unchanged) |
 | Build command | **None** — plain static HTML/CSS/JS; no build step |
 | Build output directory | `docs/` |
 | Uploaded to Hostinger `public_html` | Contents of `docs/`: 21 HTML pages, `style.css`, `site.js`, `.htaccess`, `robots.txt`, `sitemap.xml`, `llms.txt`, and `assets/` (fonts, WebP, PNG, SVG, favicons) |
 
-Because Hostinger exposes file content rather than Git metadata, the production commit was established by byte-comparing every route and asset against `43c6db2`.
+Because Hostinger exposes file content rather than Git metadata, the production commit was established by byte-comparing every route and asset against `43c6db2`. PR #12 was squash-merged into `rebrand/umba-dive` as `f37dfc5` at `2026-12-22T13:11:42Z` (tree-identical to `43c6db2`); the production upload at `13:18:22 GMT` therefore matches the canonical branch tree.
 
 ### Live vs tested build comparison
 
@@ -52,7 +53,7 @@ Because Hostinger exposes file content rather than Git metadata, the production 
 | SVG assets | Byte-identical |
 | PNG assets (logo/mark/hero) | Bytes differ, **pixels identical** — Hostinger CDN losslessly recompresses PNGs (for example `umbadive-hero.png` 917,553 → 697,647 bytes, `umba-mark-light.png` 68,935 → 68,853 bytes; PIL pixel comparison returned no differences) |
 
-At the time of investigation, live still served the pre-fix HTML (without `?v=` query strings). The cache-busting fix described below is committed on the branch but **not yet uploaded**.
+At the time of investigation and after the fix was committed, live still served the pre-fix HTML (without `?v=` query strings). The cache-busting fix described below is on PR #13 but **not yet merged or uploaded**.
 
 ## 3. Phase 2 — Screenshot comparison
 
@@ -225,7 +226,7 @@ Then open a private window (or hard-refresh once with `Cmd+Shift+R`) and check t
 
 Do not deploy from `main`. Recommended order:
 
-1. **Merge PR #12** (`feat/website-engineering-redesign` → `rebrand/umba-dive`) so the deployed source is on the canonical branch. The fix commit is the latest commit on PR #12.
+1. **Merge PR #13** (`fix/stale-css-cache-busting` → `rebrand/umba-dive`) so the fix is on the canonical branch. PR #12 is already merged as `f37dfc5`; production is traceable to `rebrand/umba-dive`.
 2. In Hostinger hPanel, open the website/subdomain for `dive.umbaconsulting.com`.
 3. Upload the **entire contents of `docs/`** to `public_html` (or the subdomain document root), **overwriting existing files**. Include hidden `.htaccess`, all HTML pages, `style.css`, `site.js`, `robots.txt`, `sitemap.xml`, `llms.txt` and the complete `assets/` directory. Do not upload `docs/UMBA-DIVE.dmg` (it is not in the repository).
 4. **Purge Hostinger CDN cache:** hPanel → Websites → Manage → Performance → CDN → Purge/Clear cache. If LiteSpeed Cache is enabled, purge it too.
@@ -235,8 +236,8 @@ Do not deploy from `main`. Recommended order:
 
 ## 9. Limitations and residual risks
 
-- **The fix has not been deployed.** Live currently still serves the pre-fix HTML; clean browsers already look correct, but returning visitors with old CSS need the new HTML + `?v=` URLs. Owner upload and CDN purge are required.
-- **Production was deployed from an unmerged PR branch.** Live content matched `43c6db2` on `feat/website-engineering-redesign`, not `rebrand/umba-dive`. Merge PR #12 so the canonical branch is the traceable production source.
+- **The fix has not been deployed.** Live currently still serves the pre-fix HTML; clean browsers already look correct, but returning visitors with old CSS need the new HTML + `?v=` URLs. Owner merge, upload and CDN purge are required.
+- **PR #12 was merged externally during the investigation.** It was open when the audit began and squash-merged as `f37dfc5` at `2026-12-22T13:11:42Z`; the live upload at `13:18:22 GMT` matches that tree. This agent did not merge it. The cache-busting fix is PR #13, left open for owner review.
 - **`.htaccess` HTML cache header may be overridden by Hostinger CDN.** The versioned URLs are the primary fix and do not depend on the header.
 - **Future CSS/JS changes require a version bump.** The new pytest test fails if any page's `?v=` does not match the current file hash; the update snippet is in `docs/HOSTINGER_DEPLOYMENT.md`.
 - **Hostinger PNG recompression is lossless** (pixel-identical), but byte hashes of PNGs differ from the repository copies; do not use raw PNG byte hashes to verify deployment.
