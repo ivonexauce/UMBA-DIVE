@@ -16,6 +16,8 @@ Default branch: **main** (stale mirror — never changed, never a deployment sou
 
 Deploy the **`docs/` directory** of **`rebrand/umba-dive`** as the website document root. The live host may lag the merged `rebrand/umba-dive` assets, so do not assume an exact match: prior live audits can describe an older deployment. The public site is intended to serve the same `docs/` files that live in this repository branch, but verify the deployed pages against the branch after each deployment.
 
+**2026-12-22 note:** production was uploaded from the reviewed `feat/website-engineering-redesign` branch (PR #12, commit `43c6db2`) before that PR was merged. The live HTML/CSS/JS matched that commit exactly, but it was not on the canonical branch. Merge PR #12 before the next deployment so `rebrand/umba-dive` remains the traceable production source. The cache-busting fix for the resulting stale-stylesheet incident is documented in `docs/PRODUCTION_VISUAL_REGRESSION_REPORT.md` and must be deployed before the old `style.css` cache expires.
+
 ```
 GitHub: ivonexauce/UMBA-DIVE  (branch rebrand/umba-dive)
   |
@@ -79,6 +81,47 @@ Live audit (prior) found **no HSTS / X-Frame-Options / Referrer-Policy / Permiss
 
 If Hostinger does not honor `<IfModule mod_headers.c>` on this plan, headers are not applied; verify after deployment and document any limitation. Do not alter production hosting to force headers.
 
+## Asset cache busting and CDN purge (required after CSS/JS changes)
+
+Hostinger's CDN serves static files with `Cache-Control: public, max-age=604800` (7 days). Because `style.css` and `site.js` keep the same URL across deployments, a returning visitor can keep an old stylesheet for up to a week after a redesign. The new HTML then renders with old CSS — exposed skip link, broken hero layout, concatenated metadata and oversized inline SVG icons. This exact failure happened after the 2026-12-22 deployment (see `docs/PRODUCTION_VISUAL_REGRESSION_REPORT.md`).
+
+- Every page loads `style.css?v=<first 12 hex of SHA-256>` and `site.js?v=<first 12 hex of SHA-256>`.
+- Hostinger CDN includes the query string in its cache key, so a new `?v=` value forces a fresh fetch from origin even while the old URL remains cached.
+- `docs/.htaccess` also sets `Cache-Control: no-cache, must-revalidate` on HTML so pages revalidate and pick up the current asset versions.
+- After changing `docs/style.css` or `docs/site.js`, recompute both hashes and update all HTML pages before deploying:
+
+```
+CSS_V=$(shasum -a 256 docs/style.css | cut -c1-12)
+JS_V=$(shasum -a 256 docs/site.js | cut -c1-12)
+python3 - <<PY
+from pathlib import Path
+import re
+css_v, js_v = "$CSS_V", "$JS_V"
+for p in Path("docs").rglob("*.html"):
+    t = p.read_text(encoding="utf-8")
+    t = re.sub(r'(href="(?:\.\./|\./|/)?style\.css)(?:\?v=[0-9a-f]+)?"', rf'\1?v={css_v}"', t)
+    t = re.sub(r'(src="(?:\.\./|\./|/)?site\.js)(?:\?v=[0-9a-f]+)?"', rf'\1?v={js_v}"', t)
+    p.write_text(t, encoding="utf-8")
+PY
+```
+
+`tests/test_site_facts.py::test_static_asset_urls_are_cache_busted_to_current_content` fails if a page points at an outdated version, so run pytest before deploying.
+
+### After uploading to Hostinger
+
+1. Upload the full contents of `docs/` to `public_html`, overwriting existing files (including `style.css`, `site.js`, `.htaccess`, all HTML pages, and `assets/`).
+2. Purge Hostinger CDN cache in hPanel (Websites → Manage → Performance → CDN → Purge/Clear cache). If LiteSpeed Cache is enabled, purge that too.
+3. Verify the live page references the new versions and serves the matching bytes:
+
+```
+curl -s https://dive.umbaconsulting.com/ | grep -o 'style.css?v=[0-9a-f]*'
+curl -s https://dive.umbaconsulting.com/style.css?v=$(shasum -a 256 docs/style.css | cut -c1-12) | shasum -a 256
+shasum -a 256 docs/style.css
+```
+
+4. Open the site in a private window, or hard-refresh once (`Cmd+Shift+R` / `Ctrl+Shift+R`) to clear any pre-deploy HTML cached in the owner's browser. New HTML automatically bypasses old CSS/JS caches via the versioned URLs.
+5. Confirm the live pages match the approved local build at 390, 430, 768, 1440 and 1920px.
+
 ## Verification checklist
 
 - [ ] Homepage loads at https://dive.umbaconsulting.com/
@@ -112,7 +155,8 @@ This sync is optional; deployment from `rebrand/umba-dive` works without syncing
 
 ## Troubleshooting
 
-- **Site shows old content:** confirm the deployed branch is `rebrand/umba-dive` (not `main`) and the source directory is `docs`.
+- **Site shows old content:** confirm the deployed branch is `rebrand/umba-dive` (not `main`) and the source directory is `docs`. If production was deployed from a reviewed PR branch before merge, record the deployed commit and merge the PR so the branch is traceable.
+- **New HTML looks unstyled or shows a giant shield/icon:** the visitor's browser or CDN edge is serving an old cached `style.css`. Confirm the live HTML references `style.css?v=<current hash>` and purge Hostinger CDN cache. The versioned URL bypasses the old 7-day cache; see "Asset cache busting and CDN purge" above.
 - **Images broken:** confirm `docs/assets/` files deployed; paths are root-relative/root-absolute as in the page.
 - **HTTPS not active:** enable SSL in hPanel and wait for DNS propagation.
 - **404 on subpages:** confirm source directory is `docs` (not the repository root) and `.htaccess`/`ErrorDocument` is honored.

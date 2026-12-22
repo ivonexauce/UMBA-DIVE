@@ -4,6 +4,7 @@ AI answers quote these pages, so a page that still reads "macOS only" or names a
 release as the newest gets repeated as fact.
 """
 
+import hashlib
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -134,7 +135,7 @@ def test_download_link_targets_exist():
     page_dir = page_rel.parent  # 'download' relative to SITE
     text = (SITE / page_rel).read_text(encoding="utf-8")
     for href in re.findall(r'href="([^"]+)"', text):
-        href = href.split("#", 1)[0]  # drop fragment
+        href = href.split("#", 1)[0].split("?", 1)[0]  # drop fragment and cache-bust query
         if not href or href.startswith("http") or href.startswith("mailto:"):
             continue
         # Asset/style/icon references are not page targets.
@@ -220,6 +221,20 @@ def test_no_inline_menu_scripts_external_site_js():
         for block in inline:
             if "menu-btn" in block or "doc-search" in block or "main-nav" in block:
                 bad.append(f"{p.relative_to(SITE)}: still has inline nav/search script")
+    assert bad == [], bad
+
+
+def test_static_asset_urls_are_cache_busted_to_current_content():
+    """CSS/JS URLs carry a content hash so stale 7-day CDN/browser caches are bypassed."""
+    css_version = hashlib.sha256((SITE / "style.css").read_bytes()).hexdigest()[:12]
+    js_version = hashlib.sha256((SITE / "site.js").read_bytes()).hexdigest()[:12]
+    bad = []
+    for p in sorted(SITE.rglob("*.html")):
+        t = p.read_text(encoding="utf-8")
+        if f"style.css?v={css_version}" not in t:
+            bad.append(f"{p.relative_to(SITE)}: style.css version missing/outdated")
+        if f"site.js?v={js_version}" not in t:
+            bad.append(f"{p.relative_to(SITE)}: site.js version missing/outdated")
     assert bad == [], bad
 
 
