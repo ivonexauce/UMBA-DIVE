@@ -116,3 +116,151 @@ test('logo variants render', async ({ page }) => {
   const logo = page.locator('.brand img');
   await expect(logo.first()).toBeVisible();
 });
+
+test('no horizontal overflow on all required viewports', async ({ page }) => {
+  const viewports = [
+    { width: 320, height: 800 },
+    { width: 375, height: 800 },
+    { width: 390, height: 800 },
+    { width: 430, height: 900 },
+    { width: 768, height: 1024 },
+    { width: 1024, height: 900 },
+    { width: 1440, height: 900 },
+    { width: 1920, height: 1080 },
+  ];
+  const allPaths = [
+    '/', '/download/', '/docs/', '/docs/getting-started/', '/security/',
+    '/about/', '/changelog/', '/docs/developers/', '/docs/providers/',
+    '/docs/troubleshooting/', '/docs/user-guide/', '/support/',
+  ];
+  for (const vp of viewports) {
+    await page.setViewportSize(vp);
+    for (const pth of allPaths) {
+      await page.goto(BASE + pth, { waitUntil: 'domcontentloaded' });
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width).toBeLessThanOrEqual(vp.width + 1, `${pth} @ ${vp.width}px overflows`);
+    }
+  }
+});
+
+test('/about and /changelog have no overflow at 320/375/320', async ({ page }) => {
+  const cases = [
+    { path: '/about/', widths: [320, 375] },
+    { path: '/changelog/', widths: [320] },
+  ];
+  for (const c of cases) {
+    for (const w of c.widths) {
+      await page.setViewportSize({ width: w, height: 800 });
+      await page.goto(BASE + c.path, { waitUntil: 'domcontentloaded' });
+      const width = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(width).toBeLessThanOrEqual(w + 1, `${c.path} @ ${w}px overflows`);
+    }
+  }
+});
+
+test('mobile nav: Escape closes, aria-expanded resets, focus returns, labels toggle', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto(BASE + '/about/', { waitUntil: 'domcontentloaded' });
+
+  const btn = page.locator('#menu-btn');
+  const nav = page.locator('#main-nav');
+
+  // Initially closed
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+  await expect(btn).toHaveAttribute('aria-label', 'Open navigation menu');
+  await expect(nav).toBeHidden();
+
+  // Open
+  await btn.click();
+  await expect(btn).toHaveAttribute('aria-expanded', 'true');
+  await expect(btn).toHaveAttribute('aria-label', 'Close navigation menu');
+  await expect(nav).toBeVisible();
+
+  // Escape closes and returns focus to the button
+  await page.keyboard.press('Escape');
+  await expect(btn).toHaveAttribute('aria-expanded', 'false');
+  await expect(btn).toHaveAttribute('aria-label', 'Open navigation menu');
+  await expect(nav).toBeHidden();
+  await expect(btn).toBeFocused();
+});
+
+test('every page has one main landmark and one h1', async ({ page }) => {
+  const allPaths = [
+    '/', '/download/', '/docs/', '/docs/getting-started/', '/security/',
+    '/about/', '/changelog/', '/docs/developers/', '/docs/providers/',
+    '/docs/troubleshooting/', '/docs/user-guide/', '/support/', '/404.html',
+  ];
+  for (const pth of allPaths) {
+    await page.goto(BASE + pth, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('main')).toHaveCount(1, `${pth}: exactly one <main>`);
+    await expect(page.locator('h1')).toHaveCount(1, `${pth}: exactly one <h1>`);
+  }
+});
+
+test('pages have semantic nav and accessible toggle labels', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  const allPaths = [
+    '/', '/download/', '/docs/', '/docs/getting-started/', '/security/',
+    '/about/', '/changelog/', '/docs/developers/', '/docs/providers/',
+    '/docs/troubleshooting/', '/docs/user-guide/', '/support/', '/404.html',
+  ];
+  for (const pth of allPaths) {
+    await page.goto(BASE + pth, { waitUntil: 'domcontentloaded' });
+    // A landmarked or labelled nav exists
+    const navs = page.locator('nav');
+    await expect(navs.first()).toHaveAttribute('aria-label');
+    // The menu toggle carries an accessible label
+    const btn = page.locator('#menu-btn');
+    await expect(btn).toHaveAttribute('aria-label');
+    await expect(btn).toHaveAttribute('aria-expanded');
+  }
+});
+
+test('images have alt text', async ({ page }) => {
+  await page.goto(BASE, { waitUntil: 'domcontentloaded' });
+  const imgs = page.locator('img');
+  const count = await imgs.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    const alt = await imgs.nth(i).getAttribute('alt');
+    expect(alt).toBeDefined();
+  }
+});
+
+test('internal links resolve (no stale github.io URLs, no doc-root escapes)', async ({ page }) => {
+  // Known-corrected links: about LICENSE/NOTICE now point within docs/;
+  // docs/index.html anchors now point within docs/.
+  const expected = [
+    ['/about/', 'href="../LICENSE"'],
+    ['/about/', 'href="../NOTICE"'],
+    ['/docs/', 'href="../#features"'],
+    ['/docs/', 'href="../#providers"'],
+  ];
+  for (const [pth, frag] of expected) {
+    await page.goto(BASE + pth, { waitUntil: 'domcontentloaded' });
+    const html = await page.content();
+    if (!html.includes(frag)) throw new Error(`${pth} missing corrected link ${frag}`);
+  }
+  // No page may reference the stale ivonexauce.github.io/UMBA-DIVE/ site.
+  const allPaths = [
+    '/', '/download/', '/docs/', '/docs/getting-started/', '/security/',
+    '/about/', '/changelog/', '/docs/developers/', '/docs/providers/',
+    '/docs/troubleshooting/', '/docs/user-guide/', '/support/', '/404.html',
+  ];
+  for (const pth of allPaths) {
+    await page.goto(BASE + pth, { waitUntil: 'domcontentloaded' });
+    const html = await page.content();
+    if (html.includes('ivonexauce.github.io/UMBA-DIVE/')) {
+      throw new Error(`${pth} still references stale ivonexauce.github.io/UMBA-DIVE/ URL`);
+    }
+  }
+});
+
+test('download centre states installers are pending (no false availability claims)', async ({ page }) => {
+  await page.goto(BASE + '/download/', { waitUntil: 'domcontentloaded' });
+  const body = await page.locator('body').innerText();
+  expect(body).toContain('Public installers are not available yet');
+  expect(body).not.toContain('ships a Windows installer');
+  expect(body).not.toContain('ships UMBA-DIVE-windows-x64.msi');
+  expect(body).not.toContain('ships UMBA-DIVE-linux-x86_64.AppImage');
+});

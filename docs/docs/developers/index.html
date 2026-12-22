@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
-<button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+<button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../../" aria-label="UMBA DIVE home">
@@ -27,7 +27,7 @@
       <img class="dark" src="../../assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
       <span class="brand-name">UMBA DIVE</span>
     </a>
-    <nav id="main-nav">
+    <nav id="main-nav" aria-label="Main">
       <a href="../../#features">Features</a>
       <a href="../../#providers">AI providers</a>
       <a href="../../download/">Downloads</a>
@@ -37,6 +37,8 @@
     </nav>
   </div>
 </header>
+
+<main>
 
 <section class="hero" style="padding: 56px 0 32px;">
   <div class="wrap">
@@ -74,14 +76,16 @@ make brain-only               # Python brain only, no Swift build</code></pre>
   <p>Tests run offline with no network and no real input.</p>
 
   <h2>Code quality</h2>
-  <pre><code>/opt/anaconda3/bin/ruff check .            # Python lint
-/opt/anaconda3/bin/ruff format --check .     # Python format
+  <pre><code>ruff check .                 # Python lint
+ruff format --check .        # Python format
 cargo fmt --manifest-path clients/Cargo.toml --all --check  # Rust format</code></pre>
 
   <h2>Contributing</h2>
-  <p>Pull requests are welcome. Every change is reviewed by the maintainer before it lands. Nothing lands unless <code>make ci</code> passes. Read <a href="https://github.com/ivonexauce/UMBA-DIVE/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> for setup and the rules that keep this safe to run on people's machines.</p>
-  <p class="muted small">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project. Original Freefall code remains under the MIT License (see <a href="../../../LICENSE">LICENSE</a> and <a href="../../../NOTICE">NOTICE</a>).</p>
+  <p>Pull requests are welcome. Every change is reviewed by the maintainer before it lands. Nothing lands unless <code>make ci</code> passes. Read <a href="https://github.com/ivonexauce/UMBA-DIVE/blob/rebrand/umba-dive/CONTRIBUTING.md">CONTRIBUTING.md</a> for setup and the rules that keep this safe to run on people's machines.</p>
+  <p class="muted small">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project. Original Freefall code remains under the MIT License (see <a href="../../LICENSE">LICENSE</a> and <a href="../../NOTICE">NOTICE</a>).</p>
 </article>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -104,21 +108,6 @@ cargo fmt --manifest-path clients/Cargo.toml --all --check  # Rust format</code>
   <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). Not affiliated with OpenAI.</div>
 </footer>
 
-<script>
-(function() {
-  var btn = document.getElementById('menu-btn');
-  var nav = document.getElementById('main-nav');
-  btn.addEventListener('click', function() {
-    var open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  });
-  nav.querySelectorAll('a').forEach(function(a) {
-    a.addEventListener('click', function() {
-      nav.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  });
-})();
-</script>
+<script src="../../site.js" defer></script>
 </body>
 </html>

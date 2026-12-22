@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<button class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+<button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="./" aria-label="UMBA DIVE home">
@@ -31,7 +31,7 @@
       <img class="dark" src="assets/umba-mark-dark.png" alt="UMBA DIVE by UMBA Consulting Engineers" width="24" height="24">
       <span class="brand-name">UMBA DIVE</span>
     </a>
-    <nav id="main-nav">
+    <nav id="main-nav" aria-label="Main">
       <a href="./#features">Features</a>
       <a href="./#providers">AI providers</a>
       <a href="download/">Downloads</a>
@@ -42,6 +42,8 @@
     </nav>
   </div>
 </header>
+
+<main>
 
 <section class="hero hero-premium">
   <div class="wrap hero-grid">
@@ -75,7 +77,7 @@
   <p class="muted small">The current source version. Installer publication is pending; follow the <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">GitHub release page</a> for verified packages.</p>
   <p>About 200 changes since 0.2.0, most of them reported or written by people testing 0.2.0.</p>
   <ul>
-    <li><b>Mac, Windows and Linux downloads.</b> A Mac app, a Windows installer and a Linux AppImage in one release. Windows and Linux are previews.</li>
+    <li><b>Release targets for Mac, Windows and Linux.</b> A Mac app, a Windows installer and a Linux AppImage are planned for one release. Windows and Linux are previews; public installers are still pending publication.</li>
     <li><b>Full-duplex Live voice (opt-in).</b> Google's gemini-live-duplex-1 listens while it talks: talk over it and its voice and running actions stop; say "stop" and the work stops.</li>
     <li><b>The best model, picked for you.</b> On first launch UMBA DIVE picks the best working model from its public benchmark, one that passed every safety check. A model you choose always wins.</li>
     <li><b>Sign in with ChatGPT on Mac.</b> One click runs the Codex sign-in and switches to your ChatGPT plan, with the usual disclosure first.</li>
@@ -93,7 +95,7 @@
 <section class="wrap" id="how-it-works">
   <h2>How it works</h2>
   <ol class="steps">
-    <li><strong>Install.</strong> Download UMBA DIVE for macOS, Windows or Linux, or build from source with one command.</li>
+    <li><strong>Install.</strong> Build UMBA DIVE from source for macOS, Windows or Linux with one command. Public installers are pending publication.</li>
     <li><strong>Configure a model.</strong> Pick any model &mdash; OpenAI, Anthropic, Gemini, OpenRouter, your ChatGPT plan, or a local model. No key is needed to try the Demo model.</li>
     <li><strong>Give it a task.</strong> Hold the talk shortcut (⌃Space by default) and speak, or type in the popover. Instant commands like "scroll down" run with no model call at all.</li>
     <li><strong>Review and control.</strong> UMBA DIVE plans one command per line, each runs the moment it is complete, and Esc twice stops everything. It asks before sending, deleting, buying or paying.</li>
@@ -172,8 +174,8 @@
   <h2>Supported platforms</h2>
   <div class="facts">
     <li><b>macOS</b><span class="desc">macOS 14 or later, Apple silicon. Intel Macs are not supported.</span></li>
-    <li><b>Windows</b><span class="desc">Windows x64 installer (preview).</span></li>
-    <li><b>Linux</b><span class="desc">Linux x86_64 AppImage (preview, X11 and Wayland).</span></li>
+    <li><b>Windows</b><span class="desc">Windows x64 installer target (preview; public installer pending).</span></li>
+    <li><b>Linux</b><span class="desc">Linux x86_64 AppImage target (preview, X11 and Wayland; public installer pending).</span></li>
   </div>
 </section>
 
@@ -217,6 +219,8 @@
     <a class="btn secondary" href="docs/">Explore the documentation</a>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -267,22 +271,6 @@
   <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). UMBA DIVE does not claim original authorship of upstream Freefall code. Not affiliated with OpenAI.</div>
 </footer>
 
-<script>
-(function() {
-  var btn = document.getElementById('menu-btn');
-  var nav = document.getElementById('main-nav');
-  btn.addEventListener('click', function() {
-    var open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  });
-  // Close menu when a link is clicked
-  nav.querySelectorAll('a').forEach(function(a) {
-    a.addEventListener('click', function() {
-      nav.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    });
-  });
-})();
-</script>
+<script src="site.js" defer></script>
 </body>
 </html>

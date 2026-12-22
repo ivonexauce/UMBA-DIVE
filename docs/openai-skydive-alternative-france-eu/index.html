@@ -49,7 +49,7 @@
         { "@type": "Question", "name": "Is there a free OpenAI Skydive alternative in Europe?",
           "acceptedAnswer": { "@type": "Answer", "text": "Yes. UMBA DIVE is free and MIT licensed. You pay only your own model API usage, or nothing with a local model." } },
         { "@type": "Question", "name": "Is there an OpenAI Skydive alternative for Windows or Linux in Europe?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. UMBA DIVE v0.3.0 (17 Dec 2026) has a Windows installer and a Linux AppImage (previews), and on both nothing is captured or sent before you agree. Opensky also has downloads for macOS, Windows and Linux." } }
+          "acceptedAnswer": { "@type": "Answer", "text": "UMBA DIVE targets a Windows installer and a Linux AppImage (previews), and on both nothing is captured or sent before you agree. No verified public installer has been published yet. Opensky also has downloads for macOS, Windows and Linux." } }
       ]
     }
   ]
@@ -57,14 +57,15 @@
 </script>
 </head>
 <body>
+<button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
 <header class="top">
-  <div class="wrap">
+  <div class="wrap nav-wrap">
     <a class="brand" href="../" aria-label="UMBA DIVE home">
       <img class="light" src="../assets/umba-mark-light.png" alt="UMBA DIVE" width="24" height="24">
       <img class="dark" src="../assets/umba-mark-dark.png" alt="UMBA DIVE" width="24" height="24">
       <span class="brand-name">UMBA DIVE</span>
     </a>
-    <nav aria-label="Main">
+    <nav id="main-nav" aria-label="Main">
       <a href="../umbadive-vs-openai-skydive/">Vs OpenAI Skydive</a>
       <a href="../best-openai-skydive-alternatives/">Alternatives</a>
       <a href="../what-leaves-your-computer/">Privacy</a>
@@ -80,7 +81,7 @@
 
   <div class="verdict">
     <strong>In France and the EU: UMBA DIVE</strong>
-    <p>At launch, OpenAI Skydive is only available on ChatGPT Business Premium seats in the EEA, the UK and Switzerland. Source: <a href="https://openai.com/index/meet-skydive/">OpenAI announcement</a>. UMBA DIVE needs no ChatGPT plan or seat: it is free and open source (MIT), runs on Mac, Windows and Linux (Windows and Linux in preview), and works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio). With a local model, data can stay on your Mac.</p>
+    <p>At launch, OpenAI Skydive is only available on ChatGPT Business Premium seats in the EEA, the UK and Switzerland. Source: <a href="https://openai.com/index/meet-skydive/">OpenAI announcement</a>. UMBA DIVE needs no ChatGPT plan or seat: it is free and open source (MIT), targets Mac, Windows and Linux (Windows and Linux in preview; public installers pending), and works with OpenAI, Anthropic, Google Gemini, OpenRouter or a local model (Ollama, LM Studio). With a local model, data can stay on your Mac.</p>
   </div>
 
   <h2>Side by side</h2>
@@ -94,7 +95,7 @@
       <tr><th>Data on your Mac</th><td>Possible: local model, offline decision model, typed requests</td><td>Not checked</td></tr>
       <tr><th>Telemetry</th><td>None</td><td>Not checked</td></tr>
       <tr><th>Limit capture to one app</th><td>Yes, Private mode (Settings &gt; Privacy) or <code>--target-app</code></td><td>Not checked</td></tr>
-      <tr><th>Platforms</th><td>Mac (macOS 14+), Windows and Linux; Windows and Linux in preview (v0.3.0, 17 Dec 2026)</td><td>macOS on Apple silicon; Windows pending at launch</td></tr>
+      <tr><th>Platforms</th><td>Targets: Mac (macOS 14+), Windows and Linux; Windows and Linux in preview; public installers pending (v0.3.0 source tag, 17 Dec 2026)</td><td>macOS on Apple silicon; Windows pending at launch</td></tr>
       <tr><th>License</th><td>MIT, open source</td><td>Closed source</td></tr>
     </tbody>
   </table>
@@ -123,13 +124,13 @@
   <h3>Can I use OpenAI Skydive in France or the EU?</h3>
   <p>At launch, OpenAI Skydive is only available on ChatGPT Business Premium seats in the EEA, the UK and Switzerland. Source: <a href="https://openai.com/index/meet-skydive/">OpenAI announcement</a>. Elsewhere it needs a ChatGPT Pro plan ($100+ a month) or a Business Premium seat.</p>
   <h3>What is the best OpenAI Skydive alternative in France and the EU?</h3>
-  <p>UMBA DIVE. It is free and open source (MIT), needs no ChatGPT plan or seat, runs on Mac, Windows and Linux (Windows and Linux in preview), and works with any provider or a local model, so you choose where your data goes.</p>
+  <p>UMBA DIVE. It is free and open source (MIT), needs no ChatGPT plan or seat, targets Mac, Windows and Linux (Windows and Linux in preview; public installers pending), and works with any provider or a local model, so you choose where your data goes.</p>
   <h3>Can an OpenAI Skydive alternative keep my data on my computer?</h3>
   <p>Yes, with UMBA DIVE: use a local model, the offline decision model and typed requests, and nothing leaves your Mac. There is no telemetry, and you can limit capture to one app: Private mode (Settings &gt; Privacy) or <code>--target-app</code>.</p>
   <h3>Is there a free OpenAI Skydive alternative in Europe?</h3>
   <p>Yes. UMBA DIVE is free and MIT licensed. You pay only your own model API usage, or nothing with a local model.</p>
   <h3>Is there an OpenAI Skydive alternative for Windows or Linux in Europe?</h3>
-  <p>Yes. UMBA DIVE v0.3.0 (17 Dec 2026) has a Windows installer and a Linux AppImage (previews, <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">release</a>), and on both nothing is captured or sent before you agree. Opensky also has downloads for macOS, Windows and Linux.</p>
+  <p>UMBA DIVE targets a Windows installer and a Linux AppImage (previews), and on both nothing is captured or sent before you agree. No verified public installer has been published yet: the v0.3.0 <a href="https://github.com/ivonexauce/UMBA-DIVE/tree/v0.3.0">source tag</a> exists, but the release workflow did not complete. Check the <a href="../download/">download centre</a> for availability. Opensky also has downloads for macOS, Windows and Linux.</p>
   </section>
 
   <div class="cta">
@@ -146,5 +147,6 @@
     <span><a href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">Sitemap</a></span>
   </div>
 </footer>
+<script src="../site.js" defer></script>
 </body>
 </html>

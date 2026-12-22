@@ -1,7 +1,10 @@
-# Freefall protocol
+# UMBA DIVE client-brain protocol
 
-`freefall-protocol.v1.json` is the client-brain wire contract as JSON Schema
-(draft 2020-12). One WebSocket per session at `ws://127.0.0.1:8765/v1/session`.
+`freefall-protocol.v1.json` is the UMBA DIVE client-brain wire contract as
+JSON Schema (draft 2020-12). The file name and its `urn:freefall:protocol:v1`
+identifier keep the upstream Freefall namespace for wire compatibility; the
+product itself is UMBA DIVE. One WebSocket per session at
+`ws://127.0.0.1:8765/v1/session`.
 Each text frame is one JSON envelope `{type, id, session, ts, data}` and
 validates against the schema; binary frames carry media with a 13-byte header
 (`x-media`).
