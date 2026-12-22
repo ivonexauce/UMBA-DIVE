@@ -60,6 +60,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../" aria-label="UMBA DIVE home">
@@ -79,7 +80,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero hero-subpage">
   <div class="wrap">
@@ -89,7 +90,8 @@
   </div>
 </section>
 
-<article class="wrap">
+<div class="wrap page-layout">
+  <article class="page-main">
   <p class="dateline">Updated 17 Dec 2026. Every fact on this page is as of that date.</p>
 
   <div class="verdict">
@@ -97,7 +99,11 @@
     <p>Both let you talk to your computer and have it click, type and scroll in your apps. UMBA DIVE is free and open source (MIT), works with any model (OpenAI, Anthropic, Google Gemini, OpenRouter or local), can act without moving your pointer, and enforces safety checks in code on your computer. Skydive is the simpler pick if you already pay for ChatGPT Pro or Business Premium and only want OpenAI's model.</p>
   </div>
 
-  <h2>Side by side</h2>
+  <figure class="doc-figure">
+    <img src="../assets/umbadive-feature-compare.webp" alt="Side-by-side comparison of UMBA DIVE with another desktop agent, covering models, safety checks and control." width="1600" height="900" loading="lazy" decoding="async">
+    <figcaption>How UMBA DIVE compares: open models, code-enforced safety checks and pointer-free background mode.</figcaption>
+  </figure>
+<h2 id="side-by-side">Side by side</h2>
   <div class="table">
   <table>
     <thead><tr><th></th><th>UMBA DIVE</th><th>OpenAI Skydive</th></tr></thead>
@@ -122,7 +128,7 @@
   </div>
   <p class="muted small">"Not checked" means we have not verified it for Skydive, not that the answer is no.</p>
 
-  <h2>Where UMBA DIVE wins</h2>
+  <h2 id="where-umba-dive-wins">Where UMBA DIVE wins</h2>
   <ul>
     <li><b>Your model, your bill.</b> Use the provider you already pay for, switch when a better model ships, or run a local model and pay nothing per request.</li>
     <li><b>No subscription gate.</b> No ChatGPT Pro, no Business seat, no region-specific seat type.</li>
@@ -131,30 +137,57 @@
     <li><b>Works with your other agents.</b> Claude Code, Codex and Cursor can drive it over MCP.</li>
   </ul>
 
-  <h2>Where Skydive wins</h2>
+  <h2 id="where-skydive-wins">Where Skydive wins</h2>
   <ul>
     <li><b>No extra install.</b> It is inside the ChatGPT desktop app you may already have; UMBA DIVE is a separate install: the macOS v0.3.0 DMG is available (ad-hoc signed, not notarized), Windows and Linux installers are pending publication, and source builds work today.</li>
     <li><b>One account.</b> If you already pay for ChatGPT Pro or Business Premium, there is no API key to manage.</li>
   </ul>
 
-  <h2>Try UMBA DIVE</h2>
+  <h2 id="try-umba-dive">Try UMBA DIVE</h2>
   <p>Explore the source and current platform status. The v0.3.0 macOS DMG is available from the <a href="../download/">official download centre</a> (ad-hoc signed, not notarized); Windows and Linux installers are pending publication. Follow the <a href="../docs/installation/">installation guide</a> to build from source.</p>
 
 </article>
+  <aside class="page-rail" aria-label="Page summary">
+    <div class="rail-card rail-toc">
+      <h3>On this page</h3>
+      <ul class="rail-list">
+        <li><a href="#side-by-side">Side by side</a></li>
+        <li><a href="#where-umba-dive-wins">Where UMBA DIVE wins</a></li>
+        <li><a href="#where-skydive-wins">Where Skydive wins</a></li>
+        <li><a href="#try-umba-dive">Try UMBA DIVE</a></li>
+      </ul>
+    </div>
+    <div class="rail-card">
+      <h3>At a glance</h3>
+      <ul class="rail-facts">
+        <li><span>Version</span><b>v0.3.0</b></li>
+        <li><span>License</span><b>MIT</b></li>
+        <li><span>Platforms</span><b>Mac, Win, Linux</b></li>
+        <li><span>macOS DMG</span><b>Available</b></li>
+      </ul>
+    </div>
+    <div class="rail-cta">
+      <h3>Try UMBA DIVE</h3>
+      <p>macOS DMG is available now; Windows and Linux installers are pending publication.</p>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Download for macOS</a>
+      <a class="rail-link" href="../download/">Download centre &rarr;</a>
+    </div>
+  </aside>
+</div>
 </main>
 
 <footer>
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="../" aria-label="UMBA DIVE home">
-        <img src="../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <img loading="lazy" decoding="async" src="../assets/umba-mark-light.png" alt="" width="34" height="34">
         <span class="brand-name">UMBA DIVE</span>
       </a>
       <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
       <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
     </div>
     <div class="foot-col">
-      <h4>Product</h4>
+      <h2>Product</h2>
       <ul>
         <li><a href="../#features">Features</a></li>
         <li><a href="../#providers">AI providers</a></li>
@@ -163,7 +196,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Documentation</h4>
+      <h2>Documentation</h2>
       <ul>
         <li><a href="../docs/">Documentation portal</a></li>
         <li><a href="../docs/getting-started/">Getting started</a></li>
@@ -173,7 +206,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Compare &amp; guides</h4>
+      <h2>Compare &amp; guides</h2>
       <ul>
         <li><a href="../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
         <li><a href="../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
@@ -182,7 +215,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Platforms</h4>
+      <h2>Platforms</h2>
       <ul>
         <li><a href="../openai-skydive-alternative-windows/">For Windows</a></li>
         <li><a href="../openai-skydive-alternative-linux/">For Linux</a></li>
@@ -190,7 +223,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul>
         <li><a href="../about/">About UMBA Consulting Engineers</a></li>
         <li><a href="../security/">Security &amp; privacy</a></li>

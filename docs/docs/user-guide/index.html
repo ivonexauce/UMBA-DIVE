@@ -19,8 +19,11 @@
 <meta name="theme-color" content="#040b14">
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dive.umbaconsulting.com/og.png">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../../" aria-label="UMBA DIVE home">
@@ -32,7 +35,7 @@
       <a href="../../#features">Features</a>
       <a href="../../#providers">AI providers</a>
       <a href="../../download/">Downloads</a>
-      <a href="../../docs/">Documentation</a>
+      <a href="../../docs/" aria-current="page">Documentation</a>
       <a href="../../changelog/">Changelog</a>
       <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
       <a class="btn nav-cta" href="../../download/">Download</a>
@@ -40,7 +43,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero hero-subpage">
   <div class="wrap">
@@ -50,11 +53,45 @@
   </div>
 </section>
 
-<article class="wrap">
-  <h2>Main interface</h2>
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <div>
+      <p class="side-label">Documentation</p>
+      <nav class="side-nav" aria-label="Documentation guides">
+        <a href="../">All guides</a>
+        <a href="../getting-started/">Getting started</a>
+        <a href="../installation/">Installation</a>
+        <a href="../user-guide/" aria-current="page">User guide</a>
+        <a href="../providers/">AI providers</a>
+        <a href="../troubleshooting/">Troubleshooting</a>
+        <a href="../developers/">Developer guide</a>
+      </nav>
+    </div>
+    <div>
+      <p class="side-label">On this page</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#main-interface">Main interface</a>
+        <a href="#input-modes">Input modes</a>
+        <a href="#conversations">Conversations</a>
+        <a href="#instant-commands">Instant commands</a>
+        <a href="#configuration">Configuration</a>
+      </nav>
+    </div>
+    <div class="side-cta">
+      <strong>Get UMBA DIVE v0.3.0</strong>
+      <span>macOS DMG available now. Windows and Linux installers are pending publication.</span>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Download for macOS</a>
+    </div>
+  </aside>
+  <article class="docs-article">
+  <h2 id="main-interface">Main interface</h2>
   <p>UMBA DIVE for Mac is a menu-bar app. Hold the talk shortcut (⌃Space by default) and speak, or click the menu bar icon and type. The companion shows where UMBA DIVE is about to act.</p>
+  <figure class="doc-figure">
+    <img src="../../assets/umbadive-app-states-dark.webp" alt="UMBA DIVE companion states: Idle, Listening, Thinking, Working, Paused, Error and Done." width="2308" height="424" loading="lazy" decoding="async">
+    <figcaption>The companion always shows its state, from Idle and Listening through Working to Done or Error.</figcaption>
+  </figure>
 
-  <h2>Input modes</h2>
+  <h2 id="input-modes">Input modes</h2>
   <div class="table">
   <table>
     <thead><tr><th>Mode</th><th>What it does</th><th>Your pointer</th></tr></thead>
@@ -67,11 +104,15 @@
   </table>
   </div>
   <p>Pick one in the popover. In Drive and Dry-run, moving the mouse or typing stops the agent. Esc twice stops everything in every mode.</p>
+  <figure class="doc-figure">
+    <img src="../../assets/umbadive-feature-modes.webp" alt="UMBA DIVE input modes explained: Dry-run, Background and Drive." width="1600" height="900" loading="lazy" decoding="async">
+    <figcaption>Dry-run, Background and Drive: choose the level of control you want in the popover.</figcaption>
+  </figure>
 
-  <h2>Conversations</h2>
+  <h2 id="conversations">Conversations</h2>
   <p>UMBA DIVE keeps a history of tasks. Each action logs observation, transport, inference, dispatch, app response and feedback time to local JSONL under <code>runs/</code>. Use <code>umbadive replay</code> to print the timing table.</p>
 
-  <h2>Instant commands</h2>
+  <h2 id="instant-commands">Instant commands</h2>
   <p>Some requests skip the model entirely and run through the same safety gate:</p>
   <ul>
     <li><strong>Scroll:</strong> "scroll up", "scroll down", "scroll down a bit"</li>
@@ -84,11 +125,12 @@
     <li><strong>Repeat:</strong> "again", "a little more"</li>
   </ul>
 
-  <h2>Configuration</h2>
+  <h2 id="configuration">Configuration</h2>
   <p>Configuration lives in <code>~/.config/umbadive/config.toml</code>. Keys are read from environment variables at call time. See <code>.env.example</code> in the repository.</p>
 
   <p class="muted small">Next: <a href="../providers/">AI providers</a> &middot; <a href="../troubleshooting/">Troubleshooting</a></p>
 </article>
+</div>
 
 </main>
 
@@ -96,14 +138,14 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="../../" aria-label="UMBA DIVE home">
-        <img src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <img loading="lazy" decoding="async" src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
         <span class="brand-name">UMBA DIVE</span>
       </a>
       <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
       <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
     </div>
     <div class="foot-col">
-      <h4>Product</h4>
+      <h2>Product</h2>
       <ul>
         <li><a href="../../#features">Features</a></li>
         <li><a href="../../#providers">AI providers</a></li>
@@ -112,7 +154,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Documentation</h4>
+      <h2>Documentation</h2>
       <ul>
         <li><a href="../../docs/">Documentation portal</a></li>
         <li><a href="../../docs/getting-started/">Getting started</a></li>
@@ -122,7 +164,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Compare &amp; guides</h4>
+      <h2>Compare &amp; guides</h2>
       <ul>
         <li><a href="../../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
         <li><a href="../../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
@@ -131,7 +173,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Platforms</h4>
+      <h2>Platforms</h2>
       <ul>
         <li><a href="../../openai-skydive-alternative-windows/">For Windows</a></li>
         <li><a href="../../openai-skydive-alternative-linux/">For Linux</a></li>
@@ -139,7 +181,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul>
         <li><a href="../../about/">About UMBA Consulting Engineers</a></li>
         <li><a href="../../security/">Security &amp; privacy</a></li>

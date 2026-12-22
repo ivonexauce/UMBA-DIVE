@@ -19,8 +19,11 @@
 <meta name="theme-color" content="#040b14">
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dive.umbaconsulting.com/og.png">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../../" aria-label="UMBA DIVE home">
@@ -32,7 +35,7 @@
       <a href="../../#features">Features</a>
       <a href="../../#providers">AI providers</a>
       <a href="../../download/">Downloads</a>
-      <a href="../../docs/">Documentation</a>
+      <a href="../../docs/" aria-current="page">Documentation</a>
       <a href="../../changelog/">Changelog</a>
       <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
       <a class="btn nav-cta" href="../../download/">Download</a>
@@ -40,7 +43,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero hero-subpage">
   <div class="wrap">
@@ -50,8 +53,39 @@
   </div>
 </section>
 
-<article class="wrap">
-  <h2>Repository structure</h2>
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <div>
+      <p class="side-label">Documentation</p>
+      <nav class="side-nav" aria-label="Documentation guides">
+        <a href="../">All guides</a>
+        <a href="../getting-started/">Getting started</a>
+        <a href="../installation/">Installation</a>
+        <a href="../user-guide/">User guide</a>
+        <a href="../providers/">AI providers</a>
+        <a href="../troubleshooting/">Troubleshooting</a>
+        <a href="../developers/" aria-current="page">Developer guide</a>
+      </nav>
+    </div>
+    <div>
+      <p class="side-label">On this page</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#repository-structure">Repository structure</a>
+        <a href="#prerequisites">Prerequisites</a>
+        <a href="#build-from-source">Build from source</a>
+        <a href="#run-tests">Run tests</a>
+        <a href="#code-quality">Code quality</a>
+        <a href="#contributing">Contributing</a>
+      </nav>
+    </div>
+    <div class="side-cta">
+      <strong>Get UMBA DIVE v0.3.0</strong>
+      <span>macOS DMG available now. Windows and Linux installers are pending publication.</span>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Download for macOS</a>
+    </div>
+  </aside>
+  <article class="docs-article">
+  <h2 id="repository-structure">Repository structure</h2>
   <ul>
     <li><code>app/</code> &mdash; Swift macOS app (FreefallApp, FixtureApp, umbadive-client)</li>
     <li><code>src/umbadive/</code> &mdash; Python brain (redaction, config, providers, gate)</li>
@@ -61,32 +95,33 @@
     <li><code>docs/</code> &mdash; This website (static)</li>
   </ul>
 
-  <h2>Prerequisites</h2>
+  <h2 id="prerequisites">Prerequisites</h2>
   <ul>
     <li>macOS 14 or later, Command Line Tools (<code>xcode-select --install</code>)</li>
     <li>Python 3.11+ or <a href="https://docs.astral.sh/uv/">uv</a></li>
     <li>Rust toolchain (for clients)</li>
   </ul>
 
-  <h2>Build from source</h2>
+  <h2 id="build-from-source">Build from source</h2>
   <pre><code>git clone https://github.com/ivonexauce/UMBA-DIVE && cd UMBA-DIVE
 make app                      # Python brain in .venv + UMBA DIVE.app
 make app-debug                # faster debug build
 make brain-only               # Python brain only, no Swift build</code></pre>
 
-  <h2>Run tests</h2>
+  <h2 id="run-tests">Run tests</h2>
   <pre><code>make test                     # Python tests, then Swift tests</code></pre>
   <p>Tests run offline with no network and no real input.</p>
 
-  <h2>Code quality</h2>
+  <h2 id="code-quality">Code quality</h2>
   <pre><code>ruff check .                 # Python lint
 ruff format --check .        # Python format
 cargo fmt --manifest-path clients/Cargo.toml --all --check  # Rust format</code></pre>
 
-  <h2>Contributing</h2>
+  <h2 id="contributing">Contributing</h2>
   <p>Pull requests are welcome. Every change is reviewed by the maintainer before it lands. Nothing lands unless <code>make ci</code> passes. Read <a href="https://github.com/ivonexauce/UMBA-DIVE/blob/rebrand/umba-dive/CONTRIBUTING.md">CONTRIBUTING.md</a> for setup and the rules that keep this safe to run on people's machines.</p>
   <p class="muted small">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project. Original Freefall code remains under the MIT License (see <a href="../../LICENSE">LICENSE</a> and <a href="../../NOTICE">NOTICE</a>).</p>
 </article>
+</div>
 
 </main>
 
@@ -94,14 +129,14 @@ cargo fmt --manifest-path clients/Cargo.toml --all --check  # Rust format</code>
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="../../" aria-label="UMBA DIVE home">
-        <img src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <img loading="lazy" decoding="async" src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
         <span class="brand-name">UMBA DIVE</span>
       </a>
       <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
       <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
     </div>
     <div class="foot-col">
-      <h4>Product</h4>
+      <h2>Product</h2>
       <ul>
         <li><a href="../../#features">Features</a></li>
         <li><a href="../../#providers">AI providers</a></li>
@@ -110,7 +145,7 @@ cargo fmt --manifest-path clients/Cargo.toml --all --check  # Rust format</code>
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Documentation</h4>
+      <h2>Documentation</h2>
       <ul>
         <li><a href="../../docs/">Documentation portal</a></li>
         <li><a href="../../docs/getting-started/">Getting started</a></li>
@@ -120,7 +155,7 @@ cargo fmt --manifest-path clients/Cargo.toml --all --check  # Rust format</code>
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Compare &amp; guides</h4>
+      <h2>Compare &amp; guides</h2>
       <ul>
         <li><a href="../../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
         <li><a href="../../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
@@ -129,7 +164,7 @@ cargo fmt --manifest-path clients/Cargo.toml --all --check  # Rust format</code>
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Platforms</h4>
+      <h2>Platforms</h2>
       <ul>
         <li><a href="../../openai-skydive-alternative-windows/">For Windows</a></li>
         <li><a href="../../openai-skydive-alternative-linux/">For Linux</a></li>
@@ -137,7 +172,7 @@ cargo fmt --manifest-path clients/Cargo.toml --all --check  # Rust format</code>
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul>
         <li><a href="../../about/">About UMBA Consulting Engineers</a></li>
         <li><a href="../../security/">Security &amp; privacy</a></li>

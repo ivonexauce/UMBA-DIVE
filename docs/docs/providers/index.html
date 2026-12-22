@@ -19,8 +19,11 @@
 <meta name="theme-color" content="#040b14">
 <link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../style.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dive.umbaconsulting.com/og.png">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../../" aria-label="UMBA DIVE home">
@@ -32,7 +35,7 @@
       <a href="../../#features">Features</a>
       <a href="../../#providers">AI providers</a>
       <a href="../../download/">Downloads</a>
-      <a href="../../docs/">Documentation</a>
+      <a href="../../docs/" aria-current="page">Documentation</a>
       <a href="../../changelog/">Changelog</a>
       <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
       <a class="btn nav-cta" href="../../download/">Download</a>
@@ -40,7 +43,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero hero-subpage">
   <div class="wrap">
@@ -50,8 +53,37 @@
   </div>
 </section>
 
-<article class="wrap">
-  <h2>Planner models</h2>
+<div class="wrap docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <div>
+      <p class="side-label">Documentation</p>
+      <nav class="side-nav" aria-label="Documentation guides">
+        <a href="../">All guides</a>
+        <a href="../getting-started/">Getting started</a>
+        <a href="../installation/">Installation</a>
+        <a href="../user-guide/">User guide</a>
+        <a href="../providers/" aria-current="page">AI providers</a>
+        <a href="../troubleshooting/">Troubleshooting</a>
+        <a href="../developers/">Developer guide</a>
+      </nav>
+    </div>
+    <div>
+      <p class="side-label">On this page</p>
+      <nav class="toc" aria-label="On this page">
+        <a href="#planner-models">Planner models</a>
+        <a href="#decision-models">Decision models</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#speech-to-text">Speech to text</a>
+      </nav>
+    </div>
+    <div class="side-cta">
+      <strong>Get UMBA DIVE v0.3.0</strong>
+      <span>macOS DMG available now. Windows and Linux installers are pending publication.</span>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Download for macOS</a>
+    </div>
+  </aside>
+  <article class="docs-article">
+  <h2 id="planner-models">Planner models</h2>
   <div class="table">
   <table>
     <thead><tr><th>Provider string</th><th>Uses</th></tr></thead>
@@ -70,7 +102,7 @@
   </table>
   </div>
 
-  <h2>Decision models</h2>
+  <h2 id="decision-models">Decision models</h2>
   <p>Quick yes/no and pick-one judgments go to a decision backend:</p>
   <ul>
     <li><code>openai:gpt-6-luna</code> &mdash; OpenAI Decisions API</li>
@@ -80,11 +112,11 @@
     <li><code>local</code> &mdash; offline heuristics, used when no key is set</li>
   </ul>
 
-  <h2>Credentials</h2>
+  <h2 id="credentials">Credentials</h2>
   <p>Keys are read from environment variables (<code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code>, <code>GEMINI_API_KEY</code>, <code>OPENROUTER_API_KEY</code>, <code>DEEPSEEK_API_KEY</code>, ...) at call time and never written to disk. Use another variable name with <code>--key-env anthropic=MY_CLAUDE_KEY</code>. See <code>.env.example</code>.</p>
   <p class="note"><strong>Never include actual secrets or API keys in configuration files or issue reports.</strong> Provider errors that echo a key back are scrubbed before they are shown or logged.</p>
 
-  <h2>Speech to text</h2>
+  <h2 id="speech-to-text">Speech to text</h2>
   <ul>
     <li><code>openai:gpt-4o-mini-transcribe</code> by default</li>
     <li><code>deepseek:asr</code>, <code>gemini:<model></code></li>
@@ -94,6 +126,7 @@
 
   <p class="muted small">Next: <a href="../user-guide/">User guide</a> &middot; <a href="../troubleshooting/">Troubleshooting</a></p>
 </article>
+</div>
 
 </main>
 
@@ -101,14 +134,14 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="../../" aria-label="UMBA DIVE home">
-        <img src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <img loading="lazy" decoding="async" src="../../assets/umba-mark-light.png" alt="" width="34" height="34">
         <span class="brand-name">UMBA DIVE</span>
       </a>
       <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
       <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
     </div>
     <div class="foot-col">
-      <h4>Product</h4>
+      <h2>Product</h2>
       <ul>
         <li><a href="../../#features">Features</a></li>
         <li><a href="../../#providers">AI providers</a></li>
@@ -117,7 +150,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Documentation</h4>
+      <h2>Documentation</h2>
       <ul>
         <li><a href="../../docs/">Documentation portal</a></li>
         <li><a href="../../docs/getting-started/">Getting started</a></li>
@@ -127,7 +160,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Compare &amp; guides</h4>
+      <h2>Compare &amp; guides</h2>
       <ul>
         <li><a href="../../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
         <li><a href="../../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
@@ -136,7 +169,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Platforms</h4>
+      <h2>Platforms</h2>
       <ul>
         <li><a href="../../openai-skydive-alternative-windows/">For Windows</a></li>
         <li><a href="../../openai-skydive-alternative-linux/">For Linux</a></li>
@@ -144,7 +177,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul>
         <li><a href="../../about/">About UMBA Consulting Engineers</a></li>
         <li><a href="../../security/">Security &amp; privacy</a></li>

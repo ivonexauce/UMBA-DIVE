@@ -80,7 +80,7 @@
       var query = input.value.toLowerCase().trim();
       items.forEach(function (item) {
         var text = (item.textContent || '').toLowerCase();
-        item.style.display = !query || text.indexOf(query) >= 0 ? 'block' : 'none';
+        item.style.display = !query || text.indexOf(query) >= 0 ? '' : 'none';
       });
     });
   }
