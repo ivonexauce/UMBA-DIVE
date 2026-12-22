@@ -46,14 +46,16 @@ def test_htaccess_exists_with_error_document_and_headers():
     # Inline styles must remain compatible under the CSP.
     assert "style-src 'self' 'unsafe-inline'" in text
     assert "script-src 'self'" in text
+    # HTML revalidates so versioned asset URLs are picked up immediately.
+    assert 'Header set Cache-Control "no-cache, must-revalidate"' in text
 
 
 def test_404_html_uses_root_absolute_urls():
     """404.html must resolve from nested missing paths: root-absolute assets/links."""
     t = (DOCS / "404.html").read_text(encoding="utf-8")
     for root_abs in (
-        'href="/style.css"',
-        'src="/site.js"',
+        'href="/style.css?v=',
+        'src="/site.js?v=',
         'href="/download/"',
         'href="/docs/"',
         'href="/favicon.svg"',
