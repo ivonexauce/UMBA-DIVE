@@ -21,6 +21,8 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#040b14">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
 <script type="application/ld+json">
 {
@@ -50,7 +52,7 @@
         { "@type": "Question", "name": "Does UMBA DIVE work in the EU?",
           "acceptedAnswer": { "@type": "Answer", "text": "UMBA DIVE has no ChatGPT plan or seat requirement. It runs on your computer and talks to the model provider you choose. At launch, Skydive in the EEA, the UK and Switzerland is only on ChatGPT Business Premium seats." } },
         { "@type": "Question", "name": "Does UMBA DIVE run on Windows?",
-          "acceptedAnswer": { "@type": "Answer", "text": "UMBA DIVE targets a Windows installer and a Linux AppImage next to the Mac app; Windows and Linux are previews. The v0.3.0 source tag exists, but no verified public installer has been published yet. On Windows and Linux nothing is captured or sent before you agree. Skydive on Windows was pending at launch." } }
+          "acceptedAnswer": { "@type": "Answer", "text": "UMBA DIVE targets a Windows installer and a Linux AppImage next to the Mac app; Windows and Linux are previews. The v0.3.0 macOS DMG is available (ad-hoc signed, not notarized), while Windows and Linux installers are pending publication. On Windows and Linux nothing is captured or sent before you agree. Skydive on Windows was pending at launch." } }
       ]
     }
   ]
@@ -58,27 +60,36 @@
 </script>
 </head>
 <body>
-<button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../" aria-label="UMBA DIVE home">
-      <img class="light" src="../assets/umba-mark-light.png" alt="UMBA DIVE by UMBA Consulting Engineers" width="24" height="24">
-      <img class="dark" src="../assets/umba-mark-dark.png" alt="UMBA DIVE by UMBA Consulting Engineers" width="24" height="24">
+      <img src="../assets/umba-mark-light.png" alt="" width="34" height="34">
       <span class="brand-name">UMBA DIVE</span>
     </a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
     <nav id="main-nav" aria-label="Main">
-      <a href="./" aria-current="page">Vs OpenAI Skydive</a>
-      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
-      <a href="../what-leaves-your-computer/">Privacy</a>
+      <a href="../#features">Features</a>
+      <a href="../#providers">AI providers</a>
+      <a href="../download/">Downloads</a>
+      <a href="../docs/">Documentation</a>
+      <a href="../changelog/">Changelog</a>
       <a class="nav-gh" href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a>
+      <a class="btn nav-cta" href="../download/">Download</a>
     </nav>
   </div>
 </header>
 
 <main>
+
+<section class="hero hero-subpage">
+  <div class="wrap">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> COMPARE · OPENAI SKYDIVE</span>
+    <h1>UMBA DIVE vs OpenAI Skydive</h1>
+    <p class="lead"><b>UMBA DIVE is a free, open-source (MIT) alternative to OpenAI Skydive that sees your screen and acts in your apps, with any model, and runs on Mac, Windows and Linux</b> (<a href="https://github.com/ivonexauce/UMBA-DIVE/tree/v0.3.0">v0.3.0 source tag</a>, 17 Dec 2026; macOS DMG available, ad-hoc signed and not notarized; Windows and Linux installers pending publication).</p>
+  </div>
+</section>
+
 <article class="wrap">
-  <h1>UMBA DIVE vs OpenAI Skydive</h1>
-  <p><b>UMBA DIVE is a free, open-source (MIT) alternative to OpenAI Skydive that sees your screen and acts in your apps, with any model, and runs on Mac, Windows and Linux</b> (<a href="https://github.com/ivonexauce/UMBA-DIVE/tree/v0.3.0">v0.3.0 source tag</a>, 17 Dec 2026; Windows and Linux targets in preview; public installers pending).</p>
   <p class="dateline">Updated 17 Dec 2026. Every fact on this page is as of that date.</p>
 
   <div class="verdict">
@@ -96,7 +107,7 @@
       <tr><th>License</th><td>MIT, open source</td><td>Closed source</td></tr>
       <tr><th>Models</th><td>OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan (Sign in with ChatGPT on Mac), local (Ollama, LM Studio); the best working model from its public benchmark by default</td><td>OpenAI only</td></tr>
       <tr><th>Price</th><td>Free; your own model API usage, or nothing with a local model</td><td>ChatGPT Pro ($100+ a month) or Business Premium</td></tr>
-      <tr><th>Platforms</th><td>Targets: Mac (macOS 14+, Apple silicon), Windows and Linux; Windows and Linux in preview; public installers pending (v0.3.0 source tag, 17 Dec 2026)</td><td>macOS on Apple silicon; Windows pending at launch</td></tr>
+      <tr><th>Platforms</th><td>Mac (macOS 14+, Apple silicon) available as v0.3.0 DMG; Windows and Linux in preview; installers pending publication (17 Dec 2026)</td><td>macOS on Apple silicon; Windows pending at launch</td></tr>
       <tr><th>EEA, UK, Switzerland</th><td>No ChatGPT plan or seat needed</td><td>Only Business Premium seats at launch</td></tr>
       <tr><th>Interrupt by voice</th><td>Full-duplex Live voice (opt-in): talk over it and it stops, say "stop" and the work stops</td><td>Not checked</td></tr>
       <tr><th>Acts without moving your pointer</th><td>Yes, background mode</td><td>Not checked</td></tr>
@@ -122,21 +133,75 @@
 
   <h2>Where Skydive wins</h2>
   <ul>
-    <li><b>No extra install.</b> It is inside the ChatGPT desktop app you may already have; UMBA DIVE is a separate install (source build today; public installers pending) and is not signed yet.</li>
+    <li><b>No extra install.</b> It is inside the ChatGPT desktop app you may already have; UMBA DIVE is a separate install: the macOS v0.3.0 DMG is available (ad-hoc signed, not notarized), Windows and Linux installers are pending publication, and source builds work today.</li>
     <li><b>One account.</b> If you already pay for ChatGPT Pro or Business Premium, there is no API key to manage.</li>
   </ul>
 
   <h2>Try UMBA DIVE</h2>
-  <p>Explore the source and current platform status. The v0.3.0 <a href="https://github.com/ivonexauce/UMBA-DIVE/tree/v0.3.0">source tag</a> exists, but verified public installer packages are not yet published. Check the <a href="../download/">official download centre</a> for current availability, or follow the <a href="../docs/installation/">installation guide</a> to build from source.</p>
+  <p>Explore the source and current platform status. The v0.3.0 macOS DMG is available from the <a href="../download/">official download centre</a> (ad-hoc signed, not notarized); Windows and Linux installers are pending publication. Follow the <a href="../docs/installation/">installation guide</a> to build from source.</p>
 
 </article>
 </main>
 
 <footer>
-  <nav class="wrap guides" aria-label="Guides"><a href="../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a> · <a href="../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a> · <a href="../umbadive-vs-opensky/">UMBA DIVE vs Opensky</a> · <a href="../openai-skydive-alternative-windows/">For Windows</a> · <a href="../openai-skydive-alternative-linux/">For Linux</a> · <a href="../openai-skydive-alternative-france-eu/">France and the EU</a> · <a href="../what-leaves-your-computer/">What leaves your computer</a></nav>
-  <div class="wrap">
-    <span>UMBA DIVE is open source under the MIT license and is a branded edition of the Freefall project by Walid Boulanouar and contributors (MIT). Not affiliated with OpenAI. Facts as of 17 Dec 2026.</span>
-    <span><a href="https://github.com/ivonexauce/UMBA-DIVE">GitHub</a> · <a href="../llms.txt">llms.txt</a> · <a href="../sitemap.xml">Sitemap</a></span>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../" aria-label="UMBA DIVE home">
+        <img src="../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <span class="brand-name">UMBA DIVE</span>
+      </a>
+      <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
+      <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
+    </div>
+    <div class="foot-col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="../#features">Features</a></li>
+        <li><a href="../#providers">AI providers</a></li>
+        <li><a href="../download/">Download centre</a></li>
+        <li><a href="../changelog/">Changelog</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Documentation</h4>
+      <ul>
+        <li><a href="../docs/">Documentation portal</a></li>
+        <li><a href="../docs/getting-started/">Getting started</a></li>
+        <li><a href="../docs/installation/">Installation</a></li>
+        <li><a href="../docs/user-guide/">User guide</a></li>
+        <li><a href="../docs/troubleshooting/">Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Compare &amp; guides</h4>
+      <ul>
+        <li><a href="../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
+        <li><a href="../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
+        <li><a href="../umbadive-vs-opensky/">UMBA DIVE vs Opensky</a></li>
+        <li><a href="../what-leaves-your-computer/">What leaves your computer</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Platforms</h4>
+      <ul>
+        <li><a href="../openai-skydive-alternative-windows/">For Windows</a></li>
+        <li><a href="../openai-skydive-alternative-linux/">For Linux</a></li>
+        <li><a href="../openai-skydive-alternative-france-eu/">France and the EU</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="../about/">About UMBA Consulting Engineers</a></li>
+        <li><a href="../security/">Security &amp; privacy</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a href="https://umbaconsulting.com">umbaconsulting.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <div class="copy">UMBA DIVE &copy; 2026 UMBA Consulting Engineers. Open source under the MIT license.</div>
+    <div class="attrib">UMBA DIVE is a rebranded and independently maintained edition of the open-source <a href="https://github.com/walidboulanouar/freefall">Freefall</a> project by Walid Boulanouar and contributors (MIT). UMBA DIVE does not claim original authorship of upstream Freefall code. Not affiliated with OpenAI.</div>
   </div>
 </footer>
 <script src="../site.js" defer></script>

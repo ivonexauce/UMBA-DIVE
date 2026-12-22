@@ -23,11 +23,22 @@ UMBA DIVE is a voice and screen agent for Mac, Windows and Linux (Windows and Li
 
 ## Install
 
-The current source version is **v0.3.0** (17 Dec 2026). The Git tag exists, but the automated release workflow did not complete and **there is no published GitHub Release with verified installer assets yet**. The macOS DMG, Windows MSI and Linux AppImage are therefore not available for public download at this time.
+The current version is **v0.3.0** (17 Dec 2026). **The macOS DMG is available now** from the official GitHub Release:
 
-- Check the [official download centre](https://dive.umbaconsulting.com/download/) for current package status.
-- Follow [GitHub Releases](https://github.com/ivonexauce/UMBA-DIVE/releases) for verified installers and SHA256SUMS when published.
-- Do not use direct `releases/latest/download` links or the one-line installer until a public release is available.
+- **[Download `UMBA-DIVE.dmg` (117 MB)](https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg)** — macOS 14 or later on Apple silicon. The app and its bundled brain need no Python, Xcode or terminal.
+- [Download `SHA256SUMS`](https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/SHA256SUMS) — expected SHA-256 for the v0.3.0 DMG: `9d7f9be1eddc1036ce5d1c57ecdc28b671dc93817365822277afc6f71caa04aa`.
+- [v0.3.0 release page](https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0) — release notes, `SHA256SUMS` and the SPDX SBOM.
+- [Official download centre](https://dive.umbaconsulting.com/download/) — checksums, first-open steps and platform status.
+
+**First open on a Mac:** the DMG is **ad-hoc signed with the hardened runtime and not notarized by Apple**, so macOS blocks the first launch on a downloaded copy. Open **System Settings > Privacy & Security** and click **Open Anyway** (or right-click the app in Finder and choose **Open**). This is needed once per downloaded copy; do not disable Gatekeeper. The v0.3.0 release is marked as a pre-release for that reason.
+
+Verify the DMG before opening it:
+
+```bash
+shasum -a 256 -c SHA256SUMS --ignore-missing
+```
+
+The **Windows MSI** and **Linux AppImage** are preview targets and their installers are **pending publication**; the Windows installer is not published yet. Do not use direct `releases/latest/download` links or the one-line installer; download only the exact v0.3.0 assets from the release page.
 
 **Build from source (macOS):** needs the Command Line Tools (`xcode-select --install`, no Xcode) and Python 3.11+ or [uv](https://docs.astral.sh/uv/):
 
@@ -63,7 +74,7 @@ make doctor                                                  # source checkout o
 
 The app writes `readiness.json` when it opens and on every request (permissions, whether the model key is saved, the talk shortcut; never a key or your text). In `make doctor`, the section **UMBA DIVE.app's own permissions** is the one that counts; the permissions at the top belong to the terminal and matter only for `umbadive run` there. If a request does nothing, the answer card names the missing permission and where to turn it on.
 
-**Linux x86_64 preview.** The AppImage is a planned preview package and is not publicly downloadable yet. Check the [download centre](https://dive.umbaconsulting.com/download/) for publication status. After an official AppImage is published, its release notes will include the verified installation instructions.
+**Windows x64 and Linux x86_64 preview.** The Windows MSI and Linux AppImage are preview targets and are pending publication; those installers are not published yet. Check the [download centre](https://dive.umbaconsulting.com/download/) for publication status. On both platforms, nothing is captured or sent before you agree to the named services. Both still need more testing on real machines, so expect rough edges and please report what you find.
 
 To try the offline demo with a simulated screen, use two terminals. Start with no other UMBA DIVE brain running.
 
@@ -517,13 +528,14 @@ Replace the example URL with your gateway URL; for a gateway on another host, us
 
 **The app says it cannot find its brain.** Run `make app` in the UMBA DIVE folder (it records where the brain lives), then click Retry. `make doctor` explains anything else that is missing.
 
-**Windows or Linux?** Yes, in preview. v0.3.0 targets a Windows x64 installer (an MSI, not signed yet) and a Linux x86_64 AppImage (X11 and Wayland), but **no verified public installer has been published yet** because the automated release workflow did not complete. Check the [download centre](https://dive.umbaconsulting.com/download/) for availability, or [build from source](https://dive.umbaconsulting.com/docs/installation/). On both platforms, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
+**Windows or Linux?** Yes, in preview. v0.3.0 targets a Windows x64 installer (an MSI, not signed yet) and a Linux x86_64 AppImage (X11 and Wayland); both installers are **pending publication** and not available for download yet. The [macOS DMG](https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg) is available now. Check the [download centre](https://dive.umbaconsulting.com/download/) for availability, or [build from source](https://dive.umbaconsulting.com/docs/installation/). On both Windows and Linux, nothing is captured or sent before you agree to the services named. Both still need more testing on real machines, so expect rough edges and please report what you find.
 
 <a id="intel-mac"></a>**Intel Mac?** Not supported, and not tested; UMBA DIVE says so plainly instead of failing. `UMBA-DIVE.dmg` is built for Apple silicon only. A source install (`make app`) stops at the `cryptography` package: since version 49 it ships no ready-made wheel for Intel Macs, so pip builds it, which needs a Rust toolchain and OpenSSL 3 (macOS only has LibreSSL). UMBA DIVE does not pin an older `cryptography` because those versions have known security advisories. To try anyway, at your own risk: install Rust with [rustup](https://rustup.rs) and OpenSSL 3 (for example Homebrew's `openssl@3` formula), then run `export OPENSSL_DIR="$(brew --prefix openssl@3)"` and `make app` (the [cryptography install docs](https://cryptography.io/en/latest/installation/#building-cryptography-on-macos) have the details). Other parts may still not work on an Intel Mac.
 
 ## Roadmap
 
-- Signed and notarized app downloads, so you do not need to build the app yourself.
+- Developer ID signed and notarized macOS downloads, so macOS opens UMBA DIVE without Gatekeeper approval.
+- Windows MSI and Linux AppImage public downloads (preview installers pending publication).
 - MCP server: more tools and remote brains.
 - More providers and decision backends.
 - Published latency benchmarks across models.

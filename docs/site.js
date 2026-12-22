@@ -8,7 +8,7 @@
   var nav = document.getElementById('main-nav');
 
   if (btn && nav) {
-    var desktop = window.matchMedia('(min-width: 721px)');
+    var desktop = window.matchMedia('(min-width: 861px)');
 
     function firstFocusable() {
       return nav.querySelector('a[href], button, [tabindex]:not([tabindex="-1"])');

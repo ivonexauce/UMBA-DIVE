@@ -16,8 +16,20 @@ Developer ID signed and notarized release would be produced.
   and `NOTICE`)
 
 The local build is **ad-hoc signed** because this machine has no Developer ID
-certificate and no notary credentials. No force-push, tag rewrite, or remote
-ref deletion is part of the build.
+certificate and no notary credentials. The v0.3.0 DMG is published as a GitHub
+Release pre-release with `SHA256SUMS` and an SPDX SBOM:
+
+- [v0.3.0 release](https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0)
+- [UMBA-DIVE.dmg](https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg)
+  (122,838,002 bytes; SHA-256
+  `9d7f9be1eddc1036ce5d1c57ecdc28b671dc93817365822277afc6f71caa04aa`)
+- [SHA256SUMS](https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/SHA256SUMS)
+
+Because it is ad-hoc signed and not notarized, macOS Gatekeeper blocks the
+first open of a downloaded copy until the user approves it once in System
+Settings > Privacy & Security ("Open Anyway"). Windows and Linux installers
+remain pending publication. No force-push, tag rewrite, or remote ref deletion
+is part of the build.
 
 ## Reproducible scripts
 

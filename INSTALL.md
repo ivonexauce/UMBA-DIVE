@@ -4,18 +4,27 @@ UMBA DIVE is a rebranded, independently maintained edition of the open-source
 Freefall project by UMBA Consulting Engineers. See [README.md](README.md) and
 [NOTICE](NOTICE) for the full product documentation and provenance.
 
-This checkout ships a local macOS build:
+**Download for macOS (official v0.3.0 release):**
+[`UMBA-DIVE.dmg`](https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg)
+(117 MB) and
+[`SHA256SUMS`](https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/SHA256SUMS)
+are published on [GitHub Releases](https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0).
+Expected SHA-256 for the v0.3.0 DMG:
+`9d7f9be1eddc1036ce5d1c57ecdc28b671dc93817365822277afc6f71caa04aa`.
+Windows and Linux installers are pending publication.
+
+The published DMG is **ad-hoc signed with the hardened runtime, not Developer ID
+signed and not notarized**. macOS Gatekeeper blocks the first launch on a
+downloaded copy until you explicitly allow it once. See
+[LIMITATIONS.md](LIMITATIONS.md) and [RELEASE.md](RELEASE.md).
+
+This checkout can also produce a local macOS build:
 
 - `dist/UMBA-DIVE.dmg`
 - `dist/UMBA DIVE.app`
 - `dist/checksums.txt`
 - `dist/release-report.md`
 - `dist/test-report.md`
-
-The build is **ad-hoc signed, not Developer ID signed and not notarized**. It
-runs on the Mac that built it; on another Mac macOS Gatekeeper will block the
-first launch until you explicitly allow it. See [LIMITATIONS.md](LIMITATIONS.md)
-and [RELEASE.md](RELEASE.md).
 
 ## Requirements
 
@@ -29,15 +38,15 @@ local delivery; their upstream preview packaging is documented in the README.
 
 ## Install from the DMG
 
-1. Verify the download from the folder that contains `checksums.txt`:
+1. Download `UMBA-DIVE.dmg` and `SHA256SUMS` from the same official
+   v0.3.0 GitHub Release, then verify in the folder that contains both:
 
    ```sh
-   cd dist
-   shasum -a 256 -c checksums.txt
+   shasum -a 256 -c SHA256SUMS --ignore-missing
    ```
 
-   Every line must say `OK`. The DMG is the only installer; the app inside it
-   contains its own Python runtime and brain.
+   The DMG line must say `OK`. The DMG is the only published installer; the app
+   inside it contains its own Python runtime and brain.
 
 2. Open `UMBA-DIVE.dmg` and drag **UMBA DIVE** to **Applications**.
 

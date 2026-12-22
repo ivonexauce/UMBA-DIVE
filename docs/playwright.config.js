@@ -3,7 +3,9 @@
 const config = {
   testDir: './',
   use: {
-    executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    launchOptions: {
+      executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    },
     headless: true,
     viewport: { width: 1280, height: 720 },
   },
