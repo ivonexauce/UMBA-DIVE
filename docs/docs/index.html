@@ -19,8 +19,11 @@
 <meta name="theme-color" content="#040b14">
 <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dive.umbaconsulting.com/og.png">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../" aria-label="UMBA DIVE home">
@@ -40,12 +43,12 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero hero-subpage">
   <div class="wrap">
     <span class="eyebrow"><span class="eyebrow-dot"></span> DOCUMENTATION</span>
-    <h1>Everything you need<br><span>to get going.</span></h1>
+    <h1>Everything you need to get going.</h1>
     <p class="lead">Install UMBA DIVE, connect your model and learn the workflows &mdash; from first launch to advanced integrations.</p>
     <div class="search-wrap">
       <span class="search-icon" aria-hidden="true">
@@ -58,14 +61,38 @@
 
 <section class="wrap docs-portal-section">
   <h2>Guides</h2>
-  <p>Six focused guides covering install, daily use and development.</p>
-  <ul class="doc-list">
-    <li><a href="getting-started/">Getting started</a><span class="desc">Install, first launch, connect an AI provider, run your first task.</span></li>
-    <li><a href="installation/">Installation</a><span class="desc">macOS DMG, Windows and Linux preview guides, system requirements, permissions.</span></li>
-    <li><a href="user-guide/">User guide</a><span class="desc">Main interface, conversations, agent workflows, modes, configuration.</span></li>
-    <li><a href="providers/">AI providers</a><span class="desc">Configured providers, credentials, connection, common errors.</span></li>
-    <li><a href="troubleshooting/">Troubleshooting</a><span class="desc">Installation, launch, provider and permission problems.</span></li>
-    <li><a href="developers/">Developer guide</a><span class="desc">Architecture, building from source, running tests, contributing.</span></li>
+  <p>Six focused guides covering install, daily use and development. Filter by typing above.</p>
+  <ul class="doc-list docs-home-grid">
+    <li>
+      <span class="doc-tag">Quick start</span>
+      <a href="getting-started/">Getting started</a>
+      <span class="desc">Install, first launch, connect an AI provider, run your first task.</span>
+    </li>
+    <li>
+      <span class="doc-tag">Setup</span>
+      <a href="installation/">Installation</a>
+      <span class="desc">macOS DMG, Windows and Linux preview guides, system requirements, permissions.</span>
+    </li>
+    <li>
+      <span class="doc-tag">Daily use</span>
+      <a href="user-guide/">User guide</a>
+      <span class="desc">Main interface, conversations, agent workflows, modes, configuration.</span>
+    </li>
+    <li>
+      <span class="doc-tag">Models</span>
+      <a href="providers/">AI providers</a>
+      <span class="desc">Configured providers, credentials, connection, common errors.</span>
+    </li>
+    <li>
+      <span class="doc-tag">Fixes</span>
+      <a href="troubleshooting/">Troubleshooting</a>
+      <span class="desc">Installation, launch, provider and permission problems.</span>
+    </li>
+    <li>
+      <span class="doc-tag">Build</span>
+      <a href="developers/">Developer guide</a>
+      <span class="desc">Architecture, building from source, running tests, contributing.</span>
+    </li>
   </ul>
 </section>
 
@@ -79,6 +106,15 @@
     <li><a href="../#providers">Model providers</a><span class="desc">Supported planners, decision models and speech providers.</span></li>
     <li><a href="https://github.com/ivonexauce/UMBA-DIVE">Source on GitHub</a><span class="desc">Browse the code, open issues, contribute.</span></li>
   </ul>
+</section>
+
+<section class="wrap docs-portal-section">
+  <div class="showcase">
+    <div class="showcase-frame">
+      <img src="../assets/umbadive-app-states-dark.webp" alt="UMBA DIVE companion states: Idle, Listening, Thinking, Working, Paused, Error and Done." width="2308" height="424" loading="lazy" decoding="async">
+    </div>
+    <div class="showcase-caption"><span>Companion states &middot; Idle to Done</span><span>The same visible states across every guide.</span></div>
+  </div>
 </section>
 
 <section class="cta">
@@ -99,14 +135,14 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="../" aria-label="UMBA DIVE home">
-        <img src="../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <img loading="lazy" decoding="async" src="../assets/umba-mark-light.png" alt="" width="34" height="34">
         <span class="brand-name">UMBA DIVE</span>
       </a>
       <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
       <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
     </div>
     <div class="foot-col">
-      <h4>Product</h4>
+      <h2>Product</h2>
       <ul>
         <li><a href="../#features">Features</a></li>
         <li><a href="../#providers">AI providers</a></li>
@@ -115,7 +151,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Documentation</h4>
+      <h2>Documentation</h2>
       <ul>
         <li><a href="../docs/">Documentation portal</a></li>
         <li><a href="../docs/getting-started/">Getting started</a></li>
@@ -125,7 +161,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Compare &amp; guides</h4>
+      <h2>Compare &amp; guides</h2>
       <ul>
         <li><a href="../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
         <li><a href="../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
@@ -134,7 +170,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Platforms</h4>
+      <h2>Platforms</h2>
       <ul>
         <li><a href="../openai-skydive-alternative-windows/">For Windows</a></li>
         <li><a href="../openai-skydive-alternative-linux/">For Linux</a></li>
@@ -142,7 +178,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul>
         <li><a href="../about/">About UMBA Consulting Engineers</a></li>
         <li><a href="../security/">Security &amp; privacy</a></li>

@@ -61,6 +61,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../" aria-label="UMBA DIVE home">
@@ -80,7 +81,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero hero-subpage">
   <div class="wrap">
@@ -90,7 +91,8 @@
   </div>
 </section>
 
-<article class="wrap">
+<div class="wrap page-layout">
+  <article class="page-main">
   <p class="dateline">Updated 17 Dec 2026. Every fact on this page is as of that date.</p>
 
   <div class="verdict">
@@ -98,7 +100,7 @@
     <p>Both are MIT licensed, both target Mac, Windows and Linux, and both let you talk to your computer and have it act. UMBA DIVE is the stronger pick: it works with any model and picks the best working one from its public benchmark, its full-duplex Live voice stops when you talk over it, it enforces its safety checks in code, it can act without moving your pointer, and other agents can drive it over MCP. Opensky's edge today is signing: its Mac and Windows downloads are signed and its Mac app is notarized, while UMBA DIVE's v0.3.0 macOS DMG is ad-hoc signed and not notarized and its Windows and Linux installers are pending publication.</p>
   </div>
 
-  <h2>Side by side</h2>
+  <h2 id="side-by-side">Side by side</h2>
   <p class="muted small">As of 17 Dec 2026. Opensky facts come from <a href="https://github.com/saadkamal/opensky">its README</a> for version 0.9.0. "Not in its README" means the README does not say, not that the answer is no.</p>
   <div class="table">
   <table>
@@ -122,7 +124,7 @@
   </div>
   <p class="muted small">There are other projects named OpenSky; this page is about <a href="https://github.com/saadkamal/opensky">github.com/saadkamal/opensky</a>. More projects, including DeskDive, Open Skydive (Valen Team) and OpenDive, are compared in <a href="../best-openai-skydive-alternatives/">the best OpenAI Skydive alternatives</a>.</p>
 
-  <h2>Pick UMBA DIVE if</h2>
+  <h2 id="pick-umba-dive-if">Pick UMBA DIVE if</h2>
   <ul>
     <li>You want one agent on Mac, Windows and Linux that works with the model you already pay for, your ChatGPT plan, or a local model.</li>
     <li>You want a voice you can interrupt: talk over it, or say "stop".</li>
@@ -131,13 +133,13 @@
     <li>You want Claude Code, Codex or Cursor to drive it over MCP.</li>
   </ul>
 
-  <h2>Pick Opensky if</h2>
+  <h2 id="pick-opensky-if">Pick Opensky if</h2>
   <ul>
     <li>You need a signed Windows installer or a notarized Mac app today.</li>
   </ul>
 
   <section class="faq">
-  <h2>FAQ</h2>
+  <h2 id="faq">FAQ</h2>
   <h3>Which is better, UMBA DIVE or Opensky?</h3>
   <p>UMBA DIVE for most people: it works with any model and picks the best working one from its public benchmark, has full-duplex Live voice you can talk over, enforces a confirmation before sending, deleting, buying or paying in code, acts in the background without moving your pointer, and has an MCP server. Opensky if you need a signed Windows installer today.</p>
   <h3>Do UMBA DIVE and Opensky both run on Windows and Linux?</h3>
@@ -153,20 +155,47 @@
     <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE">View on GitHub</a>
   </div>
 </article>
+  <aside class="page-rail" aria-label="Page summary">
+    <div class="rail-card rail-toc">
+      <h3>On this page</h3>
+      <ul class="rail-list">
+        <li><a href="#side-by-side">Side by side</a></li>
+        <li><a href="#pick-umba-dive-if">Pick UMBA DIVE if</a></li>
+        <li><a href="#pick-opensky-if">Pick Opensky if</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="rail-card">
+      <h3>At a glance</h3>
+      <ul class="rail-facts">
+        <li><span>Version</span><b>v0.3.0</b></li>
+        <li><span>License</span><b>MIT</b></li>
+        <li><span>Platforms</span><b>Mac, Win, Linux</b></li>
+        <li><span>macOS DMG</span><b>Available</b></li>
+      </ul>
+    </div>
+    <div class="rail-cta">
+      <h3>Try UMBA DIVE</h3>
+      <p>macOS DMG is available now; Windows and Linux installers are pending publication.</p>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Download for macOS</a>
+      <a class="rail-link" href="../download/">Download centre &rarr;</a>
+    </div>
+  </aside>
+</div>
 </main>
 
 <footer>
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="../" aria-label="UMBA DIVE home">
-        <img src="../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <img loading="lazy" decoding="async" src="../assets/umba-mark-light.png" alt="" width="34" height="34">
         <span class="brand-name">UMBA DIVE</span>
       </a>
       <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
       <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
     </div>
     <div class="foot-col">
-      <h4>Product</h4>
+      <h2>Product</h2>
       <ul>
         <li><a href="../#features">Features</a></li>
         <li><a href="../#providers">AI providers</a></li>
@@ -175,7 +204,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Documentation</h4>
+      <h2>Documentation</h2>
       <ul>
         <li><a href="../docs/">Documentation portal</a></li>
         <li><a href="../docs/getting-started/">Getting started</a></li>
@@ -185,7 +214,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Compare &amp; guides</h4>
+      <h2>Compare &amp; guides</h2>
       <ul>
         <li><a href="../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
         <li><a href="../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
@@ -194,7 +223,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Platforms</h4>
+      <h2>Platforms</h2>
       <ul>
         <li><a href="../openai-skydive-alternative-windows/">For Windows</a></li>
         <li><a href="../openai-skydive-alternative-linux/">For Linux</a></li>
@@ -202,7 +231,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul>
         <li><a href="../about/">About UMBA Consulting Engineers</a></li>
         <li><a href="../security/">Security &amp; privacy</a></li>

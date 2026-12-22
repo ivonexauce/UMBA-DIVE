@@ -5,14 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · UMBA DIVE</title>
 <meta name="robots" content="noindex">
+<meta property="og:title" content="Page not found · UMBA DIVE">
+<meta property="og:description" content="The page you were looking for could not be found. Return to UMBA DIVE, download the macOS app, or browse the documentation.">
+<meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#040b14">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dive.umbaconsulting.com/og.png">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="/" aria-label="UMBA DIVE home">
@@ -32,17 +38,26 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="hero hero-subpage is-center">
   <div class="wrap">
-    <span class="eyebrow"><span class="eyebrow-dot"></span> ERROR 404</span>
-    <span class="not-found-code" aria-hidden="true">404</span>
-    <h1>Page not found</h1>
-    <p class="lead">The page you're looking for doesn't exist or has moved. Head back to the home page, download UMBA DIVE, or explore the documentation.</p>
-    <div class="hero-actions">
-      <a class="btn" href="/">Go to the home page</a>
-      <a class="btn secondary" href="/download/">Download UMBA DIVE</a>
-      <a class="btn secondary" href="/docs/">Documentation</a>
+    <div class="error-shell">
+      <span class="eyebrow"><span class="eyebrow-dot"></span> ERROR 404</span>
+      <span class="not-found-code" aria-hidden="true">404</span>
+      <h1>Page not found</h1>
+      <p class="lead">The page you're looking for doesn't exist or has moved. Head back to the home page, download UMBA DIVE, or explore the documentation.</p>
+      <div class="hero-actions is-center">
+        <a class="btn" href="/">Go to the home page</a>
+        <a class="btn secondary" href="/download/">Download UMBA DIVE</a>
+        <a class="btn secondary" href="/docs/">Documentation</a>
+      </div>
+      <nav class="error-links" aria-label="Popular pages">
+        <a href="/docs/getting-started/">Getting started</a>
+        <a href="/docs/installation/">Installation</a>
+        <a href="/changelog/">Changelog</a>
+        <a href="/security/">Security &amp; privacy</a>
+        <a href="/support/">Support</a>
+      </nav>
     </div>
   </div>
 </section>
@@ -52,14 +67,14 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="/" aria-label="UMBA DIVE home">
-        <img src="/assets/umba-mark-light.png" alt="" width="34" height="34">
+        <img loading="lazy" decoding="async" src="/assets/umba-mark-light.png" alt="" width="34" height="34">
         <span class="brand-name">UMBA DIVE</span>
       </a>
       <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
       <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
     </div>
     <div class="foot-col">
-      <h4>Product</h4>
+      <h2>Product</h2>
       <ul>
         <li><a href="/#features">Features</a></li>
         <li><a href="/#providers">AI providers</a></li>
@@ -68,7 +83,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Documentation</h4>
+      <h2>Documentation</h2>
       <ul>
         <li><a href="/docs/">Documentation portal</a></li>
         <li><a href="/docs/getting-started/">Getting started</a></li>
@@ -78,7 +93,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Compare &amp; guides</h4>
+      <h2>Compare &amp; guides</h2>
       <ul>
         <li><a href="/best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
         <li><a href="/umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
@@ -87,7 +102,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Platforms</h4>
+      <h2>Platforms</h2>
       <ul>
         <li><a href="/openai-skydive-alternative-windows/">For Windows</a></li>
         <li><a href="/openai-skydive-alternative-linux/">For Linux</a></li>
@@ -95,7 +110,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul>
         <li><a href="/about/">About UMBA Consulting Engineers</a></li>
         <li><a href="/security/">Security &amp; privacy</a></li>

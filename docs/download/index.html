@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../" aria-label="UMBA DIVE home">
@@ -42,25 +43,38 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero hero-subpage">
-  <div class="wrap">
-    <span class="eyebrow"><span class="eyebrow-dot"></span> OFFICIAL DOWNLOAD CENTRE</span>
-    <h1>Get UMBA DIVE<br><span>for your desktop.</span></h1>
-    <p class="lead">One desktop agent. Your preferred AI models. A workflow that stays under your control. The <strong>v0.3.0 macOS DMG</strong> is available now from GitHub Releases; Windows and Linux installers are pending publication.</p>
-    <div class="hero-actions">
-      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        Download macOS DMG
-      </a>
-      <a class="btn secondary" href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">View the v0.3.0 release</a>
+  <div class="wrap download-hero-grid">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot"></span> OFFICIAL DOWNLOAD CENTRE</span>
+      <h1>Get UMBA DIVE for your desktop.</h1>
+      <p class="lead">One desktop agent. Your preferred AI models. A workflow that stays under your control. The <strong>v0.3.0 macOS DMG</strong> is available now from GitHub Releases; it is ad-hoc signed and not notarized, and Windows and Linux installers are pending publication.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          Download macOS DMG
+        </a>
+        <a class="btn secondary" href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">View the v0.3.0 release</a>
+      </div>
+      <div class="download-hero-detail">
+        <div class="download-step-card"><strong>Version 0.3.0</strong><span>macOS 14+ on Apple silicon</span></div>
+        <div class="download-step-card"><strong>117 MB DMG</strong><span>App and local brain bundled</span></div>
+        <div class="download-step-card"><strong>Ad-hoc signed</strong><span>Not notarized &middot; approve first open once</span></div>
+      </div>
     </div>
-    <div class="download-hero-detail">
-      <div class="download-step-card"><strong>Version 0.3.0</strong><span>macOS 14+ on Apple silicon</span></div>
-      <div class="download-step-card"><strong>117 MB DMG</strong><span>App and local brain bundled</span></div>
-      <div class="download-step-card"><strong>Ad-hoc signed</strong><span>Not notarized &middot; approve first open once</span></div>
-    </div>
+    <aside class="download-ticket" aria-label="Release summary">
+      <div class="ticket-top"><span>Release ticket</span><b>Available now</b></div>
+      <strong>UMBA-DIVE.dmg</strong>
+      <p>v0.3.0 for macOS 14+ on Apple silicon. Ad-hoc signed with the hardened runtime and not notarized; SHA-256 and SBOM included in the release.</p>
+      <dl>
+        <div><dt>Version</dt><dd>0.3.0</dd></div>
+        <div><dt>Size</dt><dd>117 MB</dd></div>
+        <div><dt>Checksum</dt><dd>SHA256SUMS</dd></div>
+        <div><dt>Other OS</dt><dd>Pending</dd></div>
+      </dl>
+    </aside>
   </div>
 </section>
 
@@ -70,7 +84,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
     </div>
     <div>
-      <span class="strip-kicker">AVAILABLE NOW · v0.3.0 · macOS</span>
+      <span class="strip-kicker">Available now &middot; v0.3.0 &middot; macOS</span>
       <h2>UMBA-DIVE.dmg is published on GitHub Releases.</h2>
       <p>The v0.3.0 disk image contains the native Mac app and its bundled Python brain &mdash; no Python, Xcode or terminal required. Every copy is built from the v0.3.0 source tag. The release also includes <code>SHA256SUMS</code> and an SPDX SBOM.</p>
       <p><strong>This build is ad-hoc signed with the hardened runtime and is not notarized by Apple.</strong> macOS will block the first launch on a downloaded copy until you approve it once in System Settings &gt; Privacy &amp; Security (&ldquo;Open Anyway&rdquo;). Do not disable Gatekeeper.</p>
@@ -91,8 +105,8 @@
   </div>
 </section>
 
-<section class="wrap" id="platforms">
-  <div class="section-heading">
+<section class="wrap home-section tight-top" id="platforms">
+  <div class="section-head">
     <span class="eyebrow"><span class="eyebrow-dot"></span> PLATFORM SUPPORT</span>
     <h2>Choose your environment.</h2>
     <p>One agent across platforms. Here is exactly what is downloadable today.</p>
@@ -139,10 +153,11 @@
       </div>
     </article>
   </div>
+  <p class="muted small">Windows and Linux installers are pending publication. Download only from the official <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">GitHub Releases</a> page.</p>
 </section>
 
-<section class="wrap" id="first-open">
-  <div class="section-heading">
+<section class="wrap home-section tight-top" id="first-open">
+  <div class="section-head">
     <span class="eyebrow"><span class="eyebrow-dot"></span> FIRST OPEN ON MACOS</span>
     <h2>Approve UMBA DIVE once.</h2>
     <p>The DMG is ad-hoc signed, not notarized with an Apple Developer ID. Gatekeeper blocks the first launch until you approve this copy. This is expected, and you do not need to disable Gatekeeper.</p>
@@ -163,8 +178,8 @@
   </ol>
 </section>
 
-<section class="wrap" id="integrity">
-  <div class="section-heading">
+<section class="wrap home-section tight-top" id="integrity">
+  <div class="section-head">
     <span class="eyebrow"><span class="eyebrow-dot"></span> DOWNLOAD INTEGRITY</span>
     <h2>Verify every release.</h2>
     <p>Download the installer and <code>SHA256SUMS</code> from the same official GitHub Release, then verify the DMG before opening it. Expected SHA-256 for <code>UMBA-DIVE.dmg</code> v0.3.0:</p>
@@ -181,8 +196,8 @@ sha256sum -c SHA256SUMS --ignore-missing</code></pre>
   <p class="muted small">Only download from <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">github.com/ivonexauce/UMBA-DIVE/releases</a>. The v0.3.0 release is marked as a pre-release because it is ad-hoc signed and not notarized; the SBOM is published alongside the DMG.</p>
 </section>
 
-<section class="wrap" id="source">
-  <div class="section-heading">
+<section class="wrap home-section tight-top" id="source">
+  <div class="section-head">
     <span class="eyebrow"><span class="eyebrow-dot"></span> FOR DEVELOPERS</span>
     <h2>Build from source.</h2>
     <p>You can build UMBA DIVE from the repository on macOS. The same source tree holds the Windows and Linux preview targets; their installers are not published yet. Review the installation guide and project limitations first.</p>
@@ -194,8 +209,8 @@ open "app/build/UMBA DIVE.app"</code></pre>
   <p class="muted small">A source build is signed with a stable local identity by <code>make app</code>. See the <a href="../docs/installation/">complete installation guide</a> and <a href="../docs/developers/">developer guide</a>.</p>
 </section>
 
-<section class="wrap" id="after-install">
-  <div class="section-heading">
+<section class="wrap home-section tight-top" id="after-install">
+  <div class="section-head">
     <span class="eyebrow"><span class="eyebrow-dot"></span> AFTER INSTALLATION</span>
     <h2>Your first session.</h2>
   </div>
@@ -205,6 +220,10 @@ open "app/build/UMBA DIVE.app"</code></pre>
     <li><strong>Choose an AI provider.</strong> Sign in with your ChatGPT plan, add a hosted provider key, or pick Demo or a local model.</li>
     <li><strong>Start with a safe task.</strong> Try the dry run or an instant command like &ldquo;scroll down&rdquo;, then review actions before relying on the agent for important work.</li>
   </ol>
+  <figure class="doc-figure">
+    <img src="../assets/umbadive-app-onboarding-light.webp" alt="UMBA DIVE onboarding on macOS with sign-in, permissions and speech model steps." width="1080" height="800" loading="lazy" decoding="async">
+    <figcaption>Onboarding walks through sign-in, permissions and a speech model before your first task.</figcaption>
+  </figure>
   <p class="muted small">Read <a href="../docs/getting-started/">Getting started</a>, <a href="../docs/installation/">Installation</a> and <a href="../security/">Security &amp; privacy</a>.</p>
 </section>
 
@@ -226,14 +245,14 @@ open "app/build/UMBA DIVE.app"</code></pre>
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="../" aria-label="UMBA DIVE home">
-        <img src="../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <img loading="lazy" decoding="async" src="../assets/umba-mark-light.png" alt="" width="34" height="34">
         <span class="brand-name">UMBA DIVE</span>
       </a>
       <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
       <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
     </div>
     <div class="foot-col">
-      <h4>Product</h4>
+      <h2>Product</h2>
       <ul>
         <li><a href="../#features">Features</a></li>
         <li><a href="../#providers">AI providers</a></li>
@@ -242,7 +261,7 @@ open "app/build/UMBA DIVE.app"</code></pre>
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Documentation</h4>
+      <h2>Documentation</h2>
       <ul>
         <li><a href="../docs/">Documentation portal</a></li>
         <li><a href="../docs/getting-started/">Getting started</a></li>
@@ -252,7 +271,7 @@ open "app/build/UMBA DIVE.app"</code></pre>
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Compare &amp; guides</h4>
+      <h2>Compare &amp; guides</h2>
       <ul>
         <li><a href="../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
         <li><a href="../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
@@ -261,7 +280,7 @@ open "app/build/UMBA DIVE.app"</code></pre>
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Platforms</h4>
+      <h2>Platforms</h2>
       <ul>
         <li><a href="../openai-skydive-alternative-windows/">For Windows</a></li>
         <li><a href="../openai-skydive-alternative-linux/">For Linux</a></li>
@@ -269,7 +288,7 @@ open "app/build/UMBA DIVE.app"</code></pre>
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul>
         <li><a href="../about/">About UMBA Consulting Engineers</a></li>
         <li><a href="../security/">Security &amp; privacy</a></li>

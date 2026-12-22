@@ -19,8 +19,11 @@
 <meta name="theme-color" content="#040b14">
 <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dive.umbaconsulting.com/og.png">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap nav-wrap">
     <a class="brand" href="../" aria-label="UMBA DIVE home">
@@ -40,7 +43,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section class="hero hero-subpage">
   <div class="wrap">
@@ -50,40 +53,93 @@
   </div>
 </section>
 
-<article class="wrap">
-  <div class="note"><strong>Release status:</strong> the v0.3.0 <strong>macOS DMG is available now</strong> from <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">GitHub Releases</a> (ad-hoc signed, not notarized; approve the first open once). Windows and Linux installers are pending publication. See the <a href="../download/">download centre</a> for checksums, first-open steps and platform status.</div>
-  <h2>v0.3.0 &mdash; 17 Dec 2026</h2>
-  <p class="muted small">About 200 changes since 0.2.0, most reported or written by people testing 0.2.0.</p>
-  <h3>Highlights</h3>
-  <ul>
-    <li>Live voice uses Google's gemini-live-1 by default, chosen by measurement.</li>
-    <li>Full-duplex Live voice (opt-in): Google's gemini-live-duplex-1 listens while it talks.</li>
-    <li>Push to talk always has a way to hear you &mdash; falls back to a speech model already on your computer.</li>
-    <li>Gemini Decision 2 can be the safety check.</li>
-    <li>On first launch UMBA DIVE picks the best working model from its public benchmark.</li>
-  </ul>
-  <h3>macOS</h3>
-  <ul>
-    <li>The v0.3.0 <code>UMBA-DIVE.dmg</code> is published on GitHub Releases with <code>SHA256SUMS</code> and an SBOM. It is ad-hoc signed (hardened runtime) and not notarized; approve the first open once in System Settings &gt; Privacy &amp; Security.</li>
-    <li>Onboarding in three steps: sign in, grant permissions, pick a speech model.</li>
-    <li>"See it work first" shows a safe dry run before any setup.</li>
-    <li>Password fields are blacked out in every frame before it leaves your Mac.</li>
-    <li>Sign in with ChatGPT: one click runs the Codex sign-in.</li>
-    <li><code>make app</code> signs with a stable identity, so macOS keeps permissions across rebuilds.</li>
-  </ul>
-  <h3>Windows (preview)</h3>
-  <ul>
-    <li>The planned Windows installer will ship a Python signed by the Python Software Foundation; the installer is not published yet.</li>
-    <li>Setup pages and a Start menu entry; <code>umbadive-brain</code> and <code>umbadive-windows</code> on PATH.</li>
-  </ul>
-  <h3>Linux (preview)</h3>
-  <ul>
-    <li>Wayland capture waits for the first frame instead of failing at start.</li>
-    <li>Private mode waits for the app to appear on the accessibility bus.</li>
-  </ul>
-  <p><a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Download macOS DMG</a> <a class="btn secondary" href="https://github.com/ivonexauce/UMBA-DIVE/tree/v0.3.0">v0.3.0 source tag &rarr;</a></p>
-  <div class="note"><strong>Attribution:</strong> UMBA DIVE is a branded edition by UMBA Consulting Engineers of the open-source Freefall project by Walid Boulanouar and contributors (MIT, https://github.com/walidboulanouar/freefall).</div>
-</article>
+<div class="wrap page-layout">
+  <article class="page-main">
+    <div class="release-banner">
+      <span><strong>Release status:</strong> the v0.3.0 <strong>macOS DMG is available now</strong> from <a href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">GitHub Releases</a> (ad-hoc signed, not notarized; approve the first open once). Windows and Linux installers are pending publication.</span>
+      <a class="btn secondary" href="../download/">Download centre</a>
+    </div>
+
+    <div class="version-head">
+      <h2>v0.3.0</h2>
+      <span class="version-pill">17 Dec 2026</span>
+    </div>
+    <p class="muted small">About 200 changes since 0.2.0, most reported or written by people testing 0.2.0.</p>
+
+    <div class="release-block" id="highlights">
+      <h3>Highlights</h3>
+      <ul>
+        <li>Live voice uses Google's gemini-live-1 by default, chosen by measurement.</li>
+        <li>Full-duplex Live voice (opt-in): Google's gemini-live-duplex-1 listens while it talks.</li>
+        <li>Push to talk always has a way to hear you &mdash; falls back to a speech model already on your computer.</li>
+        <li>Gemini Decision 2 can be the safety check.</li>
+        <li>On first launch UMBA DIVE picks the best working model from its public benchmark.</li>
+      </ul>
+    </div>
+
+    <div class="release-block" id="macos">
+      <h3>macOS</h3>
+      <ul>
+        <li>The v0.3.0 <code>UMBA-DIVE.dmg</code> is published on GitHub Releases with <code>SHA256SUMS</code> and an SBOM. It is ad-hoc signed (hardened runtime) and not notarized; approve the first open once in System Settings &gt; Privacy &amp; Security.</li>
+        <li>Onboarding in three steps: sign in, grant permissions, pick a speech model.</li>
+        <li>"See it work first" shows a safe dry run before any setup.</li>
+        <li>Password fields are blacked out in every frame before it leaves your Mac.</li>
+        <li>Sign in with ChatGPT: one click runs the Codex sign-in.</li>
+        <li><code>make app</code> signs with a stable identity, so macOS keeps permissions across rebuilds.</li>
+      </ul>
+    </div>
+
+    <div class="release-block" id="windows">
+      <h3>Windows (preview)</h3>
+      <ul>
+        <li>The planned Windows installer will ship a Python signed by the Python Software Foundation; the installer is not published yet.</li>
+        <li>Setup pages and a Start menu entry; <code>umbadive-brain</code> and <code>umbadive-windows</code> on PATH.</li>
+      </ul>
+    </div>
+
+    <div class="release-block" id="linux">
+      <h3>Linux (preview)</h3>
+      <ul>
+        <li>Wayland capture waits for the first frame instead of failing at start.</li>
+        <li>Private mode waits for the app to appear on the accessibility bus.</li>
+      </ul>
+    </div>
+
+    <div class="release-cta-row">
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Download macOS DMG</a>
+      <a class="btn secondary" href="https://github.com/ivonexauce/UMBA-DIVE/tree/v0.3.0">v0.3.0 source tag &rarr;</a>
+    </div>
+
+    <p class="muted small"><strong>Attribution:</strong> UMBA DIVE is a branded edition by UMBA Consulting Engineers of the open-source Freefall project by Walid Boulanouar and contributors (MIT, https://github.com/walidboulanouar/freefall).</p>
+  </article>
+
+  <aside class="page-rail" aria-label="Release summary">
+    <div class="rail-card rail-toc">
+      <h3>In this release</h3>
+      <ul class="rail-list">
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#macos">macOS</a></li>
+        <li><a href="#windows">Windows (preview)</a></li>
+        <li><a href="#linux">Linux (preview)</a></li>
+      </ul>
+    </div>
+    <div class="rail-card">
+      <h3>Release facts</h3>
+      <ul class="rail-facts">
+        <li><span>Version</span><b>v0.3.0</b></li>
+        <li><span>Date</span><b>17 Dec 2026</b></li>
+        <li><span>macOS DMG</span><b>Available</b></li>
+        <li><span>Windows &amp; Linux</span><b>Pending</b></li>
+      </ul>
+    </div>
+    <div class="rail-cta">
+      <h3>Get v0.3.0</h3>
+      <p>Download the macOS DMG and verify it against SHA256SUMS.</p>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">Download for macOS</a>
+      <a class="rail-link" href="../download/">All platforms &amp; checksums &rarr;</a>
+    </div>
+  </aside>
+</div>
 
 </main>
 
@@ -91,14 +147,14 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="../" aria-label="UMBA DIVE home">
-        <img src="../assets/umba-mark-light.png" alt="" width="34" height="34">
+        <img loading="lazy" decoding="async" src="../assets/umba-mark-light.png" alt="" width="34" height="34">
         <span class="brand-name">UMBA DIVE</span>
       </a>
       <p>Voice-and-screen agent for your desktop. Open source, MIT licensed, built by UMBA Consulting Engineers.</p>
       <div class="footer-badges"><span>MIT</span><span>Local-first</span><span>No telemetry</span></div>
     </div>
     <div class="foot-col">
-      <h4>Product</h4>
+      <h2>Product</h2>
       <ul>
         <li><a href="../#features">Features</a></li>
         <li><a href="../#providers">AI providers</a></li>
@@ -107,7 +163,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Documentation</h4>
+      <h2>Documentation</h2>
       <ul>
         <li><a href="../docs/">Documentation portal</a></li>
         <li><a href="../docs/getting-started/">Getting started</a></li>
@@ -117,7 +173,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Compare &amp; guides</h4>
+      <h2>Compare &amp; guides</h2>
       <ul>
         <li><a href="../best-openai-skydive-alternatives/">Best OpenAI Skydive alternatives</a></li>
         <li><a href="../umbadive-vs-openai-skydive/">UMBA DIVE vs OpenAI Skydive</a></li>
@@ -126,7 +182,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Platforms</h4>
+      <h2>Platforms</h2>
       <ul>
         <li><a href="../openai-skydive-alternative-windows/">For Windows</a></li>
         <li><a href="../openai-skydive-alternative-linux/">For Linux</a></li>
@@ -134,7 +190,7 @@
       </ul>
     </div>
     <div class="foot-col">
-      <h4>Company</h4>
+      <h2>Company</h2>
       <ul>
         <li><a href="../about/">About UMBA Consulting Engineers</a></li>
         <li><a href="../security/">Security &amp; privacy</a></li>
