@@ -1239,7 +1239,7 @@ footer .attrib a:hover { color: #56d5f6; }
   .home-section { padding-top: 52px !important; padding-bottom: 52px !important; }
   .band > .wrap { padding-top: 52px; padding-bottom: 52px; }
   .bento-grid { grid-template-columns: 1fr; }
-  .bento-card, .bento-card.bento-wide, .bento-card.bento-tall { grid-column: auto; grid-row: auto; }
+  .bento-card, .bento-card.bento-wide, .bento-card.bento-tall, .bento-card.bento-cta { grid-column: auto; grid-row: auto; }
   .steps-cards, .release-grid, .platform-grid, .doc-list, .docs-home-grid, .related-grid, .split-list, .support-grid, .principles-grid, .link-grid, .integrity-grid { grid-template-columns: 1fr; }
   .related-grid li:nth-child(2) { border-top: 1px solid var(--line); }
   .release-card { padding: 18px 16px; }
