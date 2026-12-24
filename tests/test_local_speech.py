@@ -6,6 +6,7 @@ import hashlib
 import os
 import re
 import subprocess
+import sys
 import tomllib
 from pathlib import Path
 
@@ -75,9 +76,22 @@ def test_overlapping_speech_installs_keep_each_download_intact(files):
 def test_a_wrong_or_failed_download_never_looks_installed(files):
     with pytest.raises(local_speech.LocalSpeechError, match="not the expected"):
         local_speech.install(SPEC, http=web({**files, "a.onnx": b"x" * 5000}))
-    with pytest.raises(local_speech.LocalSpeechError, match="Download failed"):
+    with pytest.raises(local_speech.LocalSpeechError) as refused:
         local_speech.install(SPEC, http=web({"a.onnx": files["a.onnx"]}))
+    assert str(refused.value) == (
+        "Download failed (HTTP 404). The model server refused the file; try again later or pick another model."
+    )
     assert not local_speech.installed(SPEC) and not list(local_speech.model_dir(SPEC).glob("*.part"))
+
+
+def test_a_connection_error_still_reports_the_network(files):
+    def offline(_request):
+        raise httpx.ConnectError("offline")
+
+    with httpx.Client(transport=httpx.MockTransport(offline)) as client:
+        with pytest.raises(local_speech.LocalSpeechError) as failed:
+            local_speech.install(SPEC, http=client)
+    assert str(failed.value) == "Download failed (ConnectError). Check your connection and try again."
 
 
 def test_install_reuses_a_verified_copy(files, tmp_path):
@@ -132,7 +146,9 @@ def test_without_the_extra_install_says_so_and_installs_nothing(files, no_extra,
     monkeypatch.setattr(local_speech, "install", lambda *a: pytest.fail("downloaded a model that cannot run"))
     assert main(["speech-model", "install", SPEC]) == 1
     out = capsys.readouterr().out
-    assert out.startswith("error On-device speech is not part of this brain") and "make app" in out
+    assert out.startswith("error On-device speech is not part of this brain")
+    hint = "make app" if sys.platform == "darwin" else "pip install -e"
+    assert hint in out
 
 
 def test_nothing_installs_python_packages_at_runtime():

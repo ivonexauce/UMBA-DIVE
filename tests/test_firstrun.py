@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import sys
 from contextlib import asynccontextmanager
 from io import BytesIO
 
@@ -380,6 +381,7 @@ def test_cli_refuses_live_with_scripted_model(capsys):
     assert "dry-run only" in capsys.readouterr().out
 
 
+@pytest.mark.skipif(sys.platform.startswith("linux"), reason="--live is refused on Linux")
 def test_cli_live_without_a_terminal_aborts_cleanly(monkeypatch, capsys):
     """--live with no terminal for the confirmation aborts instead of raising EOFError."""
 

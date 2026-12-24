@@ -1,0 +1,14 @@
+{
+  "accessibility" : true,
+  "app_path" : "\/Users\/umbaconsultingengineers\/UMBA DIVE\/.scratch\/audit-dmg\/UMBA DIVE Audit.app",
+  "checked_at" : "2026-12-24T05:34:54Z",
+  "microphone" : "allowed",
+  "model_key" : "not-needed",
+  "problems" : [
+
+  ],
+  "provider" : "Demo",
+  "screen_frames_seen" : false,
+  "screen_recording" : true,
+  "version" : 1
+}

@@ -1,0 +1,30 @@
+{
+  "brain_arguments" : [
+    "-I",
+    "-B",
+    "-u",
+    "-m",
+    "umbadive.cli",
+    "serve",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "59077",
+    "--app-provider",
+    "fake:demo"
+  ],
+  "brain_bundled" : true,
+  "brain_executable" : "\/Users\/umbaconsultingengineers\/UMBA DIVE\/build\/dmg\/mnt\/UMBA DIVE.app\/Contents\/Resources\/brain\/python\/bin\/python3",
+  "brain_python_line" : "brain python: \/Users\/umbaconsultingengineers\/UMBA DIVE\/build\/dmg\/mnt\/UMBA DIVE.app\/Contents\/Resources\/brain\/python\/bin\/python3 (Python 3.13.18, bundled in UMBA DIVE)",
+  "bundle" : "\/Users\/umbaconsultingengineers\/UMBA DIVE\/build\/dmg\/mnt\/UMBA DIVE.app",
+  "demo" : "done",
+  "disclosure_accepted_at_start" : false,
+  "disclosure_gate_held" : true,
+  "ok" : true,
+  "planned_steps" : 5,
+  "port" : 59077,
+  "provider" : "Demo",
+  "provider_spec" : "fake:demo",
+  "said" : "This is a dry run. I plan every click and key, and post nothing.",
+  "seconds" : 5
+}

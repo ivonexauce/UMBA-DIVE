@@ -176,6 +176,7 @@ def test_the_live_prompt_ignores_live_typed_before_it(tty, monkeypatch):
 
 
 @posix_only
+@pytest.mark.skipif(sys.platform.startswith("linux"), reason="--live is refused on Linux")
 def test_the_live_prompt_still_takes_live_typed_after_it(tty, monkeypatch):
     start = AsyncMock(return_value=0)
     monkeypatch.setattr(cli, "_run_async", start)
