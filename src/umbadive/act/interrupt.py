@@ -16,9 +16,7 @@ from typing import Callable
 from ..safety.killswitch import KillSwitch
 from .quartz import OUR_TAG
 
-ESC_KEYCODE = (
-    0x1B if sys.platform == "win32" else (9 if sys.platform.startswith("linux") else 53)
-)
+ESC_KEYCODE = 0x1B if sys.platform == "win32" else (9 if sys.platform.startswith("linux") else 53)
 
 
 class UserInputMonitor:
@@ -76,9 +74,7 @@ class UserInputMonitor:
             # Linux has no CGEvent tap / Win32 hook equivalent wired here;
             # --live is refused before the monitor starts, so report the
             # limitation without importing Quartz (macOS only).
-            self.error = (
-                "input monitor not implemented on Linux; Esc x2 and user-input interruption are off"
-            )
+            self.error = "input monitor not implemented on Linux; Esc x2 and user-input interruption are off"
             self._ready.set()
             return
         self._run_quartz()

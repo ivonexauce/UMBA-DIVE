@@ -67,9 +67,7 @@ def _list_displays_linux() -> list[DisplayGeometry]:
         with mss.mss() as sct:
             monitors = list(sct.monitors)
     except ScreenShotError as exc:
-        raise RuntimeError(
-            f"cannot enumerate X11 displays: {exc} (is $DISPLAY set and an X server running?)"
-        ) from exc
+        raise RuntimeError(f"cannot enumerate X11 displays: {exc} (is $DISPLAY set and an X server running?)") from exc
     if len(monitors) < 2:
         raise RuntimeError("no X11 monitors found (is $DISPLAY set and an X server running?)")
     out = []
@@ -80,9 +78,10 @@ def _list_displays_linux() -> list[DisplayGeometry]:
         height = int(mon.get("height", 0))
         if width <= 0 or height <= 0:
             continue
-        is_primary = left == 0 and top == 0 and not any(
-            int(m.get("left", 0)) == 0 and int(m.get("top", 0)) == 0
-            for m in monitors[1:index]
+        is_primary = (
+            left == 0
+            and top == 0
+            and not any(int(m.get("left", 0)) == 0 and int(m.get("top", 0)) == 0 for m in monitors[1:index])
         )
         out.append(
             DisplayGeometry(

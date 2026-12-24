@@ -40,7 +40,6 @@ if sys.platform == "darwin":
         f"{sys.version_info[0]}.{sys.version_info[1]} here. Install Python 3.13, delete the .venv folder in the UMBA DIVE folder, then run: make app"
     )
 
-
     NO_RUNTIME = (
         "On-device speech is not part of this brain (the local-stt extra). UMBA-DIVE.dmg includes it; "
         "for a source install with Python 3.12 or 3.13, run in the UMBA DIVE folder: make app"
@@ -51,7 +50,6 @@ else:
         f"{sys.version_info[0]}.{sys.version_info[1]} here. Install Python 3.12 or 3.13, then run: "
         "pip install -e '.[local-stt]'"
     )
-
 
     NO_RUNTIME = (
         "On-device speech is not part of this brain (the local-stt extra). "

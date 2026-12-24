@@ -154,7 +154,9 @@ RETURN_KEYS = {
 
 def test_the_brain_reads_the_return_keys_of_its_own_os():
     assert RETURN_KEYCODES == frozenset(
-        RETURN_KEYS["windows" if sys.platform == "win32" else ("linux" if sys.platform.startswith("linux") else "macos")]
+        RETURN_KEYS[
+            "windows" if sys.platform == "win32" else ("linux" if sys.platform.startswith("linux") else "macos")
+        ]
     )
 
 

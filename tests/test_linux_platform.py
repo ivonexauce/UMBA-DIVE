@@ -7,6 +7,7 @@ mss / libX11 tests only run on Linux.
 
 from __future__ import annotations
 
+import os
 import sys
 from types import SimpleNamespace
 
@@ -204,7 +205,10 @@ def test_loop_return_keys_by_platform():
 
 
 # ---------------------------------------------------------------- real Linux: mss + libX11
-_linux_only = pytest.mark.skipif(sys.platform != "linux", reason="needs X11, mss and libX11")
+_linux_only = pytest.mark.skipif(
+    sys.platform != "linux" or not os.environ.get("DISPLAY"),
+    reason="needs Linux with X11 display ($DISPLAY)",
+)
 
 
 @_linux_only

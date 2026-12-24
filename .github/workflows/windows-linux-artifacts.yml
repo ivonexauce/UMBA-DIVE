@@ -28,6 +28,9 @@ jobs:
     name: Windows x64 MSI artifact
     runs-on: windows-latest
     timeout-minutes: 40
+    env:
+      HEAD_REF: ${{ github.head_ref || github.ref_name }}
+      SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -61,9 +64,9 @@ jobs:
           $size = (Get-Item -LiteralPath $msi).Length
           New-Item -ItemType Directory -Force -Path out | Out-Null
           Copy-Item -LiteralPath $msi.FullName -Destination out/UMBA-DIVE-x64.msi
-          "label: Windows x64 MSI from ${{ github.head_ref || github.ref_name }}" | Add-Content -Path out/build-info.txt
-          "source_branch: ${{ github.head_ref || github.ref_name }}" | Add-Content -Path out/build-info.txt
-          "source_commit: ${{ github.event.pull_request.head.sha || github.sha }}" | Add-Content -Path out/build-info.txt
+          "label: Windows x64 MSI from $env:HEAD_REF" | Add-Content -Path out/build-info.txt
+          "source_branch: $env:HEAD_REF" | Add-Content -Path out/build-info.txt
+          "source_commit: $env:SOURCE_COMMIT" | Add-Content -Path out/build-info.txt
           "arch: windows-x64" | Add-Content -Path out/build-info.txt
           "format: msi" | Add-Content -Path out/build-info.txt
           "file_size_bytes: $size" | Add-Content -Path out/build-info.txt
@@ -87,6 +90,9 @@ jobs:
     name: Linux x86_64 AppImage artifact
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      HEAD_REF: ${{ github.head_ref || github.ref_name }}
+      SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -120,9 +126,9 @@ jobs:
           mkdir -p out
           cp "$APPIMAGE" out/UMBA-DIVE-x86_64.AppImage
           cat > out/build-info.txt <<EOF
-          label: Linux x86_64 AppImage from ${{ github.head_ref || github.ref_name }}
-          source_branch: ${{ github.head_ref || github.ref_name }}
-          source_commit: ${{ github.event.pull_request.head.sha || github.sha }}
+          label: Linux x86_64 AppImage from $HEAD_REF
+          source_branch: $HEAD_REF
+          source_commit: $SOURCE_COMMIT
           arch: linux-x86_64
           format: appimage
           file_size_bytes: $SIZE
