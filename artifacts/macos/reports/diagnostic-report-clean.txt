@@ -1,0 +1,21 @@
+UMBA DIVE report (no keys, no request text, no screen content)
+
+App: 0.3.0
+macOS: Version 26.6.2 (Build 25G83)
+Mac: Mac14,2
+Mode: dry-run, capture: screen
+Model: Demo / demo, key: not-needed
+Brain: connected at ws://127.0.0.1:8765/v1/session
+Screen Recording: preflight on, frames seen no
+Accessibility: on
+Microphone: allowed
+Last task: done, dry-run mode, 5 steps, 0.7 s
+
+--- brain.log: 1 lines kept, 2 left out ---
+brain listening on ws://127.0.0.1:8765/v1/session (provider=fake:demo decider=local)
+
+--- brain.1.log: 1 lines kept, 2 left out ---
+brain listening on ws://127.0.0.1:8765/v1/session (provider=fake:demo decider=local)
+
+--- brain.2.log: 1 lines kept, 2 left out ---
+brain listening on ws://127.0.0.1:8765/v1/session (provider=fake:demo decider=local)
