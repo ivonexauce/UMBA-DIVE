@@ -51,7 +51,8 @@ jobs:
           SHA="$(shasum -a 256 "$DMG" | awk '{print $1}')"
           hdiutil detach -quiet "$MNT"
           trap - EXIT
-          CHECK_DIR="$(ls -td build/dmg/check/run.* | head -1)"
+          CHECK_DIR="$(find build/dmg/check -mindepth 1 -maxdepth 1 -type d -name 'run.*' -exec stat -f '%m %N' {} + | sort -n | tail -1 | cut -d' ' -f2-)"
+          [ -n "$CHECK_DIR" ]
           test -f "$CHECK_DIR/result.json"
           mkdir -p out
           cp "$DMG" out/UMBA-DIVE.dmg
