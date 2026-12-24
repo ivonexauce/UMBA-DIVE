@@ -61,18 +61,16 @@ jobs:
           $size = (Get-Item -LiteralPath $msi).Length
           New-Item -ItemType Directory -Force -Path out | Out-Null
           Copy-Item -LiteralPath $msi.FullName -Destination out/UMBA-DIVE-x64.msi
-          @"
-label: Windows x64 MSI from ${{ github.head_ref || github.ref_name }}
-source_branch: ${{ github.head_ref || github.ref_name }}
-source_commit: ${{ github.event.pull_request.head.sha || github.sha }}
-arch: windows-x64
-format: msi
-file_size_bytes: $size
-sha256: $hash
-runner: windows-latest
-signing: none (unsigned; Smart App Control judges by reputation)
-built_utc: $(Get-Date -Format "yyyy-MM-ddTHH:mm:ssZ")
-"@ | Out-File -FilePath out/build-info.txt -Encoding utf8
+          "label: Windows x64 MSI from ${{ github.head_ref || github.ref_name }}" | Add-Content -Path out/build-info.txt
+          "source_branch: ${{ github.head_ref || github.ref_name }}" | Add-Content -Path out/build-info.txt
+          "source_commit: ${{ github.event.pull_request.head.sha || github.sha }}" | Add-Content -Path out/build-info.txt
+          "arch: windows-x64" | Add-Content -Path out/build-info.txt
+          "format: msi" | Add-Content -Path out/build-info.txt
+          "file_size_bytes: $size" | Add-Content -Path out/build-info.txt
+          "sha256: $hash" | Add-Content -Path out/build-info.txt
+          "runner: windows-latest" | Add-Content -Path out/build-info.txt
+          "signing: none (unsigned; Smart App Control judges by reputation)" | Add-Content -Path out/build-info.txt
+          "built_utc: $(Get-Date -Format 'yyyy-MM-ddTHH:mm:ssZ')" | Add-Content -Path out/build-info.txt
           Get-Content out/build-info.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
@@ -122,19 +120,19 @@ built_utc: $(Get-Date -Format "yyyy-MM-ddTHH:mm:ssZ")
           mkdir -p out
           cp "$APPIMAGE" out/UMBA-DIVE-x86_64.AppImage
           cat > out/build-info.txt <<EOF
-label: Linux x86_64 AppImage from ${{ github.head_ref || github.ref_name }}
-source_branch: ${{ github.head_ref || github.ref_name }}
-source_commit: ${{ github.event.pull_request.head.sha || github.sha }}
-arch: linux-x86_64
-format: appimage
-file_size_bytes: $SIZE
-sha256: $SHA256
-runner: ubuntu-latest
-signing: none (unsigned AppImage; no distribution)
-mic_stt: not bundled (no onnx-asr/sounddevice in the image; --voice/local-stt unsupported)
-gui_onboarding_chat_history: not implemented in the Linux preview client (unsupported/unverified)
-built_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)
-EOF
+          label: Linux x86_64 AppImage from ${{ github.head_ref || github.ref_name }}
+          source_branch: ${{ github.head_ref || github.ref_name }}
+          source_commit: ${{ github.event.pull_request.head.sha || github.sha }}
+          arch: linux-x86_64
+          format: appimage
+          file_size_bytes: $SIZE
+          sha256: $SHA256
+          runner: ubuntu-latest
+          signing: none (unsigned AppImage; no distribution)
+          mic_stt: not bundled (no onnx-asr/sounddevice in the image; --voice/local-stt unsupported)
+          gui_onboarding_chat_history: not implemented in the Linux preview client (unsupported/unverified)
+          built_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)
+          EOF
           cat out/build-info.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
