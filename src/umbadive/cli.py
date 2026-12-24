@@ -268,9 +268,61 @@ def _perm_checks_macos() -> list[tuple[str, str, str]]:
     return rows
 
 
+def _perm_checks_linux() -> list[tuple[str, str, str]]:
+    """Linux has no TCC-style permission prompts; report what applies.
+
+    Screen capture reads the X11 root display through mss. Wayland has no
+    X11 path here, so capture is reported as not checked on Wayland. Input
+    injection (--live) is not implemented on Linux yet, so it is limited.
+    Microphone uses the same sounddevice 16 kHz mono PCM16 query as Windows.
+    """
+    rows = []
+    display = os.environ.get("DISPLAY")
+    if not display:
+        rows.append(
+            (
+                "Screen capture",
+                "not checked",
+                "--live needs an X11 display ($DISPLAY); Wayland capture is not implemented yet",
+            )
+        )
+    else:
+        rows.append(("Screen capture", "ok", "mss grabs the X11 root display (Wayland is not supported yet)"))
+    # XTest/evdev are not wired to --live on Linux yet.
+    rows.append(("Input injection", "limited", "--live input injection is not implemented on Linux (dry-run only)"))
+    try:
+        import sounddevice
+    except ImportError:
+        rows.append(("Microphone", "not checked", "--voice needs pip install 'umbadive[voice]'"))
+    except Exception:  # PortAudio missing or broken; doctor must still finish.
+        rows.append(("Microphone", "unavailable", "--voice could not load PortAudio"))
+    else:
+        try:
+            _call_with_timeout(
+                lambda: sounddevice.check_input_settings(samplerate=16000, channels=1, dtype="int16"),
+                _MIC_QUERY_TIMEOUT_S,
+            )
+        except TimeoutError:
+            rows.append(
+                (
+                    "Microphone",
+                    "unverified",
+                    f"--voice: the default input did not answer the 16 kHz mono PCM16 query"
+                    f" within {_MIC_QUERY_TIMEOUT_S:g} s (audio driver stuck?)",
+                )
+            )
+        except Exception:
+            rows.append(("Microphone", "unavailable", "--voice needs a default input supporting 16 kHz mono PCM16"))
+        else:
+            rows.append(("Microphone", "ok", "--voice (default input supports 16 kHz mono PCM16)"))
+    return rows
+
+
 def _perm_checks() -> list[tuple[str, str, str]]:
     if sys.platform == "win32":
         return _perm_checks_windows()
+    if sys.platform.startswith("linux"):
+        return _perm_checks_linux()
     return _perm_checks_macos()
 
 
@@ -649,9 +701,14 @@ def pointer_check(cfg: Config, probe=None) -> tuple[str, str | None]:
     try:
         status = asyncio.run((probe or dexter_probe)(url, cfg.api_key("dexter")))
     except PointerError as exc:
+        mac_hint = (
+            "Start one (on a Mac: dexter-server serve --host 127.0.0.1 --port 8770 --device mlx), "
+            if sys.platform == "darwin"
+            else "Start one with `dexter-server serve --host 127.0.0.1 --port 8770 --device mlx`, "
+        )
         return f"NOT REACHABLE: {exc}", (
-            f"The pointer lane is on but no dexter-server answers at {url}. Start one (on a Mac: "
-            "dexter-server serve --host 127.0.0.1 --port 8770 --device mlx), fix FREEFALL_DEXTER_URL, "
+            f"The pointer lane is on but no dexter-server answers at {url}. {mac_hint}"
+            "fix FREEFALL_DEXTER_URL, "
             "or unset FREEFALL_POINTER."
         )
     line = f"{url} ok, {status}"
@@ -672,6 +729,9 @@ def voice_check(cfg: Config, probe=None) -> tuple[str, str | None]:
 
     vendor, _ = split_spec(cfg.stt)
     lang = f", language {language_name(cfg.stt_language)}" if cfg.stt_language else ", language auto"
+    # macOS keeps the exact "this Mac" wording its tests assert; Windows and
+    # Linux report truthfully as "this device" (no Mac, no Keychain, no .app).
+    on_this = "this Mac" if sys.platform == "darwin" else "this device"
     if vendor == "fake":
         return f"{cfg.stt} (scripted, no audio is sent anywhere){lang}", None
     if vendor == "off":
@@ -695,21 +755,21 @@ def voice_check(cfg: Config, probe=None) -> tuple[str, str | None]:
         if missing:
             fix = (
                 f"Voice uses {cfg.stt}, which needs {KEY_ENV_FOR.get(key, 'a ' + key + ' key')}. Set it, or keep "
-                "the voice on this Mac with a local Whisper server: --stt whisper-local (README: Voice that stays on your Mac)."
+                f"the voice on {on_this} with a local Whisper server: --stt whisper-local (README: Voice that stays on your Mac)."
             )
         return line, fix
     base = cfg.base_url_unchecked(LOCAL_VENDOR)
     status = asyncio.run((probe or probe_local)(base))
-    line = f"{cfg.stt}, audio stays on this Mac: {status}{lang}"
+    line = f"{cfg.stt}, audio stays on {on_this}: {status}{lang}"
     if status.startswith("answers"):
         return line, None
     if status.startswith("REFUSED"):
         return line, (
-            f"The local speech-to-text URL is not on this Mac ({base}). Set "
+            f"The local speech-to-text URL is not on {on_this} ({base}). Set "
             "FREEFALL_WHISPER_LOCAL_BASE_URL=http://127.0.0.1:8178/v1."
         )
     return line, (
-        f"Voice is set to stay on this Mac, but no local Whisper server answers at {base}. "
+        f"Voice is set to stay on {on_this}, but no local Whisper server answers at {base}. "
         f"Start one (README: Voice that stays on your Mac): {LOCAL_STT_START}"
     )
 
@@ -778,7 +838,7 @@ def cmd_doctor(args) -> int:
         from .capture.displays import cursor_position, list_displays
 
         print("\nDisplays:")
-        unit = "px" if sys.platform == "win32" else "pt"
+        unit = "px" if sys.platform != "darwin" else "pt"
         for d in list_displays():
             main = " main" if d.is_main else ""
             print(
@@ -820,11 +880,13 @@ def cmd_doctor(args) -> int:
             print_report(line.strip(), rest="  ")
     print()
     print_report(f"Configured: provider={cfg.provider} decider={cfg.decider} stt={cfg.stt}", rest="  ")
-    selection = (None, None) if sys.platform == "win32" else app_selection()
+    selection = (None, None) if sys.platform != "darwin" else app_selection()
     for line in selected_key_report(cfg, *selection):
         print_report(line, rest="  ")
     brain_up = _port_open("127.0.0.1", 8765)
     if sys.platform == "win32":
+        how = "start with umbadive serve"
+    elif sys.platform.startswith("linux"):
         how = "start with umbadive serve"
     else:
         how = "UMBA DIVE.app starts one by itself; by hand: umbadive serve"
@@ -844,7 +906,7 @@ def cmd_doctor(args) -> int:
     print_report(f"Voice (speech-to-text): {voice_line}", rest="  ")
     plan_line, plan_fix = chatgpt_plan_check(cfg)
     print_report(f"ChatGPT plan: {plan_line}", rest="  ")
-    print_report("Agent CLIs signed in on this Mac (their own status command only):")
+    print_report("Agent CLIs signed in on this computer (their own status command only):")
     for line in agent_accounts_check():
         print_report(line, first="  ", rest="    ")
     keys = {v for v in KEY_ENV_FOR if cfg.api_key(v)}
@@ -966,7 +1028,7 @@ async def _run_async(args, cfg: Config) -> int:
         gate=ChangeGate(cfg.change_threshold, cfg.heartbeat_s),
         on_capture_lost=capture_lost,
     )
-    unit = "px" if sys.platform == "win32" else "pt"
+    unit = "px" if sys.platform != "darwin" else "pt"
     out(
         f"capture: {backend.name} display {display.display_id} {display.width_pt:.0f}x{display.height_pt:.0f} {unit} "
         f"@{display.scale:g}x, <= {cfg.max_edge} px, {cfg.fps:g} fps max, change-gated"
@@ -999,7 +1061,7 @@ async def _run_async(args, cfg: Config) -> int:
         killswitch=killswitch,
         printer=out,
         cursor=cursor_position,
-        ax_chain=None if sys.platform == "win32" else element_chain,
+        ax_chain=None if sys.platform != "darwin" else element_chain,
         # Keyboard lines after a terminal confirmation go back to the target
         # app first (issue #236). Live only: dry-run never asks.
         front_app=make_front_app() if live else None,
@@ -1248,6 +1310,12 @@ def cmd_run(args) -> int:
                 "so it runs in dry-run only. Pick a real model for --live."
             )
             return 2
+        if sys.platform.startswith("linux"):
+            print(
+                "refusing --live: live input injection is not implemented on Linux yet; "
+                "run in dry-run (the default) or on macOS/Windows."
+            )
+            return 2
         if sys.platform == "win32" and args.no_tap:
             print("Windows live input requires the Esc and user-input hooks. Remove --no-tap.")
             return 2
@@ -1353,7 +1421,7 @@ def cmd_replay(args) -> int:
 
 # ----------------------------------------------------------------------- bench
 def cmd_bench(args) -> int:
-    if args.target == "live" and sys.platform == "win32":
+    if args.target == "live" and sys.platform != "darwin":
         print("bench live requires the macOS app", file=sys.stderr)
         return 2
     if args.target == "live":
@@ -1447,7 +1515,7 @@ class _ExactArgs(argparse.ArgumentParser):
 def build_parser() -> argparse.ArgumentParser:
     p = _ExactArgs(
         prog="umbadive",
-        description="UMBA DIVE: voice-and-screen computer-use agent for macOS and Windows",
+        description="UMBA DIVE: voice-and-screen computer-use agent for macOS, Windows and Linux",
     )
     p.add_argument("--version", action="version", version=f"umbadive {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -1479,7 +1547,7 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument(
         "--stt",
         help="speech-to-text spec, e.g. openai:gpt-4o-mini-transcribe, deepseek:asr, or parakeet:v3 or "
-        "whisper-local to keep the audio on this Mac (setup: the README section Voice that stays on your Mac)",
+        "whisper-local to keep the audio on this device (setup: the README section Voice that stays on your Mac)",
     )
     r.add_argument("--stt-language", metavar="CODE", help=STT_LANGUAGE_HELP)
     mode = r.add_mutually_exclusive_group()

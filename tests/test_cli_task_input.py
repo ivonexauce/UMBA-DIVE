@@ -3,11 +3,23 @@
 from unittest.mock import AsyncMock, Mock
 
 import pytest
+import sys
 
 from umbadive import cli
 
 
-@pytest.mark.parametrize("args", [[], ["--text", ""], ["--text", " \t\n"], ["--live", "--text", "  "]])
+@pytest.mark.parametrize(
+    "args",
+    [
+        [],
+        ["--text", ""],
+        ["--text", " \t\n"],
+        pytest.param(
+            ["--live", "--text", "  "],
+            marks=pytest.mark.skipif(sys.platform.startswith("linux"), reason="--live is refused on Linux"),
+        ),
+    ],
+)
 def test_empty_run_stops_before_confirmation_or_session_setup(monkeypatch, capsys, args):
     start = AsyncMock(return_value=0)
     confirm = Mock(return_value="live")
