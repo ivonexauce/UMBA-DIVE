@@ -145,11 +145,17 @@ def approved_type_line_with_a_key_after_the_prompt(keycode, delay_s, pace_s=0.03
 # The Return keys the input monitor reports on each OS: Return and keypad
 # Enter (kVK_Return, kVK_ANSI_KeypadEnter) on a Mac, VK_RETURN (both Enter
 # keys) on Windows, which brain/loop.py's RETURN_KEYCODES picks by host.
-RETURN_KEYS = {"macos": [36, 76], "windows": [windows.VK_NAMES["return"]]}
+RETURN_KEYS = {
+    "macos": [36, 76],
+    "windows": [windows.VK_NAMES["return"]],
+    "linux": [0x0D],
+}
 
 
 def test_the_brain_reads_the_return_keys_of_its_own_os():
-    assert RETURN_KEYCODES == frozenset(RETURN_KEYS["windows" if sys.platform == "win32" else "macos"])
+    assert RETURN_KEYCODES == frozenset(
+        RETURN_KEYS["windows" if sys.platform == "win32" else ("linux" if sys.platform.startswith("linux") else "macos")]
+    )
 
 
 @pytest.mark.parametrize("clock", ["fine", "windows"])

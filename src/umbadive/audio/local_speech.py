@@ -34,16 +34,29 @@ THREADS = 4  # more is slower for Parakeet on the machines measured
 CHUNK = 1 << 20
 
 
-UNSUPPORTED = (
-    "On-device speech needs Python 3.12 or 3.13; UMBA DIVE runs on "
-    f"{sys.version_info[0]}.{sys.version_info[1]} here. Install Python 3.13, delete the .venv folder in the UMBA DIVE folder, then run: make app"
-)
+if sys.platform == "darwin":
+    UNSUPPORTED = (
+        "On-device speech needs Python 3.12 or 3.13; UMBA DIVE runs on "
+        f"{sys.version_info[0]}.{sys.version_info[1]} here. Install Python 3.13, delete the .venv folder in the UMBA DIVE folder, then run: make app"
+    )
 
 
-NO_RUNTIME = (
-    "On-device speech is not part of this brain (the local-stt extra). UMBA-DIVE.dmg includes it; "
-    "for a source install with Python 3.12 or 3.13, run in the UMBA DIVE folder: make app"
-)
+    NO_RUNTIME = (
+        "On-device speech is not part of this brain (the local-stt extra). UMBA-DIVE.dmg includes it; "
+        "for a source install with Python 3.12 or 3.13, run in the UMBA DIVE folder: make app"
+    )
+else:
+    UNSUPPORTED = (
+        "On-device speech needs Python 3.12 or 3.13; UMBA DIVE runs on "
+        f"{sys.version_info[0]}.{sys.version_info[1]} here. Install Python 3.12 or 3.13, then run: "
+        "pip install -e '.[local-stt]'"
+    )
+
+
+    NO_RUNTIME = (
+        "On-device speech is not part of this brain (the local-stt extra). "
+        "For a source install with Python 3.12 or 3.13, run: pip install -e '.[local-stt]'"
+    )
 
 
 class LocalSpeechError(RuntimeError):

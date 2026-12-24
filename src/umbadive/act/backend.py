@@ -12,6 +12,10 @@ def live_backend():
         from .windows import WindowsBackend
 
         return WindowsBackend()
+    if sys.platform.startswith("linux"):
+        raise RuntimeError(
+            "live input injection is not implemented on Linux yet; dry-run remains available (--live is refused)"
+        )
     from .quartz import QuartzBackend
 
     return QuartzBackend()

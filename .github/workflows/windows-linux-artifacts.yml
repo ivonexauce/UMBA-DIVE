@@ -1,0 +1,146 @@
+# Windows x64 MSI and Linux x86_64 AppImage artifact builds for pull requests.
+#
+# Builds the installable packages using the existing packaging scripts
+# (clients/windows/packaging/build-msi.ps1, clients/linux/packaging/build-appimage.sh),
+# runs packaged-flow checks, and uploads downloadable artifacts for manual testing.
+#
+# The MSI is unsigned (Smart App Control judges the client by reputation) and the
+# AppImage bundles no microphone/STT package. Neither is published or released here;
+# artifacts are retained for 30 days and deleted afterwards.
+name: Windows & Linux artifact builds
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-linux-artifact-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Windows x64 MSI: built, its tables and the client's PE imports checked,
+  # then the MSI is uploaded (not installed, not signed, not published).
+  msi:
+    name: Windows x64 MSI artifact
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Rust toolchain (pinned)
+        shell: bash
+        run: |
+          rustup toolchain install "1.98.1" --profile minimal --no-self-update
+          rustup default "1.98.1"
+      - name: Build the MSI
+        shell: pwsh
+        run: clients/windows/packaging/build-msi.ps1 -HostPython python
+      - name: Check MSI tables and client imports
+        shell: pwsh
+        run: |
+          $msi = @(Get-ChildItem clients/windows/packaging/out -Filter "UMBA-DIVE-*-x64.msi")
+          if ($msi.Count -ne 1) { throw "expected one built MSI, found $($msi.Count)" }
+          python -I scripts/ci/check_msi.py tables $msi[0].FullName
+          if ($LASTEXITCODE -ne 0) { throw "MSI tables incomplete (see above)" }
+          python -I scripts/ci/check_msi.py imports (Get-Item clients\target\release\umbadive-windows.exe).FullName
+          if ($LASTEXITCODE -ne 0) { throw "the client needs a Visual C++ runtime DLL" }
+      - name: Record build metadata
+        shell: pwsh
+        run: |
+          $msi = @(Get-ChildItem clients/windows/packaging/out -Filter "UMBA-DIVE-*-x64.msi")[0]
+          $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $msi).Hash
+          $size = (Get-Item -LiteralPath $msi).Length
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Copy-Item -LiteralPath $msi.FullName -Destination out/UMBA-DIVE-x64.msi
+          @"
+label: Windows x64 MSI from ${{ github.head_ref || github.ref_name }}
+source_branch: ${{ github.head_ref || github.ref_name }}
+source_commit: ${{ github.event.pull_request.head.sha || github.sha }}
+arch: windows-x64
+format: msi
+file_size_bytes: $size
+sha256: $hash
+runner: windows-latest
+signing: none (unsigned; Smart App Control judges by reputation)
+built_utc: $(Get-Date -Format "yyyy-MM-ddTHH:mm:ssZ")
+"@ | Out-File -FilePath out/build-info.txt -Encoding utf8
+          Get-Content out/build-info.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: umbadive-windows-x64-msi
+          path: |
+            out/UMBA-DIVE-x64.msi
+            out/build-info.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  # Linux x86_64 AppImage: built, its AppRun reviewed for the kill-by-name/port
+  # constraint, then the AppImage is uploaded (not installed, not published).
+  appimage:
+    name: Linux x86_64 AppImage artifact
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: System packages (PipeWire dev headers for the client build)
+        run: |
+          { grep -rls 'packages\.microsoft\.com' /etc/apt/sources.list.d || true; } | xargs -r sudo rm -f
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpipewire-0.3-dev clang
+      - name: Rust toolchain (pinned)
+        run: |
+          rustup toolchain install "1.98.1" --profile minimal --no-self-update
+          rustup default "1.98.1"
+      - name: Build the AppImage
+        run: clients/linux/packaging/build-appimage.sh
+      - name: Packaged smoke checks and metadata
+        run: |
+          APPIMAGE=clients/linux/packaging/out/UMBA-DIVE-x86_64.AppImage
+          [ -f "$APPIMAGE" ] || { echo "AppImage was not built"; exit 1; }
+          # AppRun must never stop processes by name or port: only PIDs it saved.
+          if grep -qE '\b(pkill|killall|pgrep|pidof|fuser|lsof|ss|netstat)\b' clients/linux/packaging/AppRun; then
+            echo "AppRun stops processes by name or port; refusing" >&2
+            exit 1
+          fi
+          SHA256=$(sha256sum "$APPIMAGE" | awk '{print $1}')
+          SIZE=$(stat -c %s "$APPIMAGE")
+          mkdir -p out
+          cp "$APPIMAGE" out/UMBA-DIVE-x86_64.AppImage
+          cat > out/build-info.txt <<EOF
+label: Linux x86_64 AppImage from ${{ github.head_ref || github.ref_name }}
+source_branch: ${{ github.head_ref || github.ref_name }}
+source_commit: ${{ github.event.pull_request.head.sha || github.sha }}
+arch: linux-x86_64
+format: appimage
+file_size_bytes: $SIZE
+sha256: $SHA256
+runner: ubuntu-latest
+signing: none (unsigned AppImage; no distribution)
+mic_stt: not bundled (no onnx-asr/sounddevice in the image; --voice/local-stt unsupported)
+gui_onboarding_chat_history: not implemented in the Linux preview client (unsupported/unverified)
+built_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)
+EOF
+          cat out/build-info.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: umbadive-linux-x86_64-appimage
+          path: |
+            out/UMBA-DIVE-x86_64.AppImage
+            out/build-info.txt
+          if-no-files-found: error
+          retention-days: 30
