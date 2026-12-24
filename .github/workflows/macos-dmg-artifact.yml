@@ -1,0 +1,88 @@
+# macOS-only artifact build for PR #15: rebuild from the PR head, mount the
+# DMG, run the app's bundled-brain/onboarding self-test, and upload a
+# downloadable artifact for manual testing. The DMG is ad-hoc signed, not
+# notarized. No release or deployment is created.
+name: macOS DMG artifact
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-dmg-pr15-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dmg:
+    name: macOS DMG artifact
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.number == 15
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build DMG and run mounted-bundle self-test
+        run: scripts/build_dmg.sh --check
+      - name: Record build metadata and self-test result
+        env:
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          SOURCE_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          set -eu
+          DMG="dist/UMBA-DIVE.dmg"
+          MNT="$(mktemp -d "$RUNNER_TEMP/dmg.XXXXXX")"
+          trap 'hdiutil detach -quiet "$MNT" 2>/dev/null || true' EXIT
+          hdiutil attach -quiet -nobrowse -readonly -noautoopen -mountpoint "$MNT" "$DMG"
+          APP="$MNT/UMBA DIVE.app"
+          VERSION="$(plutil -extract CFBundleShortVersionString raw -o - "$APP/Contents/Info.plist")"
+          BUNDLE="$(plutil -extract CFBundleIdentifier raw -o - "$APP/Contents/Info.plist")"
+          ARCH="$(lipo -archs "$APP/Contents/MacOS/UMBADIVE")"
+          SIGN="$(codesign -dv "$APP" 2>&1 | sed -n 's/^Signature=//p' | head -1)"
+          SIZE="$(stat -f '%z' "$DMG")"
+          SHA="$(shasum -a 256 "$DMG" | awk '{print $1}')"
+          hdiutil detach -quiet "$MNT"
+          trap - EXIT
+          CHECK_DIR="$(ls -td build/dmg/check/run.* | head -1)"
+          test -f "$CHECK_DIR/result.json"
+          mkdir -p out
+          cp "$DMG" out/UMBA-DIVE.dmg
+          cp dist/SHA256SUMS out/SHA256SUMS
+          cp "$CHECK_DIR/result.json" out/self-test-result.json
+          cp "$CHECK_DIR/self-test.out" out/self-test.out
+          cp "$CHECK_DIR/brain.log" out/brain.log
+          {
+            echo "label: new build from PR #15 head (original audited DMG was not retained)"
+            echo "source_branch: $SOURCE_BRANCH"
+            echo "source_commit: $SOURCE_SHA"
+            echo "app_version: $VERSION"
+            echo "bundle_id: $BUNDLE"
+            echo "architecture: $ARCH"
+            echo "file_size_bytes: $SIZE"
+            echo "sha256: $SHA"
+            echo "signing: $SIGN (ad-hoc; hardened runtime; not notarized)"
+            echo "runner: macOS $(sw_vers -productVersion) $(uname -m)"
+            echo "built_utc: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > out/build-info.txt
+          cat out/build-info.txt
+          cat out/build-info.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: umbadive-macos-arm64-dmg-pr15
+          path: |
+            out/UMBA-DIVE.dmg
+            out/SHA256SUMS
+            out/build-info.txt
+            out/self-test-result.json
+            out/self-test.out
+            out/brain.log
+          if-no-files-found: error
+          retention-days: 30
