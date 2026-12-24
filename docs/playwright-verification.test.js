@@ -7,6 +7,7 @@ const BASE = 'http://localhost:8877';
 const viewports = [
   { name: 'small-mobile', width: 320, height: 568 },
   { name: 'standard-mobile', width: 375, height: 812 },
+  { name: 'mobile-390', width: 390, height: 844 },
   { name: 'large-mobile', width: 430, height: 932 },
   { name: 'tablet-portrait', width: 768, height: 1024 },
   { name: 'tablet-landscape', width: 1024, height: 768 },
@@ -308,7 +309,7 @@ const ALL_ROUTES = [
   '/what-leaves-your-computer/',
 ];
 
-const REQUIRED_WIDTHS = [320, 375, 430, 768, 1024, 1440, 1920];
+const REQUIRED_WIDTHS = [320, 375, 390, 430, 768, 1024, 1440, 1920];
 const DMG_URL = 'https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg';
 const SHA256SUMS_URL = 'https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/SHA256SUMS';
 const RELEASE_TAG_URL = 'https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0';
@@ -864,7 +865,7 @@ test('dark colour scheme and reduced-motion preference are honoured', async ({ b
   await reduced.close();
 });
 
-test('no horizontal overflow on all 21 routes at all 7 required widths', async ({ page }) => {
+test('no horizontal overflow on all 21 routes at all 8 required widths', async ({ page }) => {
   test.setTimeout(240000);
   for (const width of REQUIRED_WIDTHS) {
     await page.setViewportSize({ width, height: width <= 430 ? 800 : 900 });
@@ -877,6 +878,88 @@ test('no horizontal overflow on all 21 routes at all 7 required widths', async (
       }));
       expect(metrics.doc, `${route} @ ${width}px: document overflow (${metrics.doc} > ${metrics.win})`).toBeLessThanOrEqual(metrics.win + 1);
       expect(metrics.body, `${route} @ ${width}px: body overflow (${metrics.body} > ${metrics.win})`).toBeLessThanOrEqual(metrics.win + 1);
+    }
+  }
+});
+
+test('homepage capabilities bento grid reflows cleanly at every required viewport', async ({ page }) => {
+  test.setTimeout(120000);
+  const widths = [320, 375, 390, 430, 768, 1024, 1440, 1920];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: width <= 430 ? 800 : 900 });
+    await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+    const layout = await page.evaluate(() => {
+      const section = document.querySelector('#features');
+      const grid = section.querySelector('.bento-grid');
+      const gridRect = grid.getBoundingClientRect();
+      const gridStyle = getComputedStyle(grid);
+      const cards = [...grid.querySelectorAll(':scope > .bento-card')].map(card => {
+        const rect = card.getBoundingClientRect();
+        const style = getComputedStyle(card);
+        const clippedText = [...card.querySelectorAll('h3,p,span,a,code,strong')].filter(el => {
+          const elRect = el.getBoundingClientRect();
+          const elStyle = getComputedStyle(el);
+          if (elStyle.display === 'none' || elStyle.visibility === 'hidden' || elRect.width === 0 || elRect.height === 0) return false;
+          return elRect.left < rect.left - 0.5 || elRect.right > rect.right + 0.5 || elRect.top < rect.top - 0.5 || elRect.bottom > rect.bottom + 0.5;
+        }).map(el => (el.textContent || '').trim().slice(0, 40));
+        return {
+          cls: card.className,
+          left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom,
+          width: rect.width, height: rect.height,
+          clientWidth: card.clientWidth, scrollWidth: card.scrollWidth,
+          clientHeight: card.clientHeight, scrollHeight: card.scrollHeight,
+          gridColumn: style.gridColumn,
+          isCta: card.classList.contains('bento-cta'),
+          clippedText,
+        };
+      });
+      return {
+        gridLeft: gridRect.left, gridWidth: gridRect.width,
+        gridTracks: gridStyle.gridTemplateColumns.split(' ').filter(Boolean).length,
+        cards,
+        docWidth: document.documentElement.scrollWidth,
+        bodyWidth: document.body.scrollWidth,
+      };
+    });
+
+    expect(layout.docWidth, `${width}px: document overflow`).toBeLessThanOrEqual(width + 1);
+    expect(layout.bodyWidth, `${width}px: body overflow`).toBeLessThanOrEqual(width + 1);
+    expect(layout.cards, `${width}px: bento card count`).toHaveLength(7);
+    expect(layout.cards.filter(card => card.isCta), `${width}px: CTA card`).toHaveLength(1);
+
+    for (const card of layout.cards) {
+      expect(card.left, `${width}px ${card.cls}: left edge`).toBeGreaterThanOrEqual(0);
+      expect(card.right, `${width}px ${card.cls}: right edge`).toBeLessThanOrEqual(width + 1);
+      expect(card.width, `${width}px ${card.cls}: usable card width`).toBeGreaterThanOrEqual(280);
+      expect(card.scrollWidth, `${width}px ${card.cls}: horizontal clipping`).toBeLessThanOrEqual(card.clientWidth + 1);
+      expect(card.scrollHeight, `${width}px ${card.cls}: vertical clipping`).toBeLessThanOrEqual(card.clientHeight + 1);
+      expect(card.clippedText, `${width}px ${card.cls}: clipped text`).toEqual([]);
+    }
+
+    for (let i = 0; i < layout.cards.length; i++) {
+      for (let j = i + 1; j < layout.cards.length; j++) {
+        const a = layout.cards[i];
+        const b = layout.cards[j];
+        const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        expect(overlapX > 0.5 && overlapY > 0.5, `${width}px: ${a.cls} overlaps ${b.cls}`).toBe(false);
+      }
+    }
+
+    if (width <= 720) {
+      expect(layout.gridTracks, `${width}px: single-column bento grid`).toBe(1);
+      for (const card of layout.cards) {
+        expect(card.gridColumn, `${width}px ${card.cls}: grid-column reset`).toBe('auto');
+        expect(Math.abs(card.width - layout.gridWidth), `${width}px ${card.cls}: fills column`).toBeLessThanOrEqual(1.5);
+        expect(Math.abs(card.left - layout.gridLeft), `${width}px ${card.cls}: aligned to column`).toBeLessThanOrEqual(1.5);
+      }
+      for (let i = 1; i < layout.cards.length; i++) {
+        expect(layout.cards[i].top, `${width}px: card ${i} below card ${i - 1}`).toBeGreaterThanOrEqual(layout.cards[i - 1].bottom - 0.5);
+      }
+    } else if (width === 768) {
+      expect(layout.gridTracks, '768px: tablet bento keeps four tracks').toBe(4);
+    } else {
+      expect(layout.gridTracks, `${width}px: desktop bento keeps six tracks`).toBe(6);
     }
   }
 });
