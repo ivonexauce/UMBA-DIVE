@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Downloads — UMBA DIVE</title>
-<meta name="description" content="Download UMBA DIVE v0.3.0 for macOS. Official GitHub Release DMG with SHA-256 checksums, SBOM and first-open steps. Windows and Linux installers are pending publication.">
+<meta name="description" content="Download UMBA DIVE v0.3.0 for macOS, Windows and Linux. Official GitHub Release installers with SHA-256 checksums. Windows and Linux are unsigned previews.">
 <link rel="canonical" href="https://dive.umbaconsulting.com/download/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="UMBA DIVE">
 <meta property="og:title" content="Downloads — UMBA DIVE">
-<meta property="og:description" content="Official UMBA DIVE v0.3.0 downloads: macOS DMG, checksums and first-open steps. Windows and Linux installers pending.">
+<meta property="og:description" content="Official UMBA DIVE v0.3.0 downloads: macOS DMG, Windows MSI and Linux AppImage, checksums and first-open steps.">
 <meta property="og:url" content="https://dive.umbaconsulting.com/download/">
 <meta property="og:image" content="https://dive.umbaconsulting.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -50,11 +50,19 @@
     <div>
       <span class="eyebrow"><span class="eyebrow-dot"></span> OFFICIAL DOWNLOAD CENTRE</span>
       <h1>Get UMBA DIVE for your desktop.</h1>
-      <p class="lead">One desktop agent. Your preferred AI models. A workflow that stays under your control. The <strong>v0.3.0 macOS DMG</strong> is available now from GitHub Releases; it is ad-hoc signed and not notarized, and Windows and Linux installers are pending publication.</p>
+      <p class="lead">One desktop agent. Your preferred AI models. A workflow that stays under your control. The <strong>v0.3.0 macOS DMG</strong> is available now from GitHub Releases; it is ad-hoc signed and not notarized. The <strong>Windows x64 MSI</strong> and <strong>Linux x86_64 AppImage</strong> are unsigned previews — download only from the official release.</p>
       <div class="hero-actions">
         <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           Download macOS DMG
+        </a>
+        <a class="btn secondary" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE-x64.msi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="16" height="12" rx="2"/><path d="M7 15h10v-3h-10Z"/><path d="M8 9h8"/><path d="M8 11h8"/></svg>
+          Download Windows MSI
+        </a>
+        <a class="btn secondary" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE-x86_64.AppImage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5"/><path d="M12 17h7"/></svg>
+          Download Linux AppImage
         </a>
         <a class="btn secondary" href="https://github.com/ivonexauce/UMBA-DIVE/releases/tag/v0.3.0">View the v0.3.0 release</a>
       </div>
@@ -62,6 +70,8 @@
         <div class="download-step-card"><strong>Version 0.3.0</strong><span>macOS 14+ on Apple silicon</span></div>
         <div class="download-step-card"><strong>117 MB DMG</strong><span>App and local brain bundled</span></div>
         <div class="download-step-card"><strong>Ad-hoc signed</strong><span>Not notarized &middot; approve first open once</span></div>
+        <div class="download-step-card"><strong>Windows x64 MSI</strong><span>Unsigned preview · Smart App Control by reputation</span></div>
+        <div class="download-step-card"><strong>Linux x86_64 AppImage</strong><span>Unsigned preview · No microphone/STT bundled</span></div>
       </div>
     </div>
     <aside class="download-ticket" aria-label="Release summary">
@@ -72,7 +82,7 @@
         <div><dt>Version</dt><dd>0.3.0</dd></div>
         <div><dt>Size</dt><dd>117 MB</dd></div>
         <div><dt>Checksum</dt><dd>SHA256SUMS</dd></div>
-        <div><dt>Other OS</dt><dd>Pending</dd></div>
+        <div><dt>Other OS</dt><dd>Windows x64 MSI &middot; Linux x86_64 AppImage</dd></div>
       </dl>
     </aside>
   </div>
@@ -134,8 +144,9 @@
       <h3>Windows</h3>
       <p class="meta">Windows x64 (preview)</p>
       <p>The Windows client and bundled brain are a preview target. The MSI installer is not signed yet, and nothing is captured or sent before you agree to the named services.</p>
-      <div class="platform-status"><strong>Installer pending publication</strong><span>Not yet published</span></div>
+      <div class="platform-status is-available"><strong>UMBA-DIVE-x64.msi · v0.3.0</strong><span>30 MB · Unsigned preview · SHA-256 included</span></div>
       <div class="actions">
+        <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE-x64.msi">Download MSI</a>
         <a class="btn secondary" href="../docs/installation/">Installation guide</a>
       </div>
     </article>
@@ -147,13 +158,14 @@
       <h3>Linux</h3>
       <p class="meta">Linux x86_64 · X11 / Wayland (preview)</p>
       <p>The AppImage target runs on supported X11 and Wayland desktops. Wayland capture waits for the first frame, and private mode waits for the app to appear.</p>
-      <div class="platform-status"><strong>Installer pending publication</strong><span>Not yet published</span></div>
+      <div class="platform-status is-available"><strong>UMBA-DIVE-x86_64.AppImage · v0.3.0</strong><span>74 MB · Unsigned preview · SHA-256 included</span></div>
       <div class="actions">
+        <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE-x86_64.AppImage">Download AppImage</a>
         <a class="btn secondary" href="../docs/installation/">Installation guide</a>
       </div>
     </article>
   </div>
-  <p class="muted small">Windows and Linux installers are pending publication. Download only from the official <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">GitHub Releases</a> page.</p>
+  <p class="muted small">Windows (x64 MSI) and Linux (x86_64 AppImage) are unsigned preview installers. Download only from the official <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">GitHub Releases</a> page and verify the SHA-256 checksums below.</p>
 </section>
 
 <section class="wrap home-section tight-top" id="first-open">
@@ -182,25 +194,30 @@
   <div class="section-head">
     <span class="eyebrow"><span class="eyebrow-dot"></span> DOWNLOAD INTEGRITY</span>
     <h2>Verify every release.</h2>
-    <p>Download the installer and <code>SHA256SUMS</code> from the same official GitHub Release, then verify the DMG before opening it. Expected SHA-256 for <code>UMBA-DIVE.dmg</code> v0.3.0:</p>
+    <p>Download the installer and <code>SHA256SUMS</code> from the same official GitHub Release, then verify before opening it. Expected SHA-256 for v0.3.0:</p>
   </div>
   <pre><code>9d7f9be1eddc1036ce5d1c57ecdc28b671dc93817365822277afc6f71caa04aa  UMBA-DIVE.dmg</code></pre>
+  <pre><code>86ddc0c6d5944a28c6ae493132d64c2b49ca6a8c8f335085fbe428276005bdec  UMBA-DIVE-x64.msi</code></pre>
+  <pre><code>7b9e8789ce6106540a23138f74ec4e720a252794234f676baae6ad31e9f756d7  UMBA-DIVE-x86_64.AppImage</code></pre>
   <pre><code># macOS — in the folder that holds UMBA-DIVE.dmg and SHA256SUMS
 shasum -a 256 -c SHA256SUMS --ignore-missing
 
 # Manually compute the digest
 shasum -a 256 UMBA-DIVE.dmg
 
-# Later, for Linux releases once published
-sha256sum -c SHA256SUMS --ignore-missing</code></pre>
-  <p class="muted small">Only download from <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">github.com/ivonexauce/UMBA-DIVE/releases</a>. The v0.3.0 release is marked as a pre-release because it is ad-hoc signed and not notarized; the SBOM is published alongside the DMG.</p>
+# Linux — in the folder that holds the AppImage and SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing
+
+# Windows — in PowerShell
+Get-FileHash -Algorithm SHA256 UMBA-DIVE-x64.msi</code></pre>
+  <p class="muted small">Only download from <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">github.com/ivonexauce/UMBA-DIVE/releases</a>. The v0.3.0 release is marked as a pre-release because it is ad-hoc signed (macOS) or unsigned (Windows/Linux); the SBOM is published alongside the DMG.</p>
 </section>
 
 <section class="wrap home-section tight-top" id="source">
   <div class="section-head">
     <span class="eyebrow"><span class="eyebrow-dot"></span> FOR DEVELOPERS</span>
     <h2>Build from source.</h2>
-    <p>You can build UMBA DIVE from the repository on macOS. The same source tree holds the Windows and Linux preview targets; their installers are not published yet. Review the installation guide and project limitations first.</p>
+    <p>You can build UMBA DIVE from the repository on macOS. The same source tree holds the Windows and Linux preview targets; their installers are published as unsigned previews on GitHub Releases. Review the installation guide and project limitations first.</p>
   </div>
   <pre><code>git clone https://github.com/ivonexauce/UMBA-DIVE
 cd UMBA-DIVE
