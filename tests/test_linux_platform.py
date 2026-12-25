@@ -147,10 +147,7 @@ def test_linux_capture_backend_refusals(monkeypatch):
 
 # ----------------------------------------------------- act.backend live_backend refusal
 def test_act_backend_linux_live_refusal(monkeypatch):
-    try:
-        import umbadive.act.backend as backend  # imports Quartz; macOS-only import
-    except ImportError:
-        pytest.skip("act.backend imports Quartz, unavailable off macOS")
+    backend = pytest.importorskip("umbadive.act.backend")  # imports Quartz; macOS-only import
     _linux_sys(monkeypatch, backend)
     with pytest.raises(RuntimeError, match="not implemented on Linux"):
         backend.live_backend()
@@ -158,10 +155,7 @@ def test_act_backend_linux_live_refusal(monkeypatch):
 
 # ---------------------------------------------------- act.interrupt linux error, no Quartz
 def test_act_interrupt_linux_no_quartz(monkeypatch):
-    try:
-        import umbadive.act.interrupt as interrupt  # imports Quartz; macOS-only import
-    except ImportError:
-        pytest.skip("act.interrupt imports Quartz, unavailable off macOS")
+    interrupt = pytest.importorskip("umbadive.act.interrupt")  # imports Quartz; macOS-only import
     _linux_sys(monkeypatch, interrupt)
     monitor = interrupt.UserInputMonitor(KillSwitch())
     monitor._run()
