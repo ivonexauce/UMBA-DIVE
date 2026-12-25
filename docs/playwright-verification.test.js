@@ -880,3 +880,73 @@ test('no horizontal overflow on all 21 routes at all 7 required widths', async (
     }
   }
 });
+
+test('capabilities bento grid stacks cleanly at every responsive width', async ({ page }) => {
+  test.setTimeout(120000);
+  const widths = [320, 360, 390, 412, 720, 768, 1024, 1440];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    const layout = await page.evaluate(() => {
+      const grid = document.querySelector('.bento-grid');
+      if (!grid) return null;
+      const gridRect = grid.getBoundingClientRect();
+      const columns = getComputedStyle(grid).gridTemplateColumns.split(/\s+/).filter(Boolean);
+      const cards = [...grid.querySelectorAll('.bento-card')].map((card) => {
+        const rect = card.getBoundingClientRect();
+        const controls = [...card.querySelectorAll('.flow-pill, .provider-chip, .keycap')];
+        return {
+          className: card.className,
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+          width: rect.width,
+          clippedControls: controls
+            .filter((control) => {
+              const cr = control.getBoundingClientRect();
+              return (
+                control.scrollWidth > control.clientWidth + 1 ||
+                cr.left < rect.left - 1 ||
+                cr.right > rect.right + 1
+              );
+            })
+            .map((control) => control.textContent.trim()),
+        };
+      });
+      const overlaps = [];
+      for (let i = 0; i < cards.length; i += 1) {
+        for (let j = i + 1; j < cards.length; j += 1) {
+          const a = cards[i];
+          const b = cards[j];
+          const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (overlapX > 1 && overlapY > 1) overlaps.push([a.className, b.className]);
+        }
+      }
+      return {
+        columns: columns.length,
+        gridLeft: gridRect.left,
+        gridRight: gridRect.right,
+        gridWidth: gridRect.width,
+        docWidth: document.documentElement.scrollWidth,
+        cards,
+        overlaps,
+      };
+    });
+    expect(layout, `capabilities section @ ${width}px`).not.toBeNull();
+    const expectedColumns = width <= 720 ? 1 : width <= 1020 ? 4 : 6;
+    expect(layout.columns, `grid columns @ ${width}px`).toBe(expectedColumns);
+    expect(layout.docWidth, `document overflow @ ${width}px`).toBeLessThanOrEqual(width + 1);
+    expect(layout.overlaps, `card overlaps @ ${width}px`).toEqual([]);
+    for (const card of layout.cards) {
+      expect(card.left, `${card.className} left edge @ ${width}px`).toBeGreaterThanOrEqual(layout.gridLeft - 1);
+      expect(card.right, `${card.className} right edge @ ${width}px`).toBeLessThanOrEqual(layout.gridRight + 1);
+      expect(card.clippedControls, `${card.className} clipped controls @ ${width}px`).toEqual([]);
+      if (width <= 720) {
+        expect(Math.abs(card.width - layout.gridWidth), `${card.className} full width @ ${width}px`).toBeLessThan(1);
+      }
+    }
+  }
+});
