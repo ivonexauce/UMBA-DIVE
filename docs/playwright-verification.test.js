@@ -881,6 +881,29 @@ test('no horizontal overflow on all 21 routes at all 7 required widths', async (
   }
 });
 
+const BENTO_CARD_COUNT = 7;
+
+async function assertBentoGridVisible(page, timeout = 5000) {
+  const grid = page.locator('.bento-grid');
+  await expect(grid, 'capabilities bento grid is visible').toBeVisible({ timeout });
+  const gridBox = await grid.boundingBox();
+  expect(gridBox, 'capabilities bento grid has a bounding box').not.toBeNull();
+  expect(gridBox.width, 'capabilities bento grid has positive width').toBeGreaterThan(0);
+  expect(gridBox.height, 'capabilities bento grid has positive height').toBeGreaterThan(0);
+
+  const cards = grid.locator('.bento-card');
+  await expect(cards, `capabilities bento grid has ${BENTO_CARD_COUNT} cards`).toHaveCount(BENTO_CARD_COUNT, { timeout });
+  for (let index = 0; index < BENTO_CARD_COUNT; index += 1) {
+    const card = cards.nth(index);
+    const label = `capabilities bento card ${index + 1}`;
+    await expect(card, `${label} is visible`).toBeVisible({ timeout });
+    const box = await card.boundingBox();
+    expect(box, `${label} has a bounding box`).not.toBeNull();
+    expect(box.width, `${label} has positive width`).toBeGreaterThan(0);
+    expect(box.height, `${label} has positive height`).toBeGreaterThan(0);
+  }
+}
+
 test('capabilities bento grid stacks cleanly at every responsive width', async ({ page }) => {
   test.setTimeout(120000);
   const widths = [320, 360, 390, 412, 720, 768, 1024, 1440];
@@ -888,6 +911,7 @@ test('capabilities bento grid stacks cleanly at every responsive width', async (
     await page.setViewportSize({ width, height: 900 });
     await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
+    await assertBentoGridVisible(page);
     const layout = await page.evaluate(() => {
       const grid = document.querySelector('.bento-grid');
       if (!grid) return null;
@@ -949,4 +973,21 @@ test('capabilities bento grid stacks cleanly at every responsive width', async (
       }
     }
   }
+});
+
+test('capabilities bento visibility check fails when the grid is hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => document.fonts.ready);
+  await assertBentoGridVisible(page, 1000);
+
+  await page.addStyleTag({ content: '.bento-grid { display: none !important; }' });
+  let failure = null;
+  try {
+    await assertBentoGridVisible(page, 1000);
+  } catch (error) {
+    failure = error;
+  }
+  expect(failure, 'visibility check must fail when .bento-grid is hidden').not.toBeNull();
+  expect(String(failure)).toMatch(/capabilities bento grid is visible/);
 });
