@@ -51,7 +51,7 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="hero-eyebrow-row">
-        <span class="badge"><span class="badge-dot"></span> v0.3.0 · macOS DMG available</span>
+        <span class="badge"><span class="badge-dot"></span> v0.3.0 · All platforms available</span>
         <span class="eyebrow"><span class="eyebrow-dot"></span> VOICE + SCREEN AGENT</span>
       </div>
       <h1>Talk to your computer. <span class="grad-text">It clicks.</span></h1>
@@ -91,7 +91,7 @@
 </section>
 
 <section class="release-strip"><div class="wrap release-strip-inner">
-  <div><span class="release-dot" aria-hidden="true"></span><span class="strip-kicker">LATEST RELEASE</span><strong>UMBA DIVE v0.3.0</strong><span class="strip-copy">macOS DMG is available. Windows and Linux installers are pending.</span></div>
+  <div><span class="release-dot" aria-hidden="true"></span><span class="strip-kicker">LATEST RELEASE</span><strong>UMBA DIVE v0.3.0</strong><span class="strip-copy">macOS DMG available · Windows MSI and Linux AppImage are unsigned previews</span></div>
   <a href="download/">Download &amp; checksums <span aria-hidden="true">&rarr;</span></a>
 </div></section>
 
@@ -100,7 +100,7 @@
     <div class="section-head">
       <span class="eyebrow"><span class="eyebrow-dot"></span> WHAT'S NEW</span>
       <h2>What's new in v0.3.0</h2>
-      <p>About 200 changes since 0.2.0, most of them reported or written by people testing 0.2.0. The macOS DMG is published on <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">GitHub releases</a>; Windows and Linux installers are pending publication.</p>
+      <p>About 200 changes since 0.2.0, most of them reported or written by people testing 0.2.0. The macOS DMG is published on <a href="https://github.com/ivonexauce/UMBA-DIVE/releases">GitHub releases</a>. Windows (x64 MSI) and Linux (x86_64 AppImage) are available as unsigned previews — download from the release page and verify SHA-256 checksums.</p>
     </div>
     <a class="section-link" href="changelog/">Full changelog <span aria-hidden="true">&rarr;</span></a>
   </div>
@@ -113,6 +113,26 @@
       <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         Download macOS DMG
+      </a>
+    </article>
+    <article class="release-feature">
+      <span class="release-tag">Preview · Windows</span>
+      <h3>Windows x64 MSI</h3>
+      <p>Unsigned preview installer with the desktop client and bundled Python brain. Download from the release page and verify SHA-256.</p>
+      <div class="release-meta"><span>v0.3.0</span><span>30 MB</span><span>Windows x64 · Unsigned preview</span></div>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE-x64.msi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="16" height="12" rx="2"/><path d="M7 15h10v-3h-10Z"/><path d="M8 9h8"/><path d="M8 11h8"/></svg>
+        Download Windows MSI
+      </a>
+    </article>
+    <article class="release-feature">
+      <span class="release-tag">Preview · Linux</span>
+      <h3>Linux x86_64 AppImage</h3>
+      <p>Unsigned preview AppImage for X11 and Wayland desktops. Download from the release page and verify SHA-256.</p>
+      <div class="release-meta"><span>v0.3.0</span><span>74 MB</span><span>Linux x86_64 · Unsigned preview</span></div>
+      <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE-x86_64.AppImage">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5"/><path d="M12 17h7"/></svg>
+        Download Linux AppImage
       </a>
     </article>
     <div class="release-grid">
@@ -191,7 +211,7 @@
     <ol class="steps-cards">
       <li>
         <h3>Install</h3>
-        <p>Download the macOS DMG for Apple silicon. Build UMBA DIVE from source for macOS, Windows or Linux. Windows and Linux installers are pending publication.</p>
+        <p>Download the macOS DMG for Apple silicon. Build UMBA DIVE from source for macOS, Windows or Linux. Windows x64 MSI and Linux x86_64 AppImage installers are available as unsigned previews — download from the release page and verify SHA-256 checksums.</p>
       </li>
       <li>
         <h3>Configure a model</h3>
@@ -434,8 +454,12 @@
       <h3>Windows</h3>
       <p class="meta">Windows x64</p>
       <p>Windows installer target with the desktop client and bundled brain. Nothing is captured or sent before you agree to the named services.</p>
-      <div class="platform-status"><strong>Installer pending</strong><span>Not yet published</span></div>
+      <div class="platform-status is-available"><strong>UMBA-DIVE-x64.msi · v0.3.0</strong><span>30 MB · Unsigned preview · SHA-256 included</span></div>
       <div class="actions">
+        <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE-x64.msi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="16" height="12" rx="2"/><path d="M7 15h10v-3h-10Z"/><path d="M8 9h8"/><path d="M8 11h8"/></svg>
+          Download MSI
+        </a>
         <a class="btn secondary" href="docs/installation/">Installation guide</a>
       </div>
     </article>
@@ -447,8 +471,12 @@
       <h3>Linux</h3>
       <p class="meta">Linux x86_64 · X11 / Wayland</p>
       <p>AppImage target for Linux desktops. Wayland capture waits for the first frame, and private mode waits for the app to appear.</p>
-      <div class="platform-status"><strong>Installer pending</strong><span>Not yet published</span></div>
+      <div class="platform-status is-available"><strong>UMBA-DIVE-x86_64.AppImage · v0.3.0</strong><span>74 MB · Unsigned preview · SHA-256 included</span></div>
       <div class="actions">
+        <a class="btn" href="https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE-x86_64.AppImage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5"/><path d="M12 17h7"/></svg>
+          Download AppImage
+        </a>
         <a class="btn secondary" href="docs/installation/">Installation guide</a>
       </div>
     </article>

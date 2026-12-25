@@ -69,7 +69,8 @@ def test_home_page_identifies_current_version_and_release_status():
     heading = section.split("<h2", 1)[1].split("</h2>", 1)[0]
     assert "v0.3.0" in heading
     assert "macOS DMG" in section
-    assert "Windows and Linux installers are pending publication" in section
+    assert "Windows x64 MSI" in section
+    assert "Linux x86_64 AppImage" in section
     assert "releases" in section
     assert "releases/latest/download" not in text
 
@@ -104,7 +105,7 @@ def test_site_and_readme_use_umbadive_brand_imagery():
 DMG_URL = "https://github.com/ivonexauce/UMBA-DIVE/releases/download/v0.3.0/UMBA-DIVE.dmg"
 
 
-def test_download_centre_states_macos_available_and_other_installers_pending():
+def test_download_centre_states_macos_and_other_installers_available():
     text = (SITE / "download" / "index.html").read_text(encoding="utf-8")
     assert DMG_URL in text
     assert "UMBA-DIVE.dmg" in text
@@ -112,17 +113,12 @@ def test_download_centre_states_macos_available_and_other_installers_pending():
     assert "available now" in text.lower()
     assert "ad-hoc signed" in text.lower()
     assert "not notarized" in text.lower()
-    assert "Windows and Linux installers are pending publication" in text
-    # No false availability claims for the three installers.
-    for claim in (
-        "ships a Windows installer",
-        "ships UMBA-DIVE-windows-x64.msi",
-        "ships UMBA-DIVE-linux-x86_64.AppImage",
-    ):
-        assert claim not in text, claim
-    # The unpublished platform installers must not be linked as downloads.
-    assert "releases/download/v0.3.0/UMBA-DIVE-windows" not in text
-    assert "releases/download/v0.3.0/UMBA-DIVE-linux" not in text
+    assert "Unsigned preview" in text
+    # The Windows and Linux installers are now available as unsigned previews.
+    assert "UMBA-DIVE-x64.msi" in text
+    assert "UMBA-DIVE-x86_64.AppImage" in text
+    assert "releases/download/v0.3.0/UMBA-DIVE-x64.msi" in text
+    assert "releases/download/v0.3.0/UMBA-DIVE-x86_64.AppImage" in text
     assert "releases/latest/download" not in text
 
 
@@ -152,12 +148,13 @@ def test_download_link_targets_exist():
         assert full.is_file(), f"download centre links to missing {href} -> {full}"
 
 
-def test_home_whats_new_mentions_macos_dmg_and_pending_other_installers():
+def test_home_whats_new_mentions_macos_dmg_and_other_installers_available():
     text = (SITE / "index.html").read_text(encoding="utf-8")
     section = text.split('id="whats-new"', 1)[1].split("</section>", 1)[0]
     assert "v0.3.0" in section
     assert "macOS DMG" in section
-    assert "Windows and Linux installers are pending publication" in section
+    assert "Windows x64 MSI" in section
+    assert "Linux x86_64 AppImage" in section
     assert "ad-hoc signed" in section.lower()
     assert "releases/latest/download" not in text
 
@@ -339,7 +336,8 @@ def test_docs_do_not_claim_unpublished_installers_or_exact_live_site_match():
     assert "Download UMBA DIVE for macOS, Windows or Linux" not in how
     assert "Download the macOS DMG" in how
     assert "Build UMBA DIVE from source for macOS, Windows or Linux" in how
-    assert "Windows and Linux installers are pending publication." in how
+    assert "Windows x64 MSI" in how
+    assert "Linux x86_64 AppImage" in how
     assert "releases/latest/download" not in home
 
     changelog = (SITE / "changelog" / "index.html").read_text(encoding="utf-8")
