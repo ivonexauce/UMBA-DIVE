@@ -407,10 +407,15 @@ class Session:
             )
 
     async def emit_media(self, kind, payload):
-        """Binary frame to the client (kind 3 = agent voice, PCM16 24 kHz)."""
+        """Binary frame to the client (kind 3 = agent voice, PCM16 24 kHz).
+
+        True when the frame was sent; False when there is no client or payload.
+        """
         if self.ws is not None and payload:
             self.media_seq += 1
             await self.ws.send(HEADER.pack(kind, self.clock.now(), self.media_seq) + payload)
+            return True
+        return False
 
     async def label(self, value):
         if value in ("Paused", "Listening"):
@@ -845,7 +850,7 @@ class Session:
             case "computer.input.nack":
                 await self.stop()
                 if d.get("scope") == "escape":
-                    await self.live_stop()  # Esc twice ends the live session too
+                    await self.live_stop(reason="escape")  # Esc twice ends the live session too
             case "routines.set":
                 if "routines" not in self.capabilities:
                     raise ValueError("routines unavailable")
@@ -867,7 +872,7 @@ class Session:
                 with suppress(LiveStartError):
                     await self.live_start(d.get("provider"), speak=d.get("speak") is True)
             case "live.stop":
-                await self.live_stop()
+                await self.live_stop(reason="client_stop")
             case "ax.result":
                 self.resolve(d["query_id"], d)
             case "ax.elements":
@@ -1510,13 +1515,13 @@ class Session:
         if not self.turn_busy():
             await self.label("Listening")
 
-    async def live_stop(self, notify=True, *, disconnected=False):
+    async def live_stop(self, notify=True, *, disconnected=False, reason="client_stop"):
         agent, self.live = self.live, None
         if agent is None:
             return
         starts = self.live_starts
         try:
-            await agent.close()
+            await agent.close(reason=reason)
         finally:
             # A replacement may have started while the old backend was closing,
             # and may even have stopped or been refused already (public #1374):
@@ -1551,7 +1556,7 @@ class Session:
         """The frame guard tripped: end Live and any running task now, so no
         further model call happens in this session."""
         self.last_error = f"frame guard tripped: {self.frame_guard.tripped}"
-        await self.live_stop()
+        await self.live_stop(reason="guard")
         await self.stop(False)
 
     @contextmanager
@@ -1686,7 +1691,7 @@ class Session:
             cleanup.callback(self.tasks.close)
             if self.capture:
                 cleanup.callback(self.capture.stop)
-            cleanup.push_async_callback(self.live_stop, notify=False)
+            cleanup.push_async_callback(self.live_stop, notify=False, reason="session_closed")
             if self.warming and not self.warming.done():
                 self.warming.cancel()  # a half-started app-server is closed by shared_client
                 with suppress(asyncio.CancelledError):

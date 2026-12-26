@@ -29,6 +29,7 @@ from .. import draw
 from ..audio.utterance import is_stop
 from ..commands import POINTER, VERB_ALIASES, Command, Rejected, parse_line
 from ..decide.base import Question
+from ..redact import redact
 from ..types import Frame, ToolSpec
 from .base import PER_MINUTE, LiveBackend, LiveEvent, Usage
 from .resolve import Found, Resolver
@@ -126,6 +127,21 @@ REF = re.compile(r'(?:(?<=^)|(?<=[\s(,]))@(?:"([^"]+)"|\'([^\']+)\'|(t\d+)\b)')
 # word right after it: `point "instruction"` is text and stays verbatim.
 REF_VERBS = POINTER | {"point"}
 RAW_TOLERANCE_PX = 16
+
+
+@dataclass
+class LiveAudioCounts:
+    """Counts for the opt-in `live_audio` log: never audio bytes or text."""
+
+    audio_out_chunks: int = 0
+    audio_out_bytes: int = 0
+    audio_out_s: float = 0.0
+    voice_chunks: int = 0
+    voice_bytes: int = 0
+    voice_s: float = 0.0
+    send_errors: int = 0
+    mic_chunks: int = 0
+    mic_dropped: int = 0
 
 
 @dataclass
@@ -286,6 +302,8 @@ class LiveAgent:
         self.last_tool_t = -1e9
         self.trace: list[dict[str, Any]] = []
         self.metrics = LiveMetrics()
+        self.audio = LiveAudioCounts()
+        self._audio_close_logged = False
         self.refs: dict[str, Found] = {}
         self.tasks: set[asyncio.Task] = set()
         self._tool_tasks: dict[str, asyncio.Task] = {}
@@ -318,14 +336,18 @@ class LiveAgent:
     async def start(self) -> None:
         await self.backend.connect(LIVE_PROMPT, TOOLS)
         self.metrics.started_t = self.s.clock.now()
+        self._log_audio("start")
         self.loops = [
             asyncio.create_task(self._events()),
             asyncio.create_task(self._frames()),
             asyncio.create_task(self._audio()),
         ]
 
-    async def close(self) -> None:
+    async def close(self, reason: str = "client_stop") -> None:
         self.closed = True
+        if not self._audio_close_logged:
+            self._audio_close_logged = True
+            self._log_audio("close", close_reason=reason)
         self.cancel_tools()
         # A provider disconnect initiates shutdown from the event loop task itself.
         others = [t for t in self.loops if t is not asyncio.current_task()]
@@ -347,9 +369,43 @@ class LiveAgent:
 
     def feed_audio(self, pcm: bytes) -> None:
         """Client mic PCM16 24 kHz. Never blocks the receive loop."""
+        self.audio.mic_chunks += 1
         try:
             self.audio_q.put_nowait(pcm)
         except asyncio.QueueFull:
+            self.audio.mic_dropped += 1
+
+    def _log_audio(self, event: str, **extra: Any) -> None:
+        """One opt-in JSONL row for Live voice diagnostics.
+
+        Only counts, durations, timestamps (the row's `t`) and fixed reasons:
+        no audio, transcript, request text, key or device name.
+        """
+        telemetry = getattr(self.s, "telemetry", None)
+        if telemetry is None:
+            return
+        a = self.audio
+        m = self.metrics
+        fields = {
+            "event": event,
+            "provider": redact(str(getattr(self.backend, "name", "")))[:120],
+            "audio_out_chunks": a.audio_out_chunks,
+            "audio_out_bytes": a.audio_out_bytes,
+            "audio_out_s": round(a.audio_out_s, 3),
+            "voice_chunks": a.voice_chunks,
+            "voice_bytes": a.voice_bytes,
+            "voice_s": round(a.voice_s, 3),
+            "mic_chunks": a.mic_chunks,
+            "mic_s": round(m.audio_s, 3),
+            "mic_dropped": a.mic_dropped,
+            "send_errors": a.send_errors,
+            "interrupts": m.interrupts,
+            "errors": len(m.errors),
+        }
+        fields.update(extra)
+        try:
+            telemetry.event("live_audio", **fields)
+        except OSError:
             pass
 
     # ------------------------------------------------------------------- pumps
@@ -444,7 +500,7 @@ class LiveAgent:
                 self.metrics.errors.append(f"{type(exc).__name__}: {exc}"[:200])
             if ev.kind == "closed":
                 if self.s.live is self:
-                    await self.s.live_stop(disconnected=True)
+                    await self.s.live_stop(disconnected=True, reason="provider_closed")
                 return
 
     async def _on_event(self, ev: LiveEvent) -> None:
@@ -497,10 +553,22 @@ class LiveAgent:
             self.agent_text += ev.text
             await s.emit("live.transcript", role="agent", text=self.agent_text[-400:], final=False)
         elif ev.kind == "audio_out":
+            a = self.audio
+            a.audio_out_chunks += 1
+            a.audio_out_bytes += len(ev.audio)
+            a.audio_out_s += len(ev.audio) / 2 / OUT_RATE
             if self.speak and not self.heard_stop:
                 now = s.clock.now()
                 self.playing_until = max(now, self.playing_until) + len(ev.audio) / 2 / OUT_RATE
-                await s.emit_media(3, ev.audio)
+                try:
+                    sent = await s.emit_media(3, ev.audio)
+                except Exception:
+                    a.send_errors += 1
+                    raise
+                if sent:
+                    a.voice_chunks += 1
+                    a.voice_bytes += len(ev.audio)
+                    a.voice_s += len(ev.audio) / 2 / OUT_RATE
         elif ev.kind == "activity":
             self.metrics.speech_events.append((s.clock.now(), ev.active))
             self.trace.append({"t": round(s.clock.now(), 3), "vad": "start" if ev.active else "end"})
@@ -516,11 +584,13 @@ class LiveAgent:
             self.playing_until = NOT_PLAYING
             self.metrics.interrupts += 1
             await s.emit("live.activity", who="agent", active=False, interrupted=True)
+            self._log_audio("interrupted")
         elif ev.kind == "turn_complete":
             if self.agent_text.strip():
                 self.trace.append({"t": round(s.clock.now(), 3), "agent": self.agent_text[-200:]})
                 await s.emit("live.transcript", role="agent", text=self.agent_text[-400:], final=True)
             self.agent_text = ""
+            self._log_audio("turn_complete")
         elif ev.kind == "usage" and ev.usage:
             self.metrics.usage.add(ev.usage)
         elif ev.kind == "error":
@@ -543,6 +613,7 @@ class LiveAgent:
             self.metrics.interrupts += 1
             self.trace.append({"t": round(s.clock.now(), 3), "barge_in": True})
             await s.emit("live.activity", who="agent", active=False, interrupted=True)
+            self._log_audio("barge_in")
 
     async def _spoken_stop(self) -> None:
         """The user's whole utterance was a stop word ("stop", "arrête"...):
@@ -554,6 +625,7 @@ class LiveAgent:
         self.agent_text = ""
         self.trace.append({"t": round(s.clock.now(), 3), "spoken_stop": True})
         await s.emit("live.activity", who="agent", active=False, interrupted=True)
+        self._log_audio("spoken_stop")
         await s.stop()
 
     # ------------------------------------------------------------------- tools
