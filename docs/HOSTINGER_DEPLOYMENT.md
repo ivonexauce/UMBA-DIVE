@@ -52,6 +52,14 @@ https://dive.umbaconsulting.com
 12. **Enable SSL** and verify HTTPS is active.
 13. **Test the live website** at https://dive.umbaconsulting.com/.
 
+## Stylesheet update order (cache busting)
+
+The HTML pages reference `style.css?v=20261226`. When deploying a CSS change:
+
+1. Upload the updated `docs/style.css` **before** the HTML pages that reference `style.css?v=20261226`.
+2. Verify `https://dive.umbaconsulting.com/style.css?v=20261226` serves the updated rules before publishing the HTML.
+3. If that URL already cached the old content, use a fresh version query string or purge the cache, then verify the CSS URL again before uploading the HTML.
+
 ## Custom 404 (Hostinger-compatible)
 
 - The live host returns a generic Hostinger 404 ("This Page Does Not Exist", ~4.5 KB) for unknown paths, not `docs/404.html`. Hostinger serves its own default 404 unless the hosting plan lets you set `ErrorDocument`.

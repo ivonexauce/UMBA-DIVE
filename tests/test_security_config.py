@@ -52,7 +52,7 @@ def test_404_html_uses_root_absolute_urls():
     """404.html must resolve from nested missing paths: root-absolute assets/links."""
     t = (DOCS / "404.html").read_text(encoding="utf-8")
     for root_abs in (
-        'href="/style.css"',
+        'href="/style.css?v=20261226"',
         'src="/site.js"',
         'href="/download/"',
         'href="/docs/"',

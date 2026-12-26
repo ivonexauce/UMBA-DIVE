@@ -880,3 +880,114 @@ test('no horizontal overflow on all 21 routes at all 7 required widths', async (
     }
   }
 });
+
+const BENTO_CARD_COUNT = 7;
+
+async function assertBentoGridVisible(page, timeout = 5000) {
+  const grid = page.locator('.bento-grid');
+  await expect(grid, 'capabilities bento grid is visible').toBeVisible({ timeout });
+  const gridBox = await grid.boundingBox();
+  expect(gridBox, 'capabilities bento grid has a bounding box').not.toBeNull();
+  expect(gridBox.width, 'capabilities bento grid has positive width').toBeGreaterThan(0);
+  expect(gridBox.height, 'capabilities bento grid has positive height').toBeGreaterThan(0);
+
+  const cards = grid.locator('.bento-card');
+  await expect(cards, `capabilities bento grid has ${BENTO_CARD_COUNT} cards`).toHaveCount(BENTO_CARD_COUNT, { timeout });
+  for (let index = 0; index < BENTO_CARD_COUNT; index += 1) {
+    const card = cards.nth(index);
+    const label = `capabilities bento card ${index + 1}`;
+    await expect(card, `${label} is visible`).toBeVisible({ timeout });
+    const box = await card.boundingBox();
+    expect(box, `${label} has a bounding box`).not.toBeNull();
+    expect(box.width, `${label} has positive width`).toBeGreaterThan(0);
+    expect(box.height, `${label} has positive height`).toBeGreaterThan(0);
+  }
+}
+
+test('capabilities bento grid stacks cleanly at every responsive width', async ({ page }) => {
+  test.setTimeout(120000);
+  const widths = [320, 360, 390, 412, 720, 768, 1024, 1440];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    await assertBentoGridVisible(page);
+    const layout = await page.evaluate(() => {
+      const grid = document.querySelector('.bento-grid');
+      if (!grid) return null;
+      const gridRect = grid.getBoundingClientRect();
+      const columns = getComputedStyle(grid).gridTemplateColumns.split(/\s+/).filter(Boolean);
+      const cards = [...grid.querySelectorAll('.bento-card')].map((card) => {
+        const rect = card.getBoundingClientRect();
+        const controls = [...card.querySelectorAll('.flow-pill, .provider-chip, .keycap')];
+        return {
+          className: card.className,
+          left: rect.left,
+          right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+          width: rect.width,
+          clippedControls: controls
+            .filter((control) => {
+              const cr = control.getBoundingClientRect();
+              return (
+                control.scrollWidth > control.clientWidth + 1 ||
+                cr.left < rect.left - 1 ||
+                cr.right > rect.right + 1
+              );
+            })
+            .map((control) => control.textContent.trim()),
+        };
+      });
+      const overlaps = [];
+      for (let i = 0; i < cards.length; i += 1) {
+        for (let j = i + 1; j < cards.length; j += 1) {
+          const a = cards[i];
+          const b = cards[j];
+          const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (overlapX > 1 && overlapY > 1) overlaps.push([a.className, b.className]);
+        }
+      }
+      return {
+        columns: columns.length,
+        gridLeft: gridRect.left,
+        gridRight: gridRect.right,
+        gridWidth: gridRect.width,
+        docWidth: document.documentElement.scrollWidth,
+        cards,
+        overlaps,
+      };
+    });
+    expect(layout, `capabilities section @ ${width}px`).not.toBeNull();
+    const expectedColumns = width <= 720 ? 1 : width <= 1020 ? 4 : 6;
+    expect(layout.columns, `grid columns @ ${width}px`).toBe(expectedColumns);
+    expect(layout.docWidth, `document overflow @ ${width}px`).toBeLessThanOrEqual(width + 1);
+    expect(layout.overlaps, `card overlaps @ ${width}px`).toEqual([]);
+    for (const card of layout.cards) {
+      expect(card.left, `${card.className} left edge @ ${width}px`).toBeGreaterThanOrEqual(layout.gridLeft - 1);
+      expect(card.right, `${card.className} right edge @ ${width}px`).toBeLessThanOrEqual(layout.gridRight + 1);
+      expect(card.clippedControls, `${card.className} clipped controls @ ${width}px`).toEqual([]);
+      if (width <= 720) {
+        expect(Math.abs(card.width - layout.gridWidth), `${card.className} full width @ ${width}px`).toBeLessThan(1);
+      }
+    }
+  }
+});
+
+test('capabilities bento visibility check fails when the grid is hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 900 });
+  await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => document.fonts.ready);
+  await assertBentoGridVisible(page, 1000);
+
+  await page.addStyleTag({ content: '.bento-grid { display: none !important; }' });
+  let failure = null;
+  try {
+    await assertBentoGridVisible(page, 1000);
+  } catch (error) {
+    failure = error;
+  }
+  expect(failure, 'visibility check must fail when .bento-grid is hidden').not.toBeNull();
+  expect(String(failure)).toMatch(/capabilities bento grid is visible/);
+});

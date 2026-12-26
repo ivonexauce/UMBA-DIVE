@@ -133,11 +133,12 @@ def test_download_link_targets_exist():
         href = href.split("#", 1)[0]  # drop fragment
         if not href or href.startswith("http") or href.startswith("mailto:"):
             continue
+        href_path = href.split("?", 1)[0]  # ignore cache-busting query strings
         # Asset/style/icon references are not page targets.
-        if href.endswith((".svg", ".ico", ".png", ".css", ".js")) or "/assets/" in href:
+        if href_path.endswith((".svg", ".ico", ".png", ".css", ".js")) or "/assets/" in href_path:
             continue
         # Resolve relative to the page dir (under SITE), collapsing "..".
-        resolved = os.path.normpath(str(page_dir / href))
+        resolved = os.path.normpath(str(page_dir / href_path))
         # resolved is now SITE-relative (e.g. '.', 'docs/installation', '..' -> '.').
         if resolved.startswith(".."):
             raise AssertionError(f"download centre link {href} escapes docs/")
@@ -363,3 +364,84 @@ def test_docs_do_not_claim_unpublished_installers_or_exact_live_site_match():
     assert "matches the merged `rebrand/umba-dive` assets exactly" not in hostinger
     assert "may lag" in hostinger
     assert "do not assume an exact match" in hostinger
+
+
+# ------------------------------------------------------------------ mobile capabilities layout
+def _css_block(css: str, header: str) -> str:
+    """Return the brace-balanced body of the CSS block starting at header."""
+    start = css.index(header)
+    open_brace = css.index("{", start)
+    depth = 0
+    for idx in range(open_brace, len(css)):
+        if css[idx] == "{":
+            depth += 1
+        elif css[idx] == "}":
+            depth -= 1
+            if depth == 0:
+                return css[open_brace + 1 : idx]
+    raise AssertionError(f"unclosed CSS block: {header}")
+
+
+def _css_rules(block: str) -> list[tuple[list[str], dict[str, str]]]:
+    """Parse simple `selector { declarations }` rules from a CSS block."""
+    rules = []
+    for selectors, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", block):
+        selector_list = [s.strip() for s in selectors.split(",") if s.strip()]
+        decls = {}
+        for decl in declarations.split(";"):
+            if ":" in decl:
+                name, value = decl.split(":", 1)
+                decls[name.strip()] = " ".join(value.split())
+        rules.append((selector_list, decls))
+    return rules
+
+
+def test_mobile_breakpoint_resets_every_bento_card_span():
+    """At <=720px the bento grid is one column and no card may keep a multi-column span.
+
+    `.bento-cta` kept `grid-column: span 4` from the tablet rule while the other
+    variants were reset, so CSS Grid created implicit narrow columns and wrapped
+    card text letter by letter on Android.
+    """
+    css = (SITE / "style.css").read_text(encoding="utf-8")
+    rules = _css_rules(_css_block(css, "@media (max-width: 720px)"))
+
+    grid_decls = [decls for selectors, decls in rules if ".bento-grid" in selectors]
+    assert grid_decls, "no .bento-grid rule at <=720px"
+    assert grid_decls[-1].get("grid-template-columns") == "minmax(0, 1fr)"
+
+    bento_variants = {
+        ".bento-card",
+        ".bento-card.bento-wide",
+        ".bento-card.bento-tall",
+        ".bento-card.bento-cta",
+    }
+    reset_decls: dict[str, dict[str, str]] = {}
+    for selectors, decls in rules:
+        for selector in selectors:
+            if selector in bento_variants:
+                reset_decls[selector] = decls
+    for selector in bento_variants:
+        assert selector in reset_decls, f"{selector} missing from <=720px bento reset"
+        assert reset_decls[selector].get("grid-column") == "auto", selector
+        assert reset_decls[selector].get("grid-row") == "auto", selector
+        assert reset_decls[selector].get("min-width") == "0", selector
+
+    # Pills and chips must wrap inside a full-width card rather than clip.
+    base_rules = _css_rules(css)
+    for selector in (".flow-pills", ".provider-chips", ".keycap-row"):
+        decls = next(decls for selectors, decls in base_rules if selector in selectors)
+        assert decls.get("flex-wrap") == "wrap", selector
+
+
+def test_every_page_uses_the_same_cache_busted_stylesheet():
+    """A CSS fix must bypass Hostinger's cached stylesheet on every page."""
+    pages = sorted(SITE.rglob("*.html"))
+    refs = []
+    for page in pages:
+        for href in re.findall(r'href="([^"]*style\.css[^"]*)"', page.read_text(encoding="utf-8")):
+            match = re.fullmatch(r"(?:/|(?:\.\./)*)?style\.css\?v=([0-9]+)", href)
+            assert match, f"{page.relative_to(SITE)}: unversioned stylesheet {href!r}"
+            refs.append(match.group(1))
+    assert len(refs) == len(pages), f"{len(pages)} pages, {len(refs)} stylesheet references"
+    assert len(set(refs)) == 1, f"mixed stylesheet versions: {sorted(set(refs))}"
