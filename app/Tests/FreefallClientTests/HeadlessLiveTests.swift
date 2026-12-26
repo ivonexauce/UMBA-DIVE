@@ -60,4 +60,20 @@ import Testing
         label(s, "Listening")
         #expect(s.overlay?.model.state == .idle)
     }
+
+    /// The server still sends the completed transcript and all its voice
+    /// chunks; a genuine interruption is what asks the client to drop its queue.
+    @Test func completedLiveTranscriptDoesNotFlushButInterruptionDoes() {
+        let s = session(sendsMicrophone: false)
+        s.startLive(provider: "fake:x")
+        liveOn(s)
+        s.handle(Envelope(type: EventType.liveTranscript, ts: 0,
+                          data: ["role": "agent", "text": "One two three.", "final": true]))
+        #expect(s.livePlayback?.flushes.isEmpty == true)
+        s.handle(Envelope(type: EventType.liveActivity, ts: 0,
+                          data: ["who": "agent", "active": false, "interrupted": true]))
+        #expect(s.livePlayback?.flushes[.interrupted] == 1)
+        s.handle(Envelope(type: EventType.liveState, ts: 0, data: ["on": false, "provider": "fake:x"]))
+        #expect(s.livePlayback?.flushes[.ended] == 1)
+    }
 }

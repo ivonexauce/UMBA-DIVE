@@ -201,41 +201,72 @@ public final class VoicePlayer {
     let engine = AVAudioEngine()
     let node = AVAudioPlayerNode()
     let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 24_000, channels: 1, interleaved: false)!
-    var started = false
+    /// Setup, scheduling and flushing never overlap: a node is attached before
+    /// it is connected, and scheduling on it in between crashes.
+    private let lock = NSLock()
     public var onLevel: ((Double) -> Void)?
 
     public init() {}
 
-    public func play(_ pcm: Data) {
+    public func play(_ pcm: Data) { play(pcm, diagnostics: nil) }
+
+    func play(_ pcm: Data, diagnostics: LivePlaybackDiagnostics?) {
         let n = pcm.count / 2
-        guard n > 0, let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(n)) else { return }
+        guard n > 0, let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(n)) else {
+            diagnostics?.drop()
+            return
+        }
         buf.frameLength = AVAudioFrameCount(n)
         var samples = [Int16](repeating: 0, count: n)
         _ = samples.withUnsafeMutableBytes { pcm.copyBytes(to: $0) }
         let dst = buf.floatChannelData![0]
         for i in 0..<n { dst[i] = Float(Int16(littleEndian: samples[i])) / 32768 }
         onLevel?(AudioLevel.level(samples))
-        if !started {
+        lock.lock()
+        defer { lock.unlock() }
+        let firstSetup = node.engine == nil
+        if firstSetup {
             engine.attach(node)
             engine.connect(node, to: engine.mainMixerNode, format: format)
-            do { try engine.start() } catch { return }
-            node.play()
-            started = true
         }
-        node.scheduleBuffer(buf)
+        // Core Audio can stop the engine after a hardware format change
+        // while leaving its nodes attached and connected.
+        let engineWasStopped = !firstSetup && !engine.isRunning
+        if !engine.isRunning {
+            node.stop()
+            do { try engine.start() } catch {
+                diagnostics?.drop(startFailed: true)
+                return
+            }
+        }
+        // Schedule before calling play: a player started before its first
+        // buffer stays silent. Call play every time: after the queue drains,
+        // an offline/real-time player can still report isPlaying while its
+        // render chain has stopped, and the next buffer would play silence.
+        // Calling play while it is genuinely mid-buffer is a no-op.
+        let nodeWasStopped = !firstSetup && !node.isPlaying
+        let generation = diagnostics?.scheduled(engineRunning: !engineWasStopped, nodePlaying: !nodeWasStopped)
+        if let diagnostics, let generation {
+            node.scheduleBuffer(buf, at: nil, options: [], completionCallbackType: .dataPlayedBack) { [weak diagnostics] type in
+                if type == .dataPlayedBack { diagnostics?.playedBack(generation) }
+            }
+        } else {
+            node.scheduleBuffer(buf)
+        }
+        node.play()
     }
 
     /// Barge-in: drop whatever is still queued.
     public func flush() {
-        guard started else { return }
-        node.stop()
-        node.play()
+        lock.lock()
+        defer { lock.unlock() }
+        if node.engine != nil { node.stop() }
     }
 
     public func stop() {
-        guard started else { return }
-        node.stop()
+        lock.lock()
+        defer { lock.unlock() }
+        if node.engine != nil { node.stop() }
         engine.stop()
-        started = false
     }
 }
